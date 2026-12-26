@@ -15,7 +15,7 @@ if(self.UNITS){
   const pull=()=>{const c=rd(C),n=rd(N);c.fin=c.fin||{};c.ok=c.ok||{};c.w=c.w||{};c.tq=c.tq||{};X.lessons.forEach(l=>{const k=(n.at||{})[l.id];if(k==null)return;const id='t-'+l.id;c[id]=k;if(k>=l.st.length-1)c.fin[id]=1});
     for(const i in n.q||{}){const [r,w,last]=n.q[i],sig=r+'/'+w,id='t'+i;if(!QS[id]||c.tq[i]===sig)continue;c.tq[i]=sig;if(last){c.ok[id]=1;delete c.w[id]}else{c.w[id]=1;delete c.ok[id]}}wr(C,c)};
   pull();addEventListener('pageshow',e=>e.persisted&&location.reload());
-  addEventListener('load',()=>{const h=location.hash.slice(1),e=h&&document.getElementById(h==='tumors'?'u'+U:h);if(e)e.scrollIntoView()});
+  addEventListener('load',()=>{const h=location.hash.slice(1),e=h&&document.getElementById(h==='tumors'?'u'+U:h);if(e){self.__open&&__open(e.id,true);e.scrollIntoView()}});
 }else if(self.LESSONS&&self.__go){
   // inside the unit: tumors/#names/3 opens that step, and leaving it goes back to the course
   const m=location.hash.match(/^#([a-z]+)(?:\/(\d+))?$/),l=m&&LESSONS.find(x=>x.id===m[1]);
