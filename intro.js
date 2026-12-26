@@ -21,5 +21,5 @@ let d=null;function open_(auto){if(d)return;try{localStorage.setItem(K,'1')}catc
 document.head.append(css);const st=document.getElementById('start');if(st){const x=el('button','introb','סרטון היכרות');x.type='button';x.onclick=()=>open_(false);st.after(x)}
 // first visit only: not for someone who already has progress, follows a link into a unit, or comes back from signing in
 let p={};try{p=JSON.parse(localStorage.getItem('patho-inside'))||{}}catch(e){}
-const began=has('neo-inside')||has('patho-auth')||Object.keys(p).some(k=>typeof p[k]==='number');
+const began=has('neo-inside')||has('patho-auth')||Object.keys(p).some(k=>k!=='sv'&&typeof p[k]==='number');
 if(!has(K)&&!began&&!location.hash&&!location.search)open_(true)}

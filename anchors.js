@@ -1,4 +1,4 @@
-window.VIDS=["apoptosis","diapedesis","healing","invasion","mast","pneumonia","thrombus","tubule"];
+window.VIDS=["apoptosis","diapedesis","healing","intro1","intro2","intro3","intro4","intro5","invasion","mast","pneumonia","thrombus","tubule"];
 window.ANCHORS={"abscess_x":{"pus":[0.4318,0.445],"wall":[0.8827,0.3598],"bac":[0.6182,0.6047]},
 "airway_metaplasia":{"cil":[0.5067,0.2439],"gob":[0.6259,0.5631],"bm":[0.2974,0.7797]},
 "airway_normal":{"cil":[0.3711,0.2388],"gob":[0.5538,0.4163],"bm":[0.2974,0.7797]},
