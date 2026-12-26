@@ -34,7 +34,7 @@ function panel(note){if(!D){D=el('dialog');D.id='acd';D.setAttribute('aria-label
   w.append(el('p','','נשמרים רק כתובת המייל וההתקדמות. אפשר למחוק את החשבון בכל רגע.'),x())}
  D.append(w);if(!D.open)D.showModal()}
 async function enter(s){user=s.user;paint();const ch=await sync(true).catch(()=>false);last=J(flat());if(D&&D.open)D.close();if(ch)location.reload()}
-const place=()=>{if(btn)return;const h=document.querySelector('#hero'),c=!self.UNITS&&document.querySelector('#nav div'),t=c||h;if(!t)return;document.head.append(css);btn=el('button','acb');btn.type='button';btn.onclick=()=>panel();t.append(btn);paint()};
+const place=()=>{if(btn)return;const h=document.querySelector('#hero'),c=self.UNITS?innerWidth>700&&document.querySelector('#nav'):document.querySelector('#nav div'),t=c||h;if(!t)return;document.head.append(css);btn=el('button','acb');btn.type='button';btn.onclick=()=>panel();t.append(btn);paint()};
 (async()=>{const back=/[?&](code|error_description)=/.test(location.search),had=!!localStorage.getItem('patho-auth');
  try{const r=await fetch(URL_+'/auth/v1/settings',{headers:{apikey:KEY}}),s=await r.json();on={google:!!(s.external&&s.external.google),pass:!!(s.external&&s.external.email&&s.mailer_autoconfirm&&!s.disable_signup)}}catch(e){on=null}
  if(!on&&!had)return;on=on||{};if(!on.google&&!on.pass&&!had)return;place();
