@@ -1,0 +1,9 @@
+// Claude's voice where the page offers it, otherwise the device's own Hebrew voice. Both: speak(text,{rate}) resolves when the words end; stop().
+{const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function device(){const S=self.speechSynthesis;if(!S)return null;const find=()=>S.getVoices().filter(v=>/^(he|iw)([-_]|$)/i.test(v.lang)).sort((a,b)=>sc(b)-sc(a))[0],sc=v=>(/natural|online|enhanced|premium/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0);let v=find();for(let i=0;i<20&&!v;i++){await wait(100);v=find()}if(!v)return null;let gen=0,keep;
+ const cut=t=>(t.match(/[^.?!:;]+[.?!:;]*\s*/g)||[t]).reduce((a,s)=>{if(a.length&&(a.at(-1)+s).length<150)a[a.length-1]+=s;else a.push(s);return a},[]);
+ const once=(t,g,rate)=>new Promise((ok,no)=>{const u=keep=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=rate;const t0=Date.now(),fin=(f,x)=>{clearInterval(w);f(x)},w=setInterval(()=>{if(g!==gen)fin(no,{code:'stopped'});else if(Date.now()-t0>t.length*200/rate+6000)fin(ok)},80);u.onend=()=>fin(ok);u.onerror=e=>fin(no,{code:g!==gen?'stopped':e.error==='not-allowed'?'no_gesture':'unavailable'});S.speak(u)});
+ addEventListener('pagehide',()=>S.cancel());
+ return{kind:'device',async speak(t,o={}){gen++;S.cancel();const g=gen;await wait(60);for(const c of cut(t)){if(g!==gen)throw{code:'stopped'};await once(c,g,o.rate||1)}},async stop(){gen++;S.cancel()}}}
+const wrap=t=>{let plain=false;return{kind:'claude',async speak(x,o={}){for(const l of plain?[{}]:[{language:'he'},{}])try{return await t.speak([{text:x}],{...l,rate:o.rate||1})}catch(e){if(!l.language||/no_gesture|stopped|busy|rate_limited|not_granted/.test(e.code))throw e;plain=true}},stop:()=>t.stop().catch(()=>{})}};
+self.getVoice=async(found)=>{device().then(d=>d&&found(d,1));if(self.claude&&claude.use)try{const t=await claude.use('tts');if(t)found(wrap(t),2)}catch(e){}}}
