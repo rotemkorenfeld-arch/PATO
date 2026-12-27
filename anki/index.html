@@ -101,6 +101,7 @@ ul{list-style:none;margin:0;padding:0}
 .t{font-size:clamp(20px,2.6vw,25px);line-height:1.55;text-align:center;overflow-wrap:anywhere}.t.m{text-align:start}.t .li{padding-inline-start:1em}.t mark{background:none;color:var(--pri);font-weight:700}
 .t div:empty{height:.7em}.t.ans{font-size:clamp(18px,2.4vw,22px)}
 .av{display:grid;gap:16px}@media(min-width:900px){.big:has(.av .t):has(.av .ims){width:min(100%,1060px)}.av:has(.t):has(.ims){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}}
+.mine{background:var(--soft);border-radius:16px;padding:14px 18px;display:grid;gap:10px}.mine h3{font-size:17px;color:var(--pri)}.big .row{justify-content:center}
 .big hr{border:0;border-top:2px dashed var(--line);width:100%;margin:4px 0}
 .ims{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ims button{padding:0;background:none;max-width:100%;min-height:0}.ims img{display:block;max-width:100%;max-height:46vh;border-radius:14px;background:#fff}
 .ans4{padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}.ans4>div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -108,14 +109,14 @@ ul{list-style:none;margin:0;padding:0}
 .ans4 .r1{color:var(--red)}.ans4 .r2{color:var(--org)}.ans4 .r3{color:var(--onpri);background:var(--pri)}.ans4 .r3 small{color:inherit}.ans4 .r4{color:var(--grn)}.ans4 .all{grid-column:1/-1;background:var(--pri);color:var(--onpri)}
 .done{margin:auto;text-align:center}.done h2{font-size:44px;margin-bottom:12px}.done .row{justify-content:center;margin-top:22px}
 #zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:#000d;overflow:auto}#zoom img{display:block;margin:auto;max-width:100%;max-height:100vh;cursor:zoom-in}#zoom.x img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
-#zoom[open]{display:grid}#zoom button{position:fixed;top:12px;inset-inline-start:12px;background:#fff;color:#111}
+#zoom[open]{display:grid}#zoom button{position:fixed;top:12px;inset-inline-start:12px;background:#fff;color:#111}#zoom #zd{inset-inline:auto 12px;color:#b3203a}
 </style>
 <section id="study" hidden aria-label="לימוד">
   <div class="sh"><button class="g" id="sx">יציאה</button><span class="tt" id="st"></span><span class="cnt" id="scnt"></span><button class="g" id="su">בטל</button><button class="g" id="se">עריכה</button></div>
   <div class="prog"><i id="sp"></i></div>
   <div id="stage"></div><div class="ans4" id="sa"></div>
 </section>
-<dialog id="zoom"><button id="zx">סגור</button><img alt="תמונה מוגדלת"></dialog>
+<dialog id="zoom"><button id="zx">סגור</button><button id="zd">מחק תמונה</button><img alt="תמונה מוגדלת"></dialog>
 
 <style>
 dialog.dl{border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--card);color:var(--ink)}
@@ -285,7 +286,10 @@ function wipeLesson(l){for(const b of [...DB.boxes.values()])if(b.l===l)drop('bo
 function setCard(id,x){const e=ix().card.get(id);if(!e)return;const i=e.b.cards.findIndex(c=>c.id===id);e.b.cards[i]={...x,u:Date.now()};touch('boxes',e.b.id)}
 const holes=f=>[...new Set([...f.matchAll(/\{\{c(\d+)::/g)].map(m=>+m[1]))].sort((a,b)=>a-b);
 let seq=0;
-function make(f,b,fi=[],bi=[],at=Date.now()){const g=uid();return(holes(f).length?holes(f):[0]).map(cl=>({id:uid(),g,cl,f,b,fi,bi,at,n:seq++,...fresh()}))}
+function make(f,b,fi=[],bi=[],at=Date.now(),m='',mi=[]){const g=uid();return(holes(f).length?holes(f):[0]).map(cl=>({id:uid(),g,cl,f,b,fi,bi,m,mi,at,n:seq++,...fresh()}))}
+const textOf=c=>({f:c.f,b:c.b,fi:c.fi||[],bi:c.bi||[],m:c.m||'',mi:c.mi||[]});
+// a removed picture is erased from storage once undo has passed and no card shows it
+const purge=l=>{l=l.filter(i=>user&&i.startsWith(user.id+'/'));if(l.length)setTimeout(()=>{const used=new Set([...ix().card.values()].flatMap(e=>[...(e.c.fi||[]),...(e.c.bi||[]),...(e.c.mi||[])]));const x=l.filter(i=>!used.has(i));if(x.length&&!$('dlg').open)sb.storage.from('anki-images').remove(x).catch(()=>{})},12000)};
 function saveNote(c,l,v){ // edit a card and the other gaps cut from the same text
   const e=ix().card.get(c.id);if(!e)return;const sib=c.cl?e.L.cards.filter(x=>x.g===c.g&&x.cl):[c],want=holes(v.f).length?holes(v.f):[0],left=[...sib],add=[];
   const pick=want.map(w=>{const i=left.findIndex(x=>x.cl===w);return i>=0?left.splice(i,1)[0]:null});
@@ -346,11 +350,11 @@ function vCourse(c){$('hero').hidden=true;const s=stat(cardsIn(lids(c)));
   <div class="bar"><h2>שיעורים</h2><button class="p" data-a="lesson" data-c="${esc(c.id)}">שיעור חדש</button></div>
   <ul>${lids(c).map(i=>{const L=ix().les.get(i),s=stat(L.cards);return`<li class="les"><button class="nm" data-a="gol" data-l="${esc(i)}">${esc(L.l.name)}<span>${s.t?`${cardsN(s.t)}, ${s.today} להיום`:'עוד אין כרטיסיות'}</span></button>${s.t?mix(s):''}${s.t?`<button data-a="studyl" data-l="${esc(i)}">${s.today?'למד':'חזרה'}</button>`:`<button data-a="card" data-l="${esc(i)}">הוספה</button>`}</li>`}).join('')||'<li class="mut">הקורס ריק. הוסף שיעור ראשון.</li>'}</ul>`}
 const due=c=>{if(!c.s)return'חדשה';if(c.s!==2)return'בלמידה';const d=daysBetween(Date.now(),c.due);return d<=0?'לחזרה היום':d===1?'מחר':`בעוד ${d} ימים`};
-const listHTML=(cs,where)=>`<ul class="cards">${cs.slice(0,250).map(c=>{const im=c.fi?.[0]||c.bi?.[0];return`<li><button class="cd" data-a="edit" data-i="${esc(c.id)}">${im?img(im,'','loading="lazy"'):''}<span class="tx"><b>${bidi(plain(c.f)||'תמונה')}</b><span class="mut">${where?esc(ix().card.get(c.id).L.c.name+', '+ix().card.get(c.id).L.l.name):c.cl?'השלמה '+c.cl:bidi(plain(c.b)||(c.bi?.length?'תמונה':''))}</span></span><span class="chip c${c.s|0}">${due(c)}</span></button></li>`}).join('')}</ul>${cs.length>250?`<p class="mut" style="margin-top:12px">מוצגות 250 מתוך ${cs.length}. חפש כדי למצוא את השאר.</p>`:''}`;
+const listHTML=(cs,where)=>`<ul class="cards">${cs.slice(0,250).map(c=>{const im=c.fi?.[0]||c.bi?.[0]||c.mi?.[0];return`<li><button class="cd" data-a="edit" data-i="${esc(c.id)}">${im?img(im,'','loading="lazy"'):''}<span class="tx"><b>${bidi(plain(c.f)||'תמונה')}</b><span class="mut">${where?esc(ix().card.get(c.id).L.c.name+', '+ix().card.get(c.id).L.l.name):c.cl?'השלמה '+c.cl:bidi(plain(c.b)||(c.bi?.length?'תמונה':''))}</span></span><span class="chip c${c.s|0}">${due(c)}</span></button></li>`}).join('')}</ul>${cs.length>250?`<p class="mut" style="margin-top:12px">מוצגות 250 מתוך ${cs.length}. חפש כדי למצוא את השאר.</p>`:''}`;
 function vLesson(l){$('hero').hidden=true;const{c,l:L,cards}=ix().les.get(l),s=stat(cards);
   $('main').innerHTML=`<div class="chead ${kl(c)}"><button class="crumb" data-a="goc" data-c="${esc(c.id)}">${esc(c.name)}</button><h2>${esc(L.name)}</h2><p>${cardsN(s.t)}, ${s.today} להיום</p><div class="row">${s.t?`<button class="p" data-a="studyl" data-l="${esc(l)}">${s.today?'למד את השיעור':'חזרה חופשית'}</button>`:''}${s.t&&s.today?`<button data-a="craml" data-l="${esc(l)}">חזרה חופשית</button>`:''}<button data-a="import" data-c="${esc(c.id)}" data-l="${esc(l)}">ייבוא</button><button data-a="lesson" data-c="${esc(c.id)}" data-l="${esc(l)}">עריכת השיעור</button></div></div>
   <div class="bar"><h2>כרטיסיות</h2><button class="p" data-a="card" data-l="${esc(l)}">כרטיסייה חדשה</button></div>${s.t?listHTML(cards):'<p class="mut">השיעור ריק. הוסף כרטיסייה, או ייבא רשימה מוכנה.</p>'}`}
-function vSearch(q){$('hero').hidden=true;const k=q.toLowerCase(),r=[...ix().card.values()].map(e=>e.c).filter(c=>(c.f+' '+c.b).toLowerCase().includes(k));
+function vSearch(q){$('hero').hidden=true;const k=q.toLowerCase(),r=[...ix().card.values()].map(e=>e.c).filter(c=>(c.f+' '+c.b+' '+(c.m||'')).toLowerCase().includes(k));
   $('main').innerHTML=`<div class="bar"><h2>${r.length?`נמצאו ${cardsN(r.length)}`:'לא נמצאו כרטיסיות'}</h2><button data-a="clear">ניקוי החיפוש</button></div>${listHTML(r,true)}`}
 
 /* ---------- dialogs ---------- */
@@ -369,18 +373,18 @@ function lessonDlg(c,l){const L=l&&c.lessons.find(x=>x.id===l);
 
 const lessonOpts=l=>ix().c.map(c=>`<optgroup label="${esc(c.name)}">${(c.lessons||[]).map(x=>`<option value="${esc(x.id)}"${x.id===l?' selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
 const DR='anki-site-draft';
-function cardDlg(l,c,after){
-  const im={f:[...(c?.fi||[])],b:[...(c?.bi||[])]};let up=0,last='f';let dr=null;if(!c)try{dr=JSON.parse(localStorage.getItem(DR))}catch(e){}
-  const side=(k,t,v)=>`<div class="side" data-side="${k}"><label for="t${k}">${t}</label><textarea id="t${k}" dir="${dirOf(v||'')}" maxlength="15000">${esc(v)}</textarea><div class="th" id="h${k}"></div><div class="tools"><button data-t="pic">הוסף תמונה</button><button data-t="bold">מודגש</button>${k==='f'?'<button data-t="gap">הסתר מילה</button>':''}</div></div>`;
-  const read=()=>({f:$('tf').value.trim(),b:$('tb').value.trim(),fi:im.f,bi:im.b});
-  const save=()=>{if(up){toast('רגע, התמונה עוד עולה');return false}const v=read();if(!v.f&&!v.fi.length){$('tf').focus();toast('חסרה שאלה');return false}
-    if(!holes(v.f).length&&!v.b&&!v.bi.length){$('tb').focus();toast('חסרה תשובה');return false}
-    const to=$('tl').value;if(c)saveNote(c,to,v);else{const n=make(v.f,v.b,v.fi,v.bi);if($('tr').checked&&!holes(v.f).length)n.push(...make(v.b,v.f,v.bi,v.fi));addCards(to,n);l=to;try{localStorage.removeItem(DR)}catch(e){}}return true};
-  const e=open(c?'עריכת כרטיסייה':'כרטיסייה חדשה',side('f','שאלה',c?c.f:dr?.f)+side('b','תשובה',c?c.b:dr?.b)+`<p class="mut sm" style="margin-top:8px">אפשר להדביק תמונה ישר לתוך השדה, או לגרור אותה לכאן.</p>${c?'':'<label class="ck"><input type="checkbox" id="tr">ליצור גם כרטיסייה הפוכה, מהתשובה לשאלה</label>'}<label for="tl">שיעור</label><select id="tl">${lessonOpts(l)}</select><input type="file" id="tp" accept="image/*" multiple hidden>`,
-  c?[['שמור','p',()=>{if(!save())return false;after?.()}],['ביטול','g'],['מחק כרטיסייה','d',()=>{const cut=cutCards([c.id]);after?.();toast('הכרטיסייה נמחקה','בטל',()=>{for(const[l,x]of cut)addCards(l,x);redraw()})}]]
-   :[['שמור והוסף עוד','p',()=>{if(save()){$('tf').value=$('tb').value='';im.f=[];im.b=[];th();$('tf').focus();toast('נוספה')}return false}],['שמור וסגור','',()=>save()||false],['סגור','g']]);
-  const th=()=>{for(const k of['f','b'])$('h'+k).innerHTML=im[k].map((i,n)=>`<div>${img(i,'תמונה '+(n+1))}<button data-x="${n}">הסר</button></div>`).join('')};th();
-  const addPics=async(k,files)=>{for(const f of files){up++;$('h'+k).insertAdjacentHTML('beforeend','<span class="mut">מעלה תמונה…</span>');try{im[k].push(await savePic(f))}catch(x){toast(x.he||'התמונה לא עלתה, נסה שוב')}up--;if(e.open&&$('hf'))th()}};
+function cardDlg(l,c,after,only){ // only='m': just the learner's own association
+  const ks=only?[only]:['f','b','m'],im={f:[...(c?.fi||[])],b:[...(c?.bi||[])],m:[...(c?.mi||[])]},was=c?[...im.f,...im.b,...im.m]:[];let up=0,last=ks[0];let dr=null;if(!c)try{dr=JSON.parse(localStorage.getItem(DR))}catch(e){}
+  const side=(k,t,v)=>`<div class="side" data-side="${k}"><label for="t${k}">${t}</label><textarea id="t${k}" dir="${dirOf(v||'')}" maxlength="15000"${k==='m'?' placeholder="סיפור, משפט מצחיק, ראשי תיבות או קשר לכרטיסייה אחרת"':''}>${esc(v)}</textarea><div class="th" id="h${k}"></div><div class="tools"><button data-t="pic">הוסף תמונה</button><button data-t="bold">מודגש</button>${k==='f'?'<button data-t="gap">הסתר מילה</button>':''}</div></div>`;
+  const val=k=>$('t'+k)?$('t'+k).value.trim():c[k]||'',read=()=>({f:val('f'),b:val('b'),m:val('m'),fi:im.f,bi:im.b,mi:im.m});
+  const save=()=>{if(up){toast('רגע, התמונה עוד עולה');return false}const v=read();if(only);else if(!v.f&&!v.fi.length){$('tf').focus();toast('חסרה שאלה');return false}
+    if(!only&&!holes(v.f).length&&!v.b&&!v.bi.length){$('tb').focus();toast('חסרה תשובה');return false}
+    const to=$('tl')?.value||l;if(c){saveNote(c,to,v);const now=new Set([...v.fi,...v.bi,...v.mi]);purge(was.filter(i=>!now.has(i)))}else{const n=make(v.f,v.b,v.fi,v.bi,Date.now(),v.m,v.mi);if($('tr').checked&&!holes(v.f).length)n.push(...make(v.b,v.f,v.bi,v.fi,Date.now(),v.m,v.mi));addCards(to,n);l=to;try{localStorage.removeItem(DR)}catch(e){}}return true};
+  const e=open(only?'האסוציאציה שלי':c?'עריכת כרטיסייה':'כרטיסייה חדשה',(only?'':side('f','שאלה',c?c.f:dr?.f)+side('b','תשובה',c?c.b:dr?.b))+side('m',only?'מה יעזור לי לזכור?':'האסוציאציה שלי, לא חובה',c?c.m:dr?.m)+`<p class="mut sm" style="margin-top:8px">אפשר להדביק תמונה ישר לתוך השדה, או לגרור אותה לכאן.</p>${c?'':'<label class="ck"><input type="checkbox" id="tr">ליצור גם כרטיסייה הפוכה, מהתשובה לשאלה</label>'}${only?'':`<label for="tl">שיעור</label><select id="tl">${lessonOpts(l)}</select>`}<input type="file" id="tp" accept="image/*" multiple hidden>`,
+  c?[['שמור','p',()=>{if(!save())return false;after?.()}],['ביטול','g'],...(only?[]:[['מחק כרטיסייה','d',()=>{const cut=cutCards([c.id]);after?.();toast('הכרטיסייה נמחקה','בטל',()=>{for(const[l,x]of cut)addCards(l,x);redraw()})}]])]
+   :[['שמור והוסף עוד','p',()=>{if(save()){$('tf').value=$('tb').value=$('tm').value='';im.f=[];im.b=[];im.m=[];th();$('tf').focus();toast('נוספה')}return false}],['שמור וסגור','',()=>save()||false],['סגור','g']]);
+  const th=()=>{for(const k of ks)$('h'+k).innerHTML=im[k].map((i,n)=>`<div>${img(i,'תמונה '+(n+1))}<button data-x="${n}">הסר</button></div>`).join('')};th();
+  const addPics=async(k,files)=>{for(const f of files){up++;$('h'+k).insertAdjacentHTML('beforeend','<span class="mut">מעלה תמונה…</span>');try{im[k].push(await savePic(f))}catch(x){toast(x.he||'התמונה לא עלתה, נסה שוב')}up--;if(e.open&&$('h'+k))th()}};
   e.querySelector('.b').onclick=x=>{const s=x.target.closest('.side')?.dataset.side,t=x.target.dataset;if(!s)return;const a=$('t'+s);
     if(t.x!=null){im[s].splice(+t.x,1);th()}
     if(t.t==='pic'){last=s;$('tp').click()}
@@ -388,8 +392,8 @@ function cardDlg(l,c,after){
   $('tp').onchange=()=>{addPics(last,[...$('tp').files]);$('tp').value=''};
   for(const s of e.querySelectorAll('.side')){const k=s.dataset.side;const only=d=>[...d.files].filter(f=>f.type.startsWith('image/'));
     s.onpaste=x=>{const f=only(x.clipboardData);if(f.length){x.preventDefault();addPics(k,f)}};s.ondragover=x=>{x.preventDefault();s.classList.add('over')};s.ondragleave=()=>s.classList.remove('over');s.ondrop=x=>{s.classList.remove('over');const f=only(x.dataTransfer);if(f.length){x.preventDefault();addPics(k,f)}}}
-  for(const k of['tf','tb'])$(k).oninput=()=>{$(k).dir=dirOf($(k).value);if(!c)try{localStorage.setItem(DR,JSON.stringify({f:$('tf').value,b:$('tb').value}))}catch(e){}};
-  e.onkeydown=x=>{if(x.key==='Enter'&&(x.ctrlKey||x.metaKey)){x.preventDefault();e.querySelector('.f .p').click()}};$('tf').focus()}
+  for(const k of ks.map(k=>'t'+k))$(k).oninput=()=>{$(k).dir=dirOf($(k).value);if(!c)try{localStorage.setItem(DR,JSON.stringify({f:$('tf').value,b:$('tb').value,m:$('tm').value}))}catch(e){}};
+  e.onkeydown=x=>{if(x.key==='Enter'&&(x.ctrlKey||x.metaKey)){x.preventDefault();e.querySelector('.f .p').click()}};$('t'+ks[0]).focus()}
 
 /* ---------- pictures ---------- */
 async function shrink(file,max,q){const u=URL.createObjectURL(file);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight));if(k===1&&file.size<5e5&&/png|jpeg|webp/.test(file.type)&&max>1000)return file;
@@ -397,8 +401,12 @@ async function shrink(file,max,q){const u=URL.createObjectURL(file);try{const i=
   catch(e){throw{he:'סוג התמונה לא נתמך. נסה JPG או PNG'}}finally{URL.revokeObjectURL(u)}}
 async function savePic(file){const b=file.type==='image/gif'&&file.size<4e6?file:await shrink(file,1600,.84),id=`${user.id}/${uid()}.${{'image/png':'png','image/webp':'webp','image/gif':'gif'}[b.type]||'jpg'}`;
   const up=()=>sb.storage.from('anki-images').upload(id,b,{contentType:b.type,cacheControl:'31536000'});let{error}=await up();if(error){await new Promise(r=>setTimeout(r,1200));({error}=await up())}if(error)throw{he:'התמונה לא עלתה. בדוק את החיבור ונסה שוב'};return id}
+$('zd').onclick=x=>{x.stopPropagation();const e=sess&&ix().card.get(sess.cur),id=zid;$('zoom').close();if(!e)return;const old=textOf(e.c),v={...old};
+  for(const k of['mi','bi','fi'])if(v[k].includes(id)){v[k]=v[k].filter(i=>i!==id);break}
+  if((!v.f&&!v.fi.length)||(!holes(v.f).length&&!v.b&&!v.bi.length)){toast('בלי התמונה הכרטיסייה תישאר ריקה. אפשר להחליף תמונה או טקסט בעריכה');return}
+  saveNote(e.c,e.L.l.id,v);draw();purge([id]);toast('התמונה נמחקה','בטל',()=>{const n=ix().card.get(e.c.id);if(n){saveNote(n.c,n.L.l.id,{...textOf(n.c),fi:old.fi,bi:old.bi,mi:old.mi});if(sess)draw()}})};
 $('zoom').onclick=e=>{if(e.target.tagName==='IMG')$('zoom').classList.toggle('x');else $('zoom').close()};
-const zoom=u=>{const z=$('zoom');z.classList.remove('x');z.querySelector('img').src=u;z.showModal()};
+let zid='';const zoom=(u,id)=>{zid=id||'';const z=$('zoom');$('zd').hidden=!zid||!sess?.cur;z.classList.remove('x');z.querySelector('img').src=u;z.showModal()};
 
 /* ---------- study ---------- */
 let sess=null;
@@ -420,7 +428,7 @@ function draw(){const s=sess,left=s.main.length+s.wait.length+(s.cur?1:0);$('sp'
   const e=s.cur&&ix().card.get(s.cur);if(s.cur&&!e)return next();
   if(!s.cur){$('stage').innerHTML=`<div class="done"><h2>סיימת</h2><p>ענית על ${cardsN(s.done)}${s.done?`, ידעת ${Math.round(s.ok/s.done*100)}%`:''}.</p><div class="row"><button class="p" data-a="quit">חזרה לקורסים</button></div></div>`;$('sa').innerHTML='';return}
   const c=e.c,o=schedOpt(e.L),Q=rich(c.cl?gap(c.f,c.cl,false):c.f)+pics(c.fi);
-  $('stage').innerHTML=`<div class="big">${s.show&&c.cl?rich(gap(c.f,c.cl,true))+pics(c.fi):Q}${s.show&&(c.b||c.bi?.length)?'<hr><div class="av">'+rich(c.b,'ans')+pics(c.bi)+'</div>':''}</div>`;
+  $('stage').innerHTML=`<div class="big">${s.show&&c.cl?rich(gap(c.f,c.cl,true))+pics(c.fi):Q}${s.show&&(c.b||c.bi?.length)?'<hr><div class="av">'+rich(c.b,'ans')+pics(c.bi)+'</div>':''}${s.show?(c.m||c.mi?.length?`<div class="mine"><h3>האסוציאציה שלי</h3>${rich(c.m||'','ans')}${pics(c.mi)}</div>`:'')+`<div class="row"><button data-e="m">${c.m||c.mi?.length?'שינוי האסוציאציה':'הוספת אסוציאציה'}</button><button data-e="all">עריכת הכרטיסייה</button></div>`:''}</div>`;
   $('sa').innerHTML='<div>'+(!s.show?'<button class="all" id="flip">הצג תשובה</button>':s.cram?'<button class="r1" data-r="1" style="grid-column:span 2">לא ידעתי</button><button class="r3" data-r="3" style="grid-column:span 2">ידעתי</button>':[['שוב',1],['קשה',2],['טוב',3],['קל',4]].map(([t,g])=>`<button class="r${g}" data-r="${g}">${t}<small>${label(c,g,o)}</small></button>`).join(''))+'</div>';
   if(!s.show){$('stage').scrollTop=0}}
 function flip(){if(sess?.cur&&!sess.show){sess.show=true;draw()}}
@@ -430,12 +438,12 @@ function rate(g){const s=sess;if(!s?.cur||!s.show)return;const e=ix().card.get(s
   s.done++;if(g>1)s.ok++;next()}
 function undo(){const s=sess,h=s?.hist.pop();if(!h)return;if(!h.cram){const now=C(h.id);if(now)setCard(h.id,{...now,...Object.fromEntries(Object.keys(fresh()).map(k=>[k,h.c[k]]))});logAdd({r:-1,n:h.nw?-1:0})}Object.assign(s,{main:h.main,wait:h.wait,done:h.done,ok:h.ok,cur:h.id,show:true});draw()}
 function quit(){sess=null;$('study').hidden=true;document.body.style.overflow='';flush();route()}
-$('sx').onclick=quit;$('su').onclick=undo;$('se').onclick=()=>{const e=ix().card.get(sess.cur);if(e)cardDlg(e.L.l.id,e.c,()=>draw())};
+$('sx').onclick=quit;$('su').onclick=undo;const edit=only=>{const e=ix().card.get(sess.cur);if(e)cardDlg(e.L.l.id,e.c,()=>draw(),only)};$('se').onclick=()=>edit('');
 $('sa').onclick=e=>{if(e.target.closest('#flip'))flip();const b=e.target.closest('[data-r]');if(b)rate(+b.dataset.r)};
-$('stage').onclick=e=>{const z=e.target.closest('[data-z]');if(z){const u=z.querySelector('img').src;if(u)zoom(u)}else if(e.target.closest('[data-a=quit]'))quit();else if(e.target.closest('.big')&&!String(getSelection()))flip()};
+$('stage').onclick=e=>{const z=e.target.closest('[data-z]');const ed=e.target.closest('[data-e]');if(z){const m=z.querySelector('img');if(m.src)zoom(m.src,m.dataset.p)}else if(ed)edit(ed.dataset.e==='m'?'m':'');else if(e.target.closest('[data-a=quit]'))quit();else if(e.target.closest('.big')&&!String(getSelection()))flip()};
 addEventListener('keydown',e=>{if(!sess||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
-  if(k==='Escape')quit();else if(k===' '||k==='Enter'){if(e.target.closest?.('.sh,.ims,.done'))return;e.preventDefault();sess.show?rate(3):flip()}
-  else if(sess.show&&'1234'.includes(k)&&k.length===1)rate(+k);else if('uUו'.includes(k))undo();else if('eEק'.includes(k)&&sess.cur){e.preventDefault();$('se').click()}});
+  if(k==='Escape')quit();else if(k===' '||k==='Enter'){if(e.target.closest?.('.sh,.ims,.done,[data-e]'))return;e.preventDefault();sess.show?rate(3):flip()}
+  else if(sess.show&&'1234'.includes(k)&&k.length===1)rate(+k);else if('uUו'.includes(k))undo();else if('eEק'.includes(k)&&sess.cur){e.preventDefault();$('se').click()}else if(sess.show&&'aAש'.includes(k)&&sess.cur){e.preventDefault();edit('m')}});
 
 /* ---------- import ---------- */
 const lib=(u,g)=>window[g]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no({he:'לא הצלחתי לטעון את כלי הקריאה. בדוק את החיבור ונסה שוב'});document.head.append(s)});
@@ -510,7 +518,7 @@ function setDlg(){const s=setg();let ret=s.ret;
   const e=open('הגדרות',`<label for="sn">כמה כרטיסיות חדשות ביום</label><input id="sn" type="number" min="0" max="9999" value="${+s.perDay}">
   <label>כמה חשוב לזכור</label><div class="seg">${[[.85,'85%, פחות חזרות'],[.9,'90%, מומלץ'],[.95,'95%, יותר חזרות']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===ret}">${t}</button>`).join('')}</div><p class="mut sm" style="margin-top:6px">הסיכוי שתזכור כרטיסייה ביום שבו היא חוזרת. מרווחי הזמן מחושבים לפי האלגוריתם FSRS.</p>
   <label>גיבוי</label><div class="tools" style="margin:0"><button id="bk">הורד קובץ גיבוי</button><button id="br">שחזור מקובץ</button></div><p class="mut sm" style="margin-top:6px">הכול נשמר בחשבון שלך ומופיע בכל מכשיר. הגיבוי כולל טקסט והתקדמות, והתמונות נשארות שמורות כאן.</p>
-  <label>מקשים בזמן לימוד</label><p class="sm">רווח: הצגת תשובה, ואז טוב. 1 שוב, 2 קשה, 3 טוב, 4 קל. U ביטול, E עריכה, Esc יציאה. בכרטיסייה חדשה, Ctrl+Enter שומר.</p>`,
+  <label>מקשים בזמן לימוד</label><p class="sm">רווח: הצגת תשובה, ואז טוב. 1 שוב, 2 קשה, 3 טוב, 4 קל. U ביטול, E עריכה, A אסוציאציה, Esc יציאה. בכרטיסייה חדשה, Ctrl+Enter שומר.</p>`,
   [['שמור','p',()=>{DB.meta.set('settings',{...DB.meta.get('settings'),perDay:lim(Math.round(+$('sn').value)||0,0,9999),ret});touch('meta','settings')}],['ביטול','g']]);
   e.querySelector('.seg').onclick=x=>{const b=x.target.closest('[data-v]');if(b){ret=+b.dataset.v;e.querySelectorAll('[data-v]').forEach(y=>y.setAttribute('aria-pressed',y===b))}};
   $('br').onclick=()=>importDlg();
