@@ -100,6 +100,7 @@ ul{list-style:none;margin:0;padding:0}
 .big{margin:auto;width:min(100%,760px);background:var(--card);border-radius:24px;padding:clamp(22px,4.5vw,46px);min-height:min(320px,50vh);display:flex;flex-direction:column;justify-content:center;gap:16px;box-shadow:0 9px 0 -4px color-mix(in srgb,var(--cb,var(--soft)) 74%,var(--ink))}
 .t{font-size:clamp(20px,2.6vw,25px);line-height:1.55;text-align:center;overflow-wrap:anywhere}.t.m{text-align:start}.t .li{padding-inline-start:1em}.t mark{background:none;color:var(--pri);font-weight:700}
 .t div:empty{height:.7em}.t.ans{font-size:clamp(18px,2.4vw,22px)}
+.av{display:grid;gap:16px}@media(min-width:900px){.big:has(.av .t):has(.av .ims){width:min(100%,1060px)}.av:has(.t):has(.ims){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}}
 .big hr{border:0;border-top:2px dashed var(--line);width:100%;margin:4px 0}
 .ims{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ims button{padding:0;background:none;max-width:100%;min-height:0}.ims img{display:block;max-width:100%;max-height:46vh;border-radius:14px;background:#fff}
 .ans4{padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}.ans4>div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -221,6 +222,16 @@ async function pull(all){ // rows changed since the last look
     if(me&&dirty.has(p)){if(x.k!=='boxes')continue;const m=new Map(me.cards.map(c=>[c.id,c]));for(const c of d.cards){const o=m.get(c.id);if(!o||(c.u||0)>(o.u||0))m.set(c.id,c)}me.cards=[...m.values()];me.u=Math.max(me.u,d.u)+1}
     else DB[x.k].set(x.id,d);ch=true}
   if(ch){rev++;if(ready)redraw()}}
+// ready-made courses (packs/index.json): everyone gets their own copy once. Raise v there, and give new cards that v, to send additions to everyone;
+// a course the learner deleted stays deleted, and cards they already have are never touched
+async function packs(){for(const p of await(await fetch('packs/index.json',{cache:'no-cache'})).json()){
+  const m=DB.meta.get('packs')||{v:{}},have=m.v[p.id]||0,cid='pk-'+p.id;if(have>=p.v)continue;
+  const d=await(await fetch(`packs/${p.id}.json?v=${p.v}`)).json();if(ready)return;
+  if(!have||DB.courses.has(cid)){const c=DB.courses.get(cid)||{id:cid,o:Date.now(),name:d.name,color:d.color,exam:'',lessons:[]},own=new Set([...DB.boxes.values()].flatMap(b=>b.cards.map(x=>x.id))),at=Date.now();
+    d.lessons.forEach(l=>{const lid=cid+'-'+l.id,add=l.cards.filter(x=>x.v>have&&!own.has(cid+'-'+x.id));if(!add.length)return;if(!c.lessons.some(x=>x.id===lid))c.lessons.push({id:lid,name:l.name});
+      for(let i=0;i<add.length;i+=40){const id=`${lid}-v${p.v}-${i/40}`;DB.boxes.set(id,{id,l:lid,cards:add.slice(i,i+40).map(x=>({id:cid+'-'+x.id,g:cid+'-'+x.id,cl:0,f:x.f,b:x.b,fi:x.fi||[],bi:x.bi||[],at,n:seq++,...fresh(),u:at}))});touch('boxes',id)}});
+    DB.courses.set(cid,c);touch('courses',cid)}
+  m.v[p.id]=p.v;DB.meta.set('packs',m);touch('meta','packs')}}
 const G='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.700-2 5-4.300 6.600v5.500h7C42.600 36.800 45 31.200 45 24.500z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7-5.500c-2 1.300-4.500 2.100-7.500 2.100-5.700 0-10.600-3.900-12.300-9.100H4.400v5.700C8 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200a13.300 13.300 0 0 1 0-8.400v-5.700H4.400a22 22 0 0 0 0 19.800z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.200-6.200C34.900 4.300 29.900 2 24 2 15.400 2 8 6.900 4.400 14.100l7.300 5.700C13.400 14.600 18.300 10.700 24 10.700z"/></svg>';
 function gate(note){sv('');for(const i of['q','bset','me','hero'])$(i).hidden=true;
   $('main').innerHTML=`<div class="empty"><div><h2>כרטיסיות שחוזרות בדיוק בזמן</h2><p class="mut" style="margin-bottom:22px">פותחים קורסים ושיעורים, מוסיפים כרטיסיות עם טקסט ותמונות, והמערכת מחשבת מתי לחזור על כל אחת. לכל אחד סביבה משלו, וההתקדמות נשמרת בכל מכשיר.</p><button class="gb" id="gin">${G}כניסה עם Google</button><p id="gm" role="status" style="margin-top:14px;font-weight:600">${esc(note)}</p><p class="mut sm" style="margin-top:14px">נשמרים השם, המייל ותמונת הפרופיל מחשבון גוגל, הכרטיסיות וההתקדמות. משתמשים אחרים לא רואים אותם, ואפשר למחוק הכול בכל רגע. <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></p></div><div class="pic" aria-hidden="true"><div class="k2"></div><div class="k0"></div><div>שאלה בצד אחד,<br>תשובה ותמונה בצד השני</div></div></div>`;
@@ -244,7 +255,7 @@ async function boot(){
 async function load(){sv('טוען…');
   try{await pull(true)}catch(e){console.warn(e);sv('');$('main').innerHTML='<h2>לא הצלחתי לטעון את הכרטיסיות</h2><p class="mut" style="margin:8px 0 18px">הן שמורות בחשבון שלך. בדוק את החיבור לאינטרנט ונסה שוב.</p><button class="p" id="again">נסה שוב</button>';$('again').onclick=load;return}
   try{const ks=await kv('readonly',s=>s.getAllKeys()),vs=await kv('readonly',s=>s.getAll());ks.forEach((p,i)=>{const[u,k,id]=p.split('/'),v=vs[i],me=DB[k]?.get(id);if(u!==user.id||!DB[k])return;if(v.gone){DB[k].delete(id);gone.add(k+'/'+id)}else if(!me||(v.d.u||0)>(me.u||0)){DB[k].set(id,v.d);dirty.add(k+'/'+id)}else kv('readwrite',s=>s.delete(p)).catch(()=>{})})}catch(e){}
-  start()}
+  await Promise.race([packs().catch(e=>console.warn('packs',e)),new Promise(r=>setTimeout(r,9000))]);start()}
 function start(){ready=true;rev++;sv('נשמר');$('q').hidden=$('bset').hidden=false;route();if(dirty.size||gone.size)later(100)}
 const look=()=>{if(ready&&!document.hidden&&!sess&&Date.now()-pulled>15000)pull().catch(()=>{})};addEventListener('visibilitychange',look);setInterval(look,60000);addEventListener('online',()=>{if(ready&&(dirty.size||gone.size))later(200)});
 for(const e of['pagehide','visibilitychange'])addEventListener(e,()=>{if(document.hidden||e==='pagehide')flush()});
@@ -290,7 +301,7 @@ const TAG={'\u0001':'<mark>','\u0002':'</mark>','\u0003':'<b>','\u0004':'</b>'};
 const gap=(f,cl,show)=>f.replace(/\{\{c(\d+)::([\s\S]*?)(?:::([^}]*))?\}\}/g,(m,n,t,h)=>+n!==cl?t:show?t.split('\n').map(x=>'\u0001'+x+'\u0002').join('\n'):'\u0001['+(h||'…')+']\u0002');
 function rich(s,cls=''){s=s.replace(/\*\*([^\n]+?)\*\*/g,'\u0003$1\u0004').trim();if(!s)return'';const ls=s.split('\n');
   return`<div class="t ${cls}${ls.length>2?' m':''}">`+ls.map(l=>{const he=/[\u0590-\u05FF]/.test(l),li=/^\s*[-•]\s+/.test(l);if(li)l=l.replace(/^\s*[-•]\s+/,'• ');return`<div dir="${he||!/[A-Za-z]/.test(l)?'rtl':'ltr'}"${li?' class="li"':''}>${l.split(/([\u0001-\u0004])/).map(p=>TAG[p]??(he?lat(p):esc(p))).join('')}</div>`}).join('')+'</div>'}
-const urls=new Map(),img=(i,alt,x='')=>`<img data-p="${esc(i)}" alt="${esc(alt)}"${urls.has(i)?` src="${esc(urls.get(i))}"`:''} ${x}>`;
+const urls=new Map(),urlOf=i=>/^packs\/[\w-]+\/[\w-]+\.(jpg|png|webp)$/.test(i)?i:urls.get(i),img=(i,alt,x='')=>`<img data-p="${esc(i)}" alt="${esc(alt)}"${urlOf(i)?` src="${esc(urlOf(i))}"`:''} ${x}>`;
 let hyd=0;async function hydrate(){hyd=0;const im=[...document.querySelectorAll('img[data-p]:not([src]):not([data-w])')];if(!im.length||!user)return;for(const e of im)e.dataset.w=1;const ids=[...new Set(im.map(e=>e.dataset.p))].filter(i=>!urls.has(i));
   if(ids.length){const{data}=await sb.storage.from('anki-images').createSignedUrls(ids,172800);for(const x of data||[])if(x.signedUrl)urls.set(x.path,x.signedUrl)}
   for(const e of im){const u=urls.get(e.dataset.p);if(u)e.src=u;else e.alt='התמונה לא זמינה'}}
@@ -409,7 +420,7 @@ function draw(){const s=sess,left=s.main.length+s.wait.length+(s.cur?1:0);$('sp'
   const e=s.cur&&ix().card.get(s.cur);if(s.cur&&!e)return next();
   if(!s.cur){$('stage').innerHTML=`<div class="done"><h2>סיימת</h2><p>ענית על ${cardsN(s.done)}${s.done?`, ידעת ${Math.round(s.ok/s.done*100)}%`:''}.</p><div class="row"><button class="p" data-a="quit">חזרה לקורסים</button></div></div>`;$('sa').innerHTML='';return}
   const c=e.c,o=schedOpt(e.L),Q=rich(c.cl?gap(c.f,c.cl,false):c.f)+pics(c.fi);
-  $('stage').innerHTML=`<div class="big">${s.show&&c.cl?rich(gap(c.f,c.cl,true))+pics(c.fi):Q}${s.show&&(c.b||c.bi?.length)?'<hr>'+rich(c.b,'ans')+pics(c.bi):''}</div>`;
+  $('stage').innerHTML=`<div class="big">${s.show&&c.cl?rich(gap(c.f,c.cl,true))+pics(c.fi):Q}${s.show&&(c.b||c.bi?.length)?'<hr><div class="av">'+rich(c.b,'ans')+pics(c.bi)+'</div>':''}</div>`;
   $('sa').innerHTML='<div>'+(!s.show?'<button class="all" id="flip">הצג תשובה</button>':s.cram?'<button class="r1" data-r="1" style="grid-column:span 2">לא ידעתי</button><button class="r3" data-r="3" style="grid-column:span 2">ידעתי</button>':[['שוב',1],['קשה',2],['טוב',3],['קל',4]].map(([t,g])=>`<button class="r${g}" data-r="${g}">${t}<small>${label(c,g,o)}</small></button>`).join(''))+'</div>';
   if(!s.show){$('stage').scrollTop=0}}
 function flip(){if(sess?.cur&&!sess.show){sess.show=true;draw()}}
