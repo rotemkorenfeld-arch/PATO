@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אנקי נקי</title>
+<meta name="description" content="כרטיסיות לימוד בעברית עם חזרות חכמות, קורסים, שיעורים ותמונות.">
+<meta property="og:title" content="אנקי נקי"><meta property="og:description" content="כרטיסיות לימוד עם חזרות חכמות. נכנסים עם גוגל, ולכל אחד הכרטיסיות וההתקדמות שלו.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffdf70'/%3E%3Crect x='9' y='6' width='15' height='20' rx='3' fill='%234a35c8' transform='rotate(-9 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17161f);--card:light-dark(#fff,#211f2c);--ink:light-dark(#1f1c33,#f1eff8);--mut:light-dark(#66627c,#aaa6bf);--line:light-dark(#e7e4ee,#35324a);--soft:light-dark(#f5f3f9,#2a2838);--pri:light-dark(#4a35c8,#a598ff);--onpri:light-dark(#fff,#17161f);--hero:light-dark(#ffdf70,#40370f);--red:light-dark(#c62f45,#ff8c9a);--org:light-dark(#a85a00,#ffb45e);--grn:light-dark(#127a50,#66d6a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Assistant,sans-serif;font-weight:600;line-height:1.1;margin:0;overflow-wrap:anywhere}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--soft);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.p{background:var(--pri);color:var(--onpri)}.g{background:none;padding:0 10px}.d{background:none;color:var(--red);padding:0 10px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input,select,textarea{font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--pri)}
+.w{max-width:1120px;margin:0 auto;padding-inline:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mut{color:var(--mut)}.sm{font-size:14px}.grow{flex:1}
+.k0{--cb:light-dark(#dcd6ff,#383163)}.k1{--cb:light-dark(#c9efdc,#1e4a39)}.k2{--cb:light-dark(#ffd5c7,#5c3226)}.k3{--cb:light-dark(#c8e6fb,#1f425a)}.k4{--cb:light-dark(#ffd0e1,#592c42)}.k5{--cb:light-dark(#ffe9a3,#52461a)}.k6{--cb:light-dark(#dff0b0,#3d4a1c)}.k7{--cb:light-dark(#e6e2dc,#403c38)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--hero)}
+.top{display:flex;align-items:center;gap:10px;padding-block:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;background:none;padding:0;font:600 22px Fredoka,Assistant,sans-serif}
+.logo i{width:24px;height:30px;border-radius:6px;background:var(--pri);transform:rotate(-9deg);box-shadow:-7px 2px 0 -1px var(--card)}
+#sv{font-size:14px;margin-inline-end:auto}
+.top input{width:210px;border-color:transparent}
+.top>button.g{background:var(--card)}
+#hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:end;padding-block:26px 34px}
+#hero h1{font-size:clamp(34px,5.4vw,52px)}
+#hero .sub{margin:10px 0 20px;font-size:18px}
+#hero .p{font-size:19px;min-height:54px;padding-inline:30px}
+.fc7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
+.fc7 div{text-align:center;font-size:14px}.fc7 i{display:block;background:var(--ink);opacity:.85;border-radius:7px;margin:4px 0;min-height:4px}.fc7 div:first-child i{background:var(--pri);opacity:1}
+.fc7 b{font:600 16px Fredoka,sans-serif}
+@media(max-width:700px){#hero{grid-template-columns:1fr;gap:22px}.top input{order:9;width:100%}}
+</style>
+<header>
+  <div class="w top">
+    <button class="logo" id="home" aria-label="מסך הבית"><i></i>אנקי נקי</button>
+    <span id="sv" role="status">מתחבר…</span>
+    <input id="q" hidden type="search" placeholder="חיפוש כרטיסייה" aria-label="חיפוש כרטיסייה">
+    <button class="g" id="bset" hidden>הגדרות</button>
+    <button class="g" id="me" hidden></button>
+  </div>
+  <div class="w" id="hero" hidden></div>
+</header>
+
+<style>
+main{padding-block:30px 80px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}.bar h2{font-size:30px;margin-inline-end:auto}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px}
+.deck{background:var(--cb);border-radius:20px;padding:20px;min-height:200px;display:flex;flex-direction:column;gap:6px;box-shadow:0 9px 0 -4px color-mix(in srgb,var(--cb) 78%,var(--ink)),0 18px 0 -9px color-mix(in srgb,var(--cb) 62%,var(--ink));cursor:pointer;transition:transform .15s}
+.deck:hover{transform:translateY(-3px)}
+.deck h3{font-size:25px}.deck h3 button{all:unset;cursor:pointer}.deck h3 button:focus-visible{outline:3px solid var(--pri);outline-offset:3px;border-radius:4px}
+.deck .row{margin-top:auto;justify-content:space-between}
+.num{font:600 34px/1 Fredoka,sans-serif}
+.deck .add,.chead button:not(.p){background:light-dark(#ffffffa6,#0003)}
+.pill{display:inline-block;font-size:14px;border-radius:20px;padding:2px 10px;background:light-dark(#ffffffa6,#0003);width:fit-content}
+.mix{display:flex;height:8px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--ink) 14%,transparent)}.mix i{display:block;height:100%}
+.empty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:26px}
+.empty h2{font-size:clamp(32px,5vw,46px);margin-bottom:12px}
+.pic{position:relative;height:280px}.pic div{position:absolute;inset:0;margin:auto;width:min(82%,330px);height:215px;border-radius:22px;background:var(--cb);padding:22px;display:grid;place-items:center;text-align:center;font:600 21px/1.3 Fredoka,sans-serif}
+.pic div:nth-child(1){transform:rotate(-9deg) translate(-12px,12px)}.pic div:nth-child(2){transform:rotate(6deg) translate(12px,2px)}
+.pic div:nth-child(3){background:var(--card);border:1.5px solid var(--line)}
+@media(max-width:700px){.empty{grid-template-columns:1fr}}
+.chead{background:var(--cb);border-radius:22px;padding:22px;margin-bottom:22px}.chead h2{font-size:clamp(28px,4.6vw,42px);margin:4px 0 10px}.chead .row{margin-top:16px}
+.crumb{background:none!important;padding:0;min-height:36px}
+ul{list-style:none;margin:0;padding:0}
+.les{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.les .nm{flex:1;text-align:start;background:none;padding:6px 8px;font-size:18px}.les .nm span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.les .mix{width:110px}@media(max-width:560px){.les .mix{display:none}}
+.gb{display:inline-flex;align-items:center;gap:12px;background:light-dark(#fff,#f1eff8);color:#1f1c33;border:1.5px solid var(--line);min-height:54px;font-size:18px;padding-inline:24px}
+.cards li{border-bottom:1px solid var(--line)}
+.cd{display:flex;width:100%;gap:14px;align-items:center;text-align:start;background:none;border-radius:0;padding:10px 6px;font-weight:400;min-height:60px}.cd:hover{background:var(--soft)}
+.cd img{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none}
+.cd .tx{flex:1}.cd .tx b,.cd .tx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:14px;white-space:nowrap}.c0{color:var(--pri)}.c1,.c3{color:var(--org)}.c2{color:var(--grn)}
+</style>
+<main class="w" id="main"><p class="mut">טוען את הקורסים…</p></main>
+
+<style>
+#study{position:fixed;inset:0;z-index:20;background:var(--cb,var(--bg));display:flex;flex-direction:column}
+.sh{display:flex;align-items:center;gap:6px;padding:8px 14px}.sh .tt{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{display:flex;gap:12px;font:600 17px Fredoka,sans-serif}
+.prog{height:5px;background:color-mix(in srgb,var(--ink) 14%,transparent)}.prog i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+#stage{flex:1;overflow:auto;padding:22px 16px;display:flex}
+.big{margin:auto;width:min(100%,760px);background:var(--card);border-radius:24px;padding:clamp(22px,4.5vw,46px);min-height:min(320px,50vh);display:flex;flex-direction:column;justify-content:center;gap:16px;box-shadow:0 9px 0 -4px color-mix(in srgb,var(--cb,var(--soft)) 74%,var(--ink))}
+.t{font-size:clamp(20px,2.6vw,25px);line-height:1.55;text-align:center;overflow-wrap:anywhere}.t.m{text-align:start}.t .li{padding-inline-start:1em}.t mark{background:none;color:var(--pri);font-weight:700}
+.t div:empty{height:.7em}.t.ans{font-size:clamp(18px,2.4vw,22px)}
+.big hr{border:0;border-top:2px dashed var(--line);width:100%;margin:4px 0}
+.ims{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ims button{padding:0;background:none;max-width:100%;min-height:0}.ims img{display:block;max-width:100%;max-height:46vh;border-radius:14px;background:#fff}
+.ans4{padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}.ans4>div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ans4 button{min-height:62px;padding:4px;line-height:1.2;background:var(--card);font-size:18px}.ans4 small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.ans4 .r1{color:var(--red)}.ans4 .r2{color:var(--org)}.ans4 .r3{color:var(--onpri);background:var(--pri)}.ans4 .r3 small{color:inherit}.ans4 .r4{color:var(--grn)}.ans4 .all{grid-column:1/-1;background:var(--pri);color:var(--onpri)}
+.done{margin:auto;text-align:center}.done h2{font-size:44px;margin-bottom:12px}.done .row{justify-content:center;margin-top:22px}
+#zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:#000d;overflow:auto}#zoom img{display:block;margin:auto;max-width:100%;max-height:100vh;cursor:zoom-in}#zoom.x img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+#zoom[open]{display:grid}#zoom button{position:fixed;top:12px;inset-inline-start:12px;background:#fff;color:#111}
+</style>
+<section id="study" hidden aria-label="לימוד">
+  <div class="sh"><button class="g" id="sx">יציאה</button><span class="tt" id="st"></span><span class="cnt" id="scnt"></span><button class="g" id="su">בטל</button><button class="g" id="se">עריכה</button></div>
+  <div class="prog"><i id="sp"></i></div>
+  <div id="stage"></div><div class="ans4" id="sa"></div>
+</section>
+<dialog id="zoom"><button id="zx">סגור</button><img alt="תמונה מוגדלת"></dialog>
+
+<style>
+dialog.dl{border:0;border-radius:22px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#120f24a6}
+.dl h2{font-size:26px;padding:22px 24px 4px}.dl .b{padding:4px 24px 16px}.dl .f{display:flex;flex-wrap:wrap;gap:8px;padding:14px 24px;position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line)}
+.dl label{display:block;font-weight:600;margin:16px 0 6px}.dl label.ck{display:flex;gap:10px;align-items:center;font-weight:400}
+.dl textarea{min-height:84px;resize:vertical;display:block}
+.side{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}.side.over{border-color:var(--pri);background:var(--soft)}.side label{margin-top:0}.side textarea{border:0;padding:4px;background:none}
+.th{display:flex;flex-wrap:wrap;gap:10px}.th div{position:relative}.th img{height:92px;border-radius:10px;display:block;background:#fff}.th button{position:absolute;top:4px;inset-inline-end:4px;min-height:30px;padding:0 9px;background:#1f1c33;color:#fff;font-size:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tools button{min-height:40px;padding:0 12px;font-size:15px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:44px;padding:0;background:var(--cb)}.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+#toast{position:fixed;inset:auto auto 22px 50%;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 18px;display:flex;gap:12px;align-items:center;width:max-content;max-width:92vw;border:0;margin:0;min-height:48px}
+#toast:not(:popover-open){display:none}
+#toast button{background:none;color:inherit;text-decoration:underline;padding:0 4px}
+</style>
+<dialog class="dl" id="dlg"></dialog>
+<dialog class="dl" id="ask"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+
+<script src="supabase.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const cardsN=n=>n===1?'כרטיסייה אחת':n+' כרטיסיות';
+const MIN=6e4,DAY=864e5;
+
+/* ---------- days: a study day starts at 04:00 ---------- */
+const dayStart=(t,add=0)=>{const d=new Date(t-4*36e5);d.setHours(4,0,0,0);d.setDate(d.getDate()+add);return d.getTime()};
+const dayKey=t=>{const d=new Date(t-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const daysBetween=(a,b)=>Math.round((dayStart(b)-dayStart(a))/DAY);
+const examDays=c=>{if(!c?.exam)return null;const[y,m,d]=c.exam.split('-').map(Number);return daysBetween(Date.now(),new Date(y,m-1,d,12).getTime())};
+
+/* ---------- FSRS-6 scheduler ---------- */
+const W=[.212,1.2931,2.3065,8.2956,6.4133,.8334,3.0194,.001,1.8722,.1666,.796,1.4835,.0614,.2629,1.6483,.6014,1.8729,.5425,.0912,.0658,.1542];
+const DEC=-W[20],FAC=Math.pow(.9,1/DEC)-1;
+const lim=(x,a,b)=>Math.min(b,Math.max(a,x));
+const recall=(t,S)=>Math.pow(1+FAC*t/S,DEC);
+const ivOf=(S,r)=>S/FAC*(Math.pow(r,1/DEC)-1);
+const D0=g=>W[4]-Math.exp(W[5]*(g-1))+1;
+function memory(c,g,now){
+  if(!c.S)return{S:W[g-1],D:lim(D0(g),1,10)};
+  const t=Math.max(0,daysBetween(c.last,now)),R=recall(t,c.S);let S;
+  if(t<1){let k=Math.exp(W[17]*(g-3+W[18]))*Math.pow(c.S,-W[19]);if(g>=3)k=Math.max(1,k);S=c.S*k}
+  else if(g===1)S=Math.min(W[11]*Math.pow(c.D,-W[12])*(Math.pow(c.S+1,W[13])-1)*Math.exp(W[14]*(1-R)),c.S/Math.exp(W[17]*W[18]));
+  else S=c.S*(1+Math.exp(W[8])*(11-c.D)*Math.pow(c.S,-W[9])*(Math.exp(W[10]*(1-R))-1)*(g===2?W[15]:1)*(g===4?W[16]:1));
+  const d1=c.D-W[6]*(g-3)*(10-c.D)/9;
+  return{S:lim(S,.01,36500),D:lim(W[7]*D0(4)+(1-W[7])*d1,1,10)};
+}
+const fuzz=(iv,c)=>{if(iv<4)return iv;let h=0;for(const ch of c.id+(c.rp||0))h=(h*31+ch.charCodeAt(0))|0;return iv*(1+((h>>>0)%1000/1000-.5)*.1)};
+function sched(c,g,now,o){ // o: {ret, exam: days to exam or null}
+  const x={...c,...memory(c,g,now),last:now,rp:(c.rp||0)+1};
+  const days=k=>{let v=Math.max(1,Math.round(fuzz(ivOf(memory(c,k,now).S,o.ret),c)));return Math.min(v,3650)};
+  const cap=v=>o.exam!=null&&o.exam>0?Math.min(v,Math.max(1,o.exam-1)):v;
+  const grad=v=>{x.s=2;x.st=0;x.iv=cap(v);x.due=dayStart(now,x.iv)};
+  if(c.s===2){
+    if(g===1){x.s=3;x.st=0;x.lp=(c.lp||0)+1;x.due=now+10*MIN}
+    else{const h=Math.min(days(2),days(3)),m=Math.max(days(3),h+1);grad(g===2?h:g===3?m:Math.max(days(4),m+1))}
+  }else if(c.s===3){
+    if(g===1)x.due=now+10*MIN;else if(g===2)x.due=now+15*MIN;else grad(g===3?days(3):Math.max(days(4),days(3)+1));
+  }else{
+    x.s=1;const st=c.s===1?c.st||0:0;x.st=st;
+    if(g===1){x.st=0;x.due=now+MIN}else if(g===2)x.due=now+(st?10:6)*MIN;
+    else if(g===3&&!st){x.st=1;x.due=now+10*MIN}
+    else grad(g===3?days(3):Math.max(days(4),days(3)+1));
+  }
+  return x;
+}
+const label=(c,g,o)=>{const now=Date.now(),x=sched(c,g,now,o);if(x.s!==2)return Math.round((x.due-now)/MIN)<=1?'דקה':Math.round((x.due-now)/MIN)+' דק׳';const d=x.iv;return d===1?'מחר':d<45?d+' ימים':d<365?Math.round(d/30.4)+' חודשים':(d/365).toFixed(1).replace('.0','')+' שנים'};
+
+/* ---------- store: courses / boxes of cards / meta ---------- */
+const DB={courses:new Map(),boxes:new Map(),meta:new Map()};
+const SB='https://pcqxasiwibdhtfntswdy.supabase.co',PK='sb_publishable_2hXpjvlGrv6lo2tuL_2DSw_yRrRRWbw'; // the public key: each learner sees only their own rows, by a rule in the database
+let sb=null,user=null,idb=null,last='',pulled=0,ready=false,rev=0,timer=0,busy=false,fails=0;
+const dirty=new Set(),gone=new Set();
+const sv=t=>{$('sv').textContent=t};
+function touch(k,id){const d=DB[k].get(id);if(!d)return;d.u=Math.max(Date.now(),(d.u||0)+1);dirty.add(k+'/'+id);gone.delete(k+'/'+id);rev++;later()}
+function drop(k,id){DB[k].delete(id);dirty.delete(k+'/'+id);gone.add(k+'/'+id);rev++;later()}
+function later(ms=700){sv('שומר…');clearTimeout(timer);timer=setTimeout(flush,ms)}
+async function flush(){
+  clearTimeout(timer);if(busy||!ready)return;busy=true;if(Date.now()-pulled>30000)await pull().catch(()=>{});
+  const work=[...[...dirty].map(p=>[p,1]),...[...gone].map(p=>[p,0])];let bad=null;
+  const run=async()=>{let j;while(!bad&&(j=work.shift())){const[p,w]=j,[k,id]=p.split('/');const d=DB[k].get(id);
+    try{if(w){if(!dirty.delete(p)||!d)continue;await put(k,id,clone(d))}else{if(!gone.delete(p))continue;await del(k,id)}}
+    catch(e){bad=e;(w?dirty:gone).add(p)}}};
+  await Promise.all([run(),run(),run()]);busy=false;
+  if(bad){console.warn(bad);fails++;sv(navigator.onLine?'השמירה נכשלה, מנסה שוב':'אין חיבור. נשמר במכשיר ויעלה כשתתחבר');timer=setTimeout(flush,Math.min(60000,3000*2**fails))}
+  else{fails=0;if(dirty.size||gone.size)later(200);else sv('נשמר')}
+}
+// every change is parked in the browser until the server confirms it, so closing the page offline loses nothing
+const send=async(k,id,d,gone)=>{const p=`${user.id}/${k}/${id}`;await kv('readwrite',s=>s.put({d,gone},p)).catch(()=>{});
+  const{error}=await sb.from('anki_docs').upsert({user_id:user.id,k,id,d:gone?{}:d,del:gone},{onConflict:'user_id,k,id'});if(error)throw error;await kv('readwrite',s=>s.delete(p)).catch(()=>{})};
+const put=(k,id,d)=>send(k,id,d,false),del=(k,id)=>send(k,id,{},true);
+const kv=(m,f)=>new Promise((ok,no)=>{if(!idb)return no(Error('idb'));const t=idb.transaction('kv',m),r=f(t.objectStore('kv'));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)});
+async function pull(all){ // rows changed since the last look
+  const got=[];let from=0,since=all?'':last;for(;;){let q=sb.from('anki_docs').select('k,id,d,del,updated_at').order('updated_at').order('k').order('id').range(from,from+499);if(since)q=q.gt('updated_at',new Date(Date.parse(since)-5000).toISOString());const{data,error}=await q;if(error)throw error;got.push(...data);if(data.length<500)break;from+=500}
+  pulled=Date.now();let ch=false;
+  for(const x of got){if(x.updated_at>last)last=x.updated_at;const p=x.k+'/'+x.id,me=DB[x.k]?.get(x.id),d=x.d;if(!DB[x.k]||gone.has(p))continue;
+    if(x.del){if(me&&!dirty.has(p)){DB[x.k].delete(x.id);ch=true}continue}
+    if(me&&(d.u||0)<=(me.u||0))continue;
+    if(me&&dirty.has(p)){if(x.k!=='boxes')continue;const m=new Map(me.cards.map(c=>[c.id,c]));for(const c of d.cards){const o=m.get(c.id);if(!o||(c.u||0)>(o.u||0))m.set(c.id,c)}me.cards=[...m.values()];me.u=Math.max(me.u,d.u)+1}
+    else DB[x.k].set(x.id,d);ch=true}
+  if(ch){rev++;if(ready)redraw()}}
+const G='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.700-2 5-4.300 6.600v5.500h7C42.600 36.800 45 31.200 45 24.500z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7-5.500c-2 1.300-4.500 2.100-7.500 2.100-5.700 0-10.600-3.900-12.300-9.100H4.400v5.700C8 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200a13.300 13.300 0 0 1 0-8.400v-5.700H4.400a22 22 0 0 0 0 19.800z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.200-6.200C34.900 4.300 29.900 2 24 2 15.400 2 8 6.900 4.400 14.100l7.300 5.700C13.400 14.600 18.300 10.700 24 10.700z"/></svg>';
+function gate(note){sv('');for(const i of['q','bset','me','hero'])$(i).hidden=true;
+  $('main').innerHTML=`<div class="empty"><div><h2>כרטיסיות שחוזרות בדיוק בזמן</h2><p class="mut" style="margin-bottom:22px">פותחים קורסים ושיעורים, מוסיפים כרטיסיות עם טקסט ותמונות, והמערכת מחשבת מתי לחזור על כל אחת. לכל אחד סביבה משלו, וההתקדמות נשמרת בכל מכשיר.</p><button class="gb" id="gin">${G}כניסה עם Google</button><p id="gm" role="status" style="margin-top:14px;font-weight:600">${esc(note)}</p><p class="mut sm" style="margin-top:14px">נשמרים השם והמייל מחשבון גוגל, הכרטיסיות וההתקדמות. משתמשים אחרים לא רואים אותם, ואפשר למחוק הכול בכל רגע.</p></div><div class="pic" aria-hidden="true"><div class="k2"></div><div class="k0"></div><div>שאלה בצד אחד,<br>תשובה ותמונה בצד השני</div></div></div>`;
+  $('gin').onclick=async()=>{$('gin').disabled=true;try{const s=await(await fetch(SB+'/auth/v1/settings',{headers:{apikey:PK}})).json();if(!s.external?.google){$('gm').textContent='הכניסה עם Google עוד לא הופעלה באתר.';$('gin').disabled=false;return}
+    const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)throw error}catch(e){console.warn(e);$('gm').textContent='זה לא הצליח. בדוק את החיבור ונסה שוב.';$('gin').disabled=false}}}
+const nameOf=u=>u.user_metadata?.full_name||u.user_metadata?.name||u.email||'';
+function meDlg(){open('החשבון שלי',`<p><b><bdi>${esc(nameOf(user))}</bdi></b></p><p class="mut"><bdi>${esc(user.email)}</bdi></p><p style="margin-top:12px">הכרטיסיות וההתקדמות נשמרות בחשבון הזה, ומופיעות בכל מכשיר שתיכנס בו.</p>`,[
+  ['התנתקות','p',async()=>{await flush();if((dirty.size||gone.size)&&!await ask('השינויים האחרונים עוד לא עלו לחשבון. הם יישארו במכשיר הזה ויעלו כשתיכנס שוב. להתנתק?','התנתק'))return false;await sb.auth.signOut({scope:'local'});location.reload()}],['סגור','g'],
+  ['מחיקת כל הנתונים','d',async()=>{if(!await ask('למחוק את כל הקורסים, הכרטיסיות, התמונות וההתקדמות שלך? אי אפשר לשחזר.','מחק הכול'))return false;clearTimeout(timer);
+    try{for(;;){const{data,error}=await sb.storage.from('anki-images').list(user.id,{limit:500});if(error)throw error;if(!data.length)break;const x=await sb.storage.from('anki-images').remove(data.map(f=>user.id+'/'+f.name));if(x.error)throw x.error;if(!x.data?.length)throw Error('storage')}
+      const{error}=await sb.from('anki_docs').delete().eq('user_id',user.id);if(error)throw error;dirty.clear();gone.clear();for(const p of await kv('readonly',s=>s.getAllKeys()).catch(()=>[]))if(p.startsWith(user.id+'/'))await kv('readwrite',s=>s.delete(p));await sb.auth.signOut({scope:'local'});location.reload()}
+    catch(e){console.warn(e);toast('המחיקה לא הושלמה, נסה שוב');return false}}]])}
+async function boot(){
+  try{idb=await new Promise((ok,no)=>{const r=indexedDB.open('anki-site',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}catch(e){}
+  const back=/[?&](code|error|error_description)=/.test(location.search);
+  sb=supabase.createClient(SB,PK,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storageKey:'anki-auth'}});
+  const{data}=await sb.auth.getSession();if(back)history.replaceState(null,'',location.pathname);
+  if(!data.session)return gate(back?'הכניסה לא הושלמה. נסה שוב.':'');
+  user=data.session.user;sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'||(s&&s.user.id!==user.id))location.reload()});
+  $('me').textContent=nameOf(user).split(/[ @]/)[0];$('me').hidden=false;$('me').onclick=()=>{if(ready)meDlg()};await load()}
+async function load(){sv('טוען…');
+  try{await pull(true)}catch(e){console.warn(e);sv('');$('main').innerHTML='<h2>לא הצלחתי לטעון את הכרטיסיות</h2><p class="mut" style="margin:8px 0 18px">הן שמורות בחשבון שלך. בדוק את החיבור לאינטרנט ונסה שוב.</p><button class="p" id="again">נסה שוב</button>';$('again').onclick=load;return}
+  try{const ks=await kv('readonly',s=>s.getAllKeys()),vs=await kv('readonly',s=>s.getAll());ks.forEach((p,i)=>{const[u,k,id]=p.split('/'),v=vs[i],me=DB[k]?.get(id);if(u!==user.id||!DB[k])return;if(v.gone){DB[k].delete(id);gone.add(k+'/'+id)}else if(!me||(v.d.u||0)>(me.u||0)){DB[k].set(id,v.d);dirty.add(k+'/'+id)}else kv('readwrite',s=>s.delete(p)).catch(()=>{})})}catch(e){}
+  start()}
+function start(){ready=true;rev++;sv('נשמר');$('q').hidden=$('bset').hidden=false;route();if(dirty.size||gone.size)later(100)}
+const look=()=>{if(ready&&!document.hidden&&!sess&&Date.now()-pulled>15000)pull().catch(()=>{})};addEventListener('visibilitychange',look);setInterval(look,60000);addEventListener('online',()=>{if(ready&&(dirty.size||gone.size))later(200)});
+for(const e of['pagehide','visibilitychange'])addEventListener(e,()=>{if(document.hidden||e==='pagehide')flush()});
+
+/* ---------- reading the data ---------- */
+let ixr=-1,IX;
+function ix(){if(ixr===rev)return IX;ixr=rev;IX={card:new Map(),les:new Map(),c:[]};
+  IX.c=[...DB.courses.values()].sort((a,b)=>(a.o||0)-(b.o||0));for(const c of IX.c)for(const l of c.lessons||[])IX.les.set(l.id,{c,l,cards:[]});
+  for(const b of DB.boxes.values()){const L=IX.les.get(b.l);if(L)for(const c of b.cards){IX.card.set(c.id,{c,b,L});L.cards.push(c)}}
+  for(const L of IX.les.values())L.cards.sort((a,b)=>(a.at||0)-(b.at||0)||(a.n||0)-(b.n||0));return IX}
+const cardsIn=ids=>ids.flatMap(i=>ix().les.get(i)?.cards||[]);
+const allL=()=>[...ix().les.keys()],lids=c=>(c.lessons||[]).map(l=>l.id);
+const setg=()=>({perDay:50,ret:.9,...DB.meta.get('settings')});
+const logOf=key=>DB.meta.get('log-'+key.slice(0,7))?.days?.[key]||{n:0,r:0,x:0};
+function logAdd(p){const key=dayKey(Date.now()),id='log-'+key.slice(0,7);if(!DB.meta.has(id))DB.meta.set(id,{days:{}});const m=DB.meta.get(id),d=m.days[key]={n:0,r:0,x:0,...m.days[key]};for(const k in p)d[k]=Math.max(0,d[k]+p[k]);touch('meta',id)}
+const newLeft=()=>{const d=logOf(dayKey(Date.now()));return Math.max(0,setg().perDay+(d.x||0)-d.n)};
+function stat(cs){const end=dayStart(Date.now(),1);const r={n:0,l:0,d:0,y:0,m:0,t:cs.length};for(const c of cs){if(!c.s)r.n++;else if(c.s!==2)r.l++;else{if(c.due<end)r.d++;(c.iv>=21)?r.m++:r.y++}}r.today=r.d+r.l+Math.min(r.n,newLeft());return r}
+const schedOpt=L=>({ret:setg().ret,exam:examDays(L.c)});
+
+/* ---------- changing the data ---------- */
+const fresh=()=>({s:0,st:0,due:0,S:0,D:0,iv:0,last:0,rp:0,lp:0});
+function addCards(l,cs){const own=[...DB.boxes.values()].filter(b=>b.l===l);let b=own.find(b=>b.cards.length<40&&b.cards.reduce((s,c)=>s+c.f.length+c.b.length,0)<4e4),t=new Set();
+  for(const c of cs){if(!b||b.cards.length>=40||b.cards.reduce((s,x)=>s+x.f.length+x.b.length,0)>4e4){b={id:uid(),l,cards:[]};DB.boxes.set(b.id,b)}c.u=Date.now();b.cards.push(c);t.add(b.id)}
+  for(const i of t)touch('boxes',i);rev++}
+function cutCards(ids){const s=new Set(ids),out=[];for(const b of [...DB.boxes.values()]){const k=b.cards.filter(c=>!s.has(c.id));if(k.length===b.cards.length)continue;out.push([b.l,b.cards.filter(c=>s.has(c.id))]);b.cards=k;k.length?touch('boxes',b.id):drop('boxes',b.id)}return out}
+function wipeLesson(l){for(const b of [...DB.boxes.values()])if(b.l===l)drop('boxes',b.id)}
+function setCard(id,x){const e=ix().card.get(id);if(!e)return;const i=e.b.cards.findIndex(c=>c.id===id);e.b.cards[i]={...x,u:Date.now()};touch('boxes',e.b.id)}
+const holes=f=>[...new Set([...f.matchAll(/\{\{c(\d+)::/g)].map(m=>+m[1]))].sort((a,b)=>a-b);
+let seq=0;
+function make(f,b,fi=[],bi=[],at=Date.now()){const g=uid();return(holes(f).length?holes(f):[0]).map(cl=>({id:uid(),g,cl,f,b,fi,bi,at,n:seq++,...fresh()}))}
+function saveNote(c,l,v){ // edit a card and the other gaps cut from the same text
+  const e=ix().card.get(c.id);if(!e)return;const sib=c.cl?e.L.cards.filter(x=>x.g===c.g&&x.cl):[c],want=holes(v.f).length?holes(v.f):[0],left=[...sib],add=[];
+  const pick=want.map(w=>{const i=left.findIndex(x=>x.cl===w);return i>=0?left.splice(i,1)[0]:null});
+  want.forEach((cl,i)=>{const o=pick[i]||left.shift();if(o)setCard(o.id,{...ix().card.get(o.id).c,...v,cl});else add.push({id:uid(),g:c.g,cl,...v,at:c.at,n:seq++,...fresh()})});
+  if(left.length)cutCards(left.map(x=>x.id));if(add.length)addCards(e.L.l.id,add);
+  if(l!==e.L.l.id){const mv=ix().les.get(e.L.l.id).cards.filter(x=>x.g===c.g&&(x.cl||x.id===c.id));cutCards(mv.map(x=>x.id));addCards(l,mv)}
+}
+
+/* ---------- card text ---------- */
+const LAT=/[A-Za-z0-9\u0370-\u03FF](?:[A-Za-z0-9\u0370-\u03FF\-–\/+'’.,=×]*[A-Za-z0-9\u0370-\u03FF])?[+%]?(?: ?[A-Za-z0-9\u0370-\u03FF](?:[A-Za-z0-9\u0370-\u03FF\-–\/+'’.,=×]*[A-Za-z0-9\u0370-\u03FF])?[+%]?)*/g;
+const lat=s=>{let o='',i=0;for(const m of s.matchAll(LAT)){o+=esc(s.slice(i,m.index))+'<bdi>'+esc(m[0])+'</bdi>';i=m.index+m[0].length}return o+esc(s.slice(i))};
+const TAG={'\u0001':'<mark>','\u0002':'</mark>','\u0003':'<b>','\u0004':'</b>'};
+const gap=(f,cl,show)=>f.replace(/\{\{c(\d+)::([\s\S]*?)(?:::([^}]*))?\}\}/g,(m,n,t,h)=>+n!==cl?t:show?t.split('\n').map(x=>'\u0001'+x+'\u0002').join('\n'):'\u0001['+(h||'…')+']\u0002');
+function rich(s,cls=''){s=s.replace(/\*\*([^\n]+?)\*\*/g,'\u0003$1\u0004').trim();if(!s)return'';const ls=s.split('\n');
+  return`<div class="t ${cls}${ls.length>2?' m':''}">`+ls.map(l=>{const he=/[\u0590-\u05FF]/.test(l),li=/^\s*[-•]\s+/.test(l);if(li)l=l.replace(/^\s*[-•]\s+/,'• ');return`<div dir="${he||!/[A-Za-z]/.test(l)?'rtl':'ltr'}"${li?' class="li"':''}>${l.split(/([\u0001-\u0004])/).map(p=>TAG[p]??(he?lat(p):esc(p))).join('')}</div>`}).join('')+'</div>'}
+const urls=new Map(),img=(i,alt,x='')=>`<img data-p="${esc(i)}" alt="${esc(alt)}"${urls.has(i)?` src="${esc(urls.get(i))}"`:''} ${x}>`;
+let hyd=0;async function hydrate(){hyd=0;const im=[...document.querySelectorAll('img[data-p]:not([src]):not([data-w])')];if(!im.length||!user)return;for(const e of im)e.dataset.w=1;const ids=[...new Set(im.map(e=>e.dataset.p))].filter(i=>!urls.has(i));
+  if(ids.length){const{data}=await sb.storage.from('anki-images').createSignedUrls(ids,172800);for(const x of data||[])if(x.signedUrl)urls.set(x.path,x.signedUrl)}
+  for(const e of im){const u=urls.get(e.dataset.p);if(u)e.src=u;else e.alt='התמונה לא זמינה'}}
+new MutationObserver(()=>{hyd=hyd||setTimeout(()=>hydrate().catch(()=>{}),0)}).observe(document.body,{childList:true,subtree:true});
+const pics=a=>a?.length?`<div class="ims">${a.map(i=>`<button data-z aria-label="הגדלת תמונה">${img(i,'תמונה בכרטיסייה')}</button>`).join('')}</div>`:'';
+const dirOf=s=>/[\u0590-\u05FF]/.test(s)||!/[A-Za-z]/.test(s)?'rtl':'ltr';
+const bidi=s=>`<bdi dir="${dirOf(s)}">${dirOf(s)==='rtl'?lat(s):esc(s)}</bdi>`;
+const plain=s=>gap(s,-1,1).replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+
+/* ---------- small ui ---------- */
+let tt=0;
+function toast(t,act,fn){const e=$('toast');e.textContent=t;if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{e.hidePopover();fn()};e.append(b)}if(e.matches(':popover-open'))e.hidePopover();e.showPopover();clearTimeout(tt);tt=setTimeout(()=>e.matches(':popover-open')&&e.hidePopover(),act?8000:3500)}
+function open(title,html,btns,el=$('dlg')){el.innerHTML=`<h2>${esc(title)}</h2><div class="b">${html}</div><div class="f"></div>`;const f=el.querySelector('.f');
+  for(const[t,c,fn]of btns){const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=async()=>{b.disabled=true;const r=await fn?.();b.disabled=false;if(r!==false)el.close()};f.append(b)}
+  if(!el.open)el.showModal();el.scrollTop=0;return el}
+const ask=(t,yes)=>new Promise(ok=>{let v=false;const e=open(t,'',[[yes,'p',()=>{v=true}],['ביטול','g']],$('ask'));e.onclose=()=>ok(v)});
+$('dlg').addEventListener('close',()=>redraw());
+
+/* ---------- views ---------- */
+const go=h=>{if(location.hash==='#'+h||(!h&&!location.hash))route();else location.hash=h};
+function redraw(){if(ready&&!$('dlg').open&&!sess){const y=scrollY;route();scrollTo(0,y)}else if(sess&&!sess.cur)draw()}
+function route(){if(!ready)return;const h=location.hash.slice(1),q=$('q').value.trim();
+  if(q)return vSearch(q);
+  if(h.startsWith('l-')&&ix().les.has(h.slice(2)))return vLesson(h.slice(2));
+  if(h.startsWith('c-')&&DB.courses.has(h.slice(2)))return vCourse(DB.courses.get(h.slice(2)));vHome()}
+const mix=s=>{const p=x=>s.t?x/s.t*100:0;return`<div class="mix" title="${s.m} ידועות היטב, ${s.y} בתהליך, ${s.l} בלמידה, ${s.n} חדשות"><i style="width:${p(s.m)}%;background:var(--grn)"></i><i style="width:${p(s.y)}%;background:var(--pri)"></i><i style="width:${p(s.l)}%;background:var(--org)"></i></div>`};
+const examTx=c=>{const d=examDays(c);return d==null||d<0?'':d===0?'המבחן היום':d===1?'המבחן מחר':`${d} ימים למבחן`};
+const kl=c=>'k'+(((c.color|0)%8+8)%8);
+function vHome(){
+  const cs=ix().c,H=$('hero'),M=$('main');H.hidden=!cs.length;
+  if(!cs.length){M.innerHTML=`<div class="empty"><div><h2>פותחים קורס ומתחילים</h2><p class="mut" style="margin-bottom:22px">קורס, בתוכו שיעורים, ובכל שיעור כרטיסיות עם טקסט ותמונות. אחרי כל תשובה המערכת קובעת מתי הכרטיסייה תחזור.</p><div class="row"><button class="p" data-a="course">קורס חדש</button><button data-a="import">ייבוא מאנקי או מקובץ</button></div></div><div class="pic" aria-hidden="true"><div class="k2"></div><div class="k0"></div><div>שאלה בצד אחד,<br>תשובה ותמונה בצד השני</div></div></div>`;return}
+  const all=cardsIn(allL()),s=stat(all),lg=logOf(dayKey(Date.now())),now=Date.now();
+  const f=[s.today,0,0,0,0,0,0];for(const c of all)if(c.s===2){const d=daysBetween(now,c.due);if(d>0&&d<7)f[d]++}const mx=Math.max(1,...f);
+  let run=0;for(let i=lg.r?0:1;logOf(dayKey(dayStart(now,-i)+36e5)).r;i++)run++;
+  const wait=s.n-Math.min(s.n,newLeft());
+  H.innerHTML=`<div><h1>${s.today?(s.today===1?'כרטיסייה אחת מחכה היום':s.today+' כרטיסיות מחכות היום'):s.t?'סיימת להיום':'עכשיו מוסיפים כרטיסיות'}</h1><p class="sub">${s.today?`${[[s.d,'לחזרה'],[s.l,'בלמידה'],[Math.min(s.n,newLeft()),Math.min(s.n,newLeft())===1?'חדשה':'חדשות']].filter(x=>x[0]).map(x=>x.join(' ')).join(', ')}`:s.t?(f[1]?`מחר יחזרו ${cardsN(f[1])}`:'אין חזרות למחר'):'היכנס לקורס, פתח שיעור והוסף לו כרטיסיות'}${lg.r?`. ענית היום על ${lg.r}`:''}${run>1?`. ${run} ימים ברצף`:''}</p><div class="row">${s.today?'<button class="p" data-a="studyall">מתחילים</button>':''}${wait?`<button data-a="more" data-n="20">עוד ${Math.min(20,wait)} חדשות להיום</button>`:''}</div></div>
+  ${s.t?`<div class="fc7" aria-label="עומס החזרות בשבוע הקרוב">${f.map((n,i)=>`<div><b>${n}</b><i style="height:${Math.round(n/mx*96)}px"></i>${i?new Date(dayStart(now,i)+36e5).toLocaleDateString('he-IL',{weekday:'narrow'}):'היום'}</div>`).join('')}</div>`:''}`;
+  M.innerHTML=`<div class="bar"><h2>הקורסים שלי</h2><button data-a="import">ייבוא</button><button class="p" data-a="course">קורס חדש</button></div><div class="decks">${cs.map(c=>{const s=stat(cardsIn(lids(c))),n=lids(c).length;return`<article class="deck ${kl(c)}" data-a="goc" data-c="${esc(c.id)}"><h3><button>${esc(c.name)}</button></h3><p class="sm">${n===1?'שיעור אחד':n+' שיעורים'}, ${cardsN(s.t)}</p>${examTx(c)?`<span class="pill">${examTx(c)}</span>`:''}<div class="row"><span><span class="num">${s.today}</span> להיום</span>${s.t?`<button class="${s.today?'p':'add'}" data-a="studyc" data-c="${esc(c.id)}">${s.today?'למד':'חזרה חופשית'}</button>`:''}</div>${mix(s)}</article>`}).join('')}</div>`;
+}
+function vCourse(c){$('hero').hidden=true;const s=stat(cardsIn(lids(c)));
+  $('main').innerHTML=`<div class="chead ${kl(c)}"><button class="crumb" data-a="home">כל הקורסים</button><h2>${esc(c.name)}</h2><p>${cardsN(s.t)}, ${s.today} להיום${examTx(c)?', '+examTx(c):''}</p><div class="row">${s.t?`<button class="p" data-a="studyc" data-c="${esc(c.id)}">${s.today?'למד את הקורס':'חזרה חופשית'}</button>`:''}${s.t&&s.today?`<button data-a="cramc" data-c="${esc(c.id)}">חזרה חופשית</button>`:''}<button data-a="import" data-c="${esc(c.id)}">ייבוא</button><button data-a="course" data-c="${esc(c.id)}">עריכת הקורס</button></div></div>
+  <div class="bar"><h2>שיעורים</h2><button class="p" data-a="lesson" data-c="${esc(c.id)}">שיעור חדש</button></div>
+  <ul>${lids(c).map(i=>{const L=ix().les.get(i),s=stat(L.cards);return`<li class="les"><button class="nm" data-a="gol" data-l="${esc(i)}">${esc(L.l.name)}<span>${s.t?`${cardsN(s.t)}, ${s.today} להיום`:'עוד אין כרטיסיות'}</span></button>${s.t?mix(s):''}${s.t?`<button data-a="studyl" data-l="${esc(i)}">${s.today?'למד':'חזרה'}</button>`:`<button data-a="card" data-l="${esc(i)}">הוספה</button>`}</li>`}).join('')||'<li class="mut">הקורס ריק. הוסף שיעור ראשון.</li>'}</ul>`}
+const due=c=>{if(!c.s)return'חדשה';if(c.s!==2)return'בלמידה';const d=daysBetween(Date.now(),c.due);return d<=0?'לחזרה היום':d===1?'מחר':`בעוד ${d} ימים`};
+const listHTML=(cs,where)=>`<ul class="cards">${cs.slice(0,250).map(c=>{const im=c.fi?.[0]||c.bi?.[0];return`<li><button class="cd" data-a="edit" data-i="${esc(c.id)}">${im?img(im,'','loading="lazy"'):''}<span class="tx"><b>${bidi(plain(c.f)||'תמונה')}</b><span class="mut">${where?esc(ix().card.get(c.id).L.c.name+', '+ix().card.get(c.id).L.l.name):c.cl?'השלמה '+c.cl:bidi(plain(c.b)||(c.bi?.length?'תמונה':''))}</span></span><span class="chip c${c.s|0}">${due(c)}</span></button></li>`}).join('')}</ul>${cs.length>250?`<p class="mut" style="margin-top:12px">מוצגות 250 מתוך ${cs.length}. חפש כדי למצוא את השאר.</p>`:''}`;
+function vLesson(l){$('hero').hidden=true;const{c,l:L,cards}=ix().les.get(l),s=stat(cards);
+  $('main').innerHTML=`<div class="chead ${kl(c)}"><button class="crumb" data-a="goc" data-c="${esc(c.id)}">${esc(c.name)}</button><h2>${esc(L.name)}</h2><p>${cardsN(s.t)}, ${s.today} להיום</p><div class="row">${s.t?`<button class="p" data-a="studyl" data-l="${esc(l)}">${s.today?'למד את השיעור':'חזרה חופשית'}</button>`:''}${s.t&&s.today?`<button data-a="craml" data-l="${esc(l)}">חזרה חופשית</button>`:''}<button data-a="import" data-c="${esc(c.id)}" data-l="${esc(l)}">ייבוא</button><button data-a="lesson" data-c="${esc(c.id)}" data-l="${esc(l)}">עריכת השיעור</button></div></div>
+  <div class="bar"><h2>כרטיסיות</h2><button class="p" data-a="card" data-l="${esc(l)}">כרטיסייה חדשה</button></div>${s.t?listHTML(cards):'<p class="mut">השיעור ריק. הוסף כרטיסייה, או ייבא רשימה מוכנה.</p>'}`}
+function vSearch(q){$('hero').hidden=true;const k=q.toLowerCase(),r=[...ix().card.values()].map(e=>e.c).filter(c=>(c.f+' '+c.b).toLowerCase().includes(k));
+  $('main').innerHTML=`<div class="bar"><h2>${r.length?`נמצאו ${cardsN(r.length)}`:'לא נמצאו כרטיסיות'}</h2><button data-a="clear">ניקוי החיפוש</button></div>${listHTML(r,true)}`}
+
+/* ---------- dialogs ---------- */
+function courseDlg(c){let col=c?.color??DB.courses.size%8;
+  const e=open(c?'עריכת קורס':'קורס חדש',`<label for="cn">שם הקורס</label><input id="cn" value="${esc(c?.name)}"><label>צבע</label><div class="sw">${[0,1,2,3,4,5,6,7].map(i=>`<button class="k${i}" data-k="${i}" aria-label="צבע ${i+1}" aria-pressed="${i===col}"></button>`).join('')}</div><label for="cx">תאריך מבחן, לא חובה</label><input id="cx" type="date" value="${esc(c?.exam)}"><p class="mut sm" style="margin-top:6px">עם תאריך, כל כרטיסייה שתלמד תחזור לפחות פעם אחת לפני המבחן.</p>`,
+  [[c?'שמור':'צור קורס','p',()=>{const n=$('cn').value.trim();if(!n){$('cn').focus();return false}const d=c||{id:uid(),o:Date.now(),lessons:[]};Object.assign(d,{name:n,color:col,exam:$('cx').value});DB.courses.set(d.id,d);touch('courses',d.id);if(!c)setTimeout(()=>go('c-'+d.id))}],['ביטול','g'],
+   ...(c?[['מחק קורס','d',async()=>{if(!await ask(`למחוק את ${c.name} עם ${cardsN(cardsIn(lids(c)).length)}? אי אפשר לשחזר.`,'מחק'))return false;lids(c).forEach(wipeLesson);drop('courses',c.id);setTimeout(()=>go(''))}]]:[])]);
+  e.querySelector('.sw').onclick=x=>{const b=x.target.closest('[data-k]');if(b){col=+b.dataset.k;e.querySelectorAll('[data-k]').forEach(y=>y.setAttribute('aria-pressed',y===b))}};$('cn').focus()}
+function lessonDlg(c,l){const L=l&&c.lessons.find(x=>x.id===l);
+  const mv=d=>()=>{const i=c.lessons.indexOf(L),j=i+d;if(j>=0&&j<c.lessons.length){c.lessons.splice(i,1);c.lessons.splice(j,0,L);touch('courses',c.id)}return false};
+  open(L?'עריכת שיעור':'שיעור חדש',`<label for="ln">שם השיעור</label><input id="ln" value="${esc(L?.name)}">${L?'<div class="tools"><button id="lu">הזז למעלה</button><button id="ld">הזז למטה</button><button id="lr">איפוס התקדמות</button></div>':''}`,
+  [[L?'שמור':'הוסף שיעור','p',()=>{const n=$('ln').value.trim();if(!n){$('ln').focus();return false}let id=l;if(L)L.name=n;else c.lessons.push({id:id=uid(),name:n});touch('courses',c.id);if(!L)setTimeout(()=>go('l-'+id))}],['ביטול','g'],
+   ...(L?[['מחק שיעור','d',async()=>{if(!await ask(`למחוק את ${L.name} עם ${cardsN(cardsIn([l]).length)}? אי אפשר לשחזר.`,'מחק'))return false;wipeLesson(l);c.lessons=c.lessons.filter(x=>x!==L);touch('courses',c.id);setTimeout(()=>go('c-'+c.id))}]]:[])]);
+  if(L){$('lu').onclick=()=>{mv(-1)();toast('השיעור הוזז')};$('ld').onclick=()=>{mv(1)();toast('השיעור הוזז')};$('lr').onclick=async()=>{if(await ask('כל הכרטיסיות בשיעור יחזרו להיות חדשות. להמשיך?','אפס')){for(const b of DB.boxes.values())if(b.l===l){b.cards=b.cards.map(x=>({...x,...fresh(),u:Date.now()}));touch('boxes',b.id)}toast('ההתקדמות אופסה')}}}
+  $('ln').focus()}
+
+const lessonOpts=l=>ix().c.map(c=>`<optgroup label="${esc(c.name)}">${(c.lessons||[]).map(x=>`<option value="${esc(x.id)}"${x.id===l?' selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
+const DR='anki-site-draft';
+function cardDlg(l,c,after){
+  const im={f:[...(c?.fi||[])],b:[...(c?.bi||[])]};let up=0,last='f';let dr=null;if(!c)try{dr=JSON.parse(localStorage.getItem(DR))}catch(e){}
+  const side=(k,t,v)=>`<div class="side" data-side="${k}"><label for="t${k}">${t}</label><textarea id="t${k}" dir="${dirOf(v||'')}" maxlength="15000">${esc(v)}</textarea><div class="th" id="h${k}"></div><div class="tools"><button data-t="pic">הוסף תמונה</button><button data-t="bold">מודגש</button>${k==='f'?'<button data-t="gap">הסתר מילה</button>':''}</div></div>`;
+  const read=()=>({f:$('tf').value.trim(),b:$('tb').value.trim(),fi:im.f,bi:im.b});
+  const save=()=>{if(up){toast('רגע, התמונה עוד עולה');return false}const v=read();if(!v.f&&!v.fi.length){$('tf').focus();toast('חסרה שאלה');return false}
+    if(!holes(v.f).length&&!v.b&&!v.bi.length){$('tb').focus();toast('חסרה תשובה');return false}
+    const to=$('tl').value;if(c)saveNote(c,to,v);else{const n=make(v.f,v.b,v.fi,v.bi);if($('tr').checked&&!holes(v.f).length)n.push(...make(v.b,v.f,v.bi,v.fi));addCards(to,n);l=to;try{localStorage.removeItem(DR)}catch(e){}}return true};
+  const e=open(c?'עריכת כרטיסייה':'כרטיסייה חדשה',side('f','שאלה',c?c.f:dr?.f)+side('b','תשובה',c?c.b:dr?.b)+`<p class="mut sm" style="margin-top:8px">אפשר להדביק תמונה ישר לתוך השדה, או לגרור אותה לכאן.</p>${c?'':'<label class="ck"><input type="checkbox" id="tr">ליצור גם כרטיסייה הפוכה, מהתשובה לשאלה</label>'}<label for="tl">שיעור</label><select id="tl">${lessonOpts(l)}</select><input type="file" id="tp" accept="image/*" multiple hidden>`,
+  c?[['שמור','p',()=>{if(!save())return false;after?.()}],['ביטול','g'],['מחק כרטיסייה','d',()=>{const cut=cutCards([c.id]);after?.();toast('הכרטיסייה נמחקה','בטל',()=>{for(const[l,x]of cut)addCards(l,x);redraw()})}]]
+   :[['שמור והוסף עוד','p',()=>{if(save()){$('tf').value=$('tb').value='';im.f=[];im.b=[];th();$('tf').focus();toast('נוספה')}return false}],['שמור וסגור','',()=>save()||false],['סגור','g']]);
+  const th=()=>{for(const k of['f','b'])$('h'+k).innerHTML=im[k].map((i,n)=>`<div>${img(i,'תמונה '+(n+1))}<button data-x="${n}">הסר</button></div>`).join('')};th();
+  const addPics=async(k,files)=>{for(const f of files){up++;$('h'+k).insertAdjacentHTML('beforeend','<span class="mut">מעלה תמונה…</span>');try{im[k].push(await savePic(f))}catch(x){toast(x.he||'התמונה לא עלתה, נסה שוב')}up--;if(e.open&&$('hf'))th()}};
+  e.querySelector('.b').onclick=x=>{const s=x.target.closest('.side')?.dataset.side,t=x.target.dataset;if(!s)return;const a=$('t'+s);
+    if(t.x!=null){im[s].splice(+t.x,1);th()}
+    if(t.t==='pic'){last=s;$('tp').click()}
+    if(t.t==='bold'||t.t==='gap'){const[i,j]=[a.selectionStart,a.selectionEnd];a.focus();if(i===j){toast('סמן קודם מילה בטקסט');return}const m=t.t==='bold'?['**','**']:[`{{c${Math.max(0,...holes(a.value))+1}::`,'}}'];a.setRangeText(m[0]+a.value.slice(i,j)+m[1],i,j,'end');a.dispatchEvent(new Event('input'))}};
+  $('tp').onchange=()=>{addPics(last,[...$('tp').files]);$('tp').value=''};
+  for(const s of e.querySelectorAll('.side')){const k=s.dataset.side;const only=d=>[...d.files].filter(f=>f.type.startsWith('image/'));
+    s.onpaste=x=>{const f=only(x.clipboardData);if(f.length){x.preventDefault();addPics(k,f)}};s.ondragover=x=>{x.preventDefault();s.classList.add('over')};s.ondragleave=()=>s.classList.remove('over');s.ondrop=x=>{s.classList.remove('over');const f=only(x.dataTransfer);if(f.length){x.preventDefault();addPics(k,f)}}}
+  for(const k of['tf','tb'])$(k).oninput=()=>{$(k).dir=dirOf($(k).value);if(!c)try{localStorage.setItem(DR,JSON.stringify({f:$('tf').value,b:$('tb').value}))}catch(e){}};
+  e.onkeydown=x=>{if(x.key==='Enter'&&(x.ctrlKey||x.metaKey)){x.preventDefault();e.querySelector('.f .p').click()}};$('tf').focus()}
+
+/* ---------- pictures ---------- */
+async function shrink(file,max,q){const u=URL.createObjectURL(file);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight));if(k===1&&file.size<5e5&&/png|jpeg|webp/.test(file.type)&&max>1000)return file;
+  const c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',q))}
+  catch(e){throw{he:'סוג התמונה לא נתמך. נסה JPG או PNG'}}finally{URL.revokeObjectURL(u)}}
+async function savePic(file){const b=file.type==='image/gif'&&file.size<4e6?file:await shrink(file,1600,.84),id=`${user.id}/${uid()}.${{'image/png':'png','image/webp':'webp','image/gif':'gif'}[b.type]||'jpg'}`;
+  const up=()=>sb.storage.from('anki-images').upload(id,b,{contentType:b.type,cacheControl:'31536000'});let{error}=await up();if(error){await new Promise(r=>setTimeout(r,1200));({error}=await up())}if(error)throw{he:'התמונה לא עלתה. בדוק את החיבור ונסה שוב'};return id}
+$('zoom').onclick=e=>{if(e.target.tagName==='IMG')$('zoom').classList.toggle('x');else $('zoom').close()};
+const zoom=u=>{const z=$('zoom');z.classList.remove('x');z.querySelector('img').src=u;z.showModal()};
+
+/* ---------- study ---------- */
+let sess=null;
+const mixUp=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function study(ids,title,color,cram){
+  if(!ready)return;const cs=cardsIn(ids),end=dayStart(Date.now(),1),tk=dayKey(Date.now()),s=stat(cs);
+  if(!cram&&!s.today){
+    if(s.n){open('סיימת את החדשות להיום',`<p>יש כאן עוד ${cardsN(s.n)} חדשות. אפשר להוסיף מעבר למכסה היומית.</p>`,[[`הוסף ${Math.min(20,s.n)}`,'p',()=>{logAdd({x:Math.min(20,s.n)-newLeft()});setTimeout(()=>study(ids,title,color))}],...(s.n>20?[[`הוסף את כל ה-${s.n}`,'',()=>{logAdd({x:s.n});setTimeout(()=>study(ids,title,color))}]]:[]),['חזרה חופשית','',()=>{setTimeout(()=>study(ids,title,color,true))}],['סגור','g']]);return}
+    cram=true}
+  let main,wait=[];
+  if(cram)main=mixUp(cs.map(c=>c.id));
+  else{const rv=mixUp(cs.filter(c=>c.s===2&&c.due<end).map(c=>c.id)),nw=cs.filter(c=>!c.s).sort((a,b)=>(b.pr===tk)-(a.pr===tk)).slice(0,newLeft()).map(c=>c.id);
+    wait=cs.filter(c=>c.s===1||c.s===3).map(c=>c.id);main=[];const k=nw.length?Math.max(1,Math.round(rv.length/nw.length)):1;while(rv.length||nw.length){main.push(...rv.splice(0,k));if(nw.length)main.push(nw.shift())}}
+  sess={title,cram,main,wait,cur:null,show:false,done:0,ok:0,hist:[]};$('study').className=color||'';$('study').hidden=false;document.body.style.overflow='hidden';$('st').textContent=title+(cram?', חזרה חופשית':'');next()}
+const C=id=>ix().card.get(id)?.c;
+function next(){const s=sess,now=Date.now();s.wait=s.wait.filter(C);s.main=s.main.filter(C);s.wait.sort((a,b)=>C(a).due-C(b).due);
+  s.cur=s.wait.length&&(C(s.wait[0]).due<=now||!s.main.length)?s.wait.shift():s.main.shift()||null;s.show=false;draw()}
+function draw(){const s=sess,left=s.main.length+s.wait.length+(s.cur?1:0);$('sp').style.width=s.done/(s.done+left||1)*100+'%';$('su').disabled=!s.hist.length;$('se').disabled=!s.cur;$('scnt').textContent=left?'נשארו '+left:'';
+  const e=s.cur&&ix().card.get(s.cur);if(s.cur&&!e)return next();
+  if(!s.cur){$('stage').innerHTML=`<div class="done"><h2>סיימת</h2><p>ענית על ${cardsN(s.done)}${s.done?`, ידעת ${Math.round(s.ok/s.done*100)}%`:''}.</p><div class="row"><button class="p" data-a="quit">חזרה לקורסים</button></div></div>`;$('sa').innerHTML='';return}
+  const c=e.c,o=schedOpt(e.L),Q=rich(c.cl?gap(c.f,c.cl,false):c.f)+pics(c.fi);
+  $('stage').innerHTML=`<div class="big">${s.show&&c.cl?rich(gap(c.f,c.cl,true))+pics(c.fi):Q}${s.show&&(c.b||c.bi?.length)?'<hr>'+rich(c.b,'ans')+pics(c.bi):''}</div>`;
+  $('sa').innerHTML='<div>'+(!s.show?'<button class="all" id="flip">הצג תשובה</button>':s.cram?'<button class="r1" data-r="1" style="grid-column:span 2">לא ידעתי</button><button class="r3" data-r="3" style="grid-column:span 2">ידעתי</button>':[['שוב',1],['קשה',2],['טוב',3],['קל',4]].map(([t,g])=>`<button class="r${g}" data-r="${g}">${t}<small>${label(c,g,o)}</small></button>`).join(''))+'</div>';
+  if(!s.show){$('stage').scrollTop=0}}
+function flip(){if(sess?.cur&&!sess.show){sess.show=true;draw()}}
+function rate(g){const s=sess;if(!s?.cur||!s.show)return;const e=ix().card.get(s.cur);if(!e)return next();const c=e.c;
+  s.hist.push({id:s.cur,c:{...c},main:[...s.main],wait:[...s.wait],done:s.done,ok:s.ok,nw:!c.s,cram:s.cram});if(s.hist.length>50)s.hist.shift();
+  if(s.cram){if(g===1)s.main.push(s.cur)}else{const x=sched(c,g,Date.now(),schedOpt(e.L));setCard(s.cur,x);logAdd({r:1,n:c.s?0:1});if(x.s!==2)s.wait.push(s.cur)}
+  s.done++;if(g>1)s.ok++;next()}
+function undo(){const s=sess,h=s?.hist.pop();if(!h)return;if(!h.cram){const now=C(h.id);if(now)setCard(h.id,{...now,...Object.fromEntries(Object.keys(fresh()).map(k=>[k,h.c[k]]))});logAdd({r:-1,n:h.nw?-1:0})}Object.assign(s,{main:h.main,wait:h.wait,done:h.done,ok:h.ok,cur:h.id,show:true});draw()}
+function quit(){sess=null;$('study').hidden=true;document.body.style.overflow='';flush();route()}
+$('sx').onclick=quit;$('su').onclick=undo;$('se').onclick=()=>{const e=ix().card.get(sess.cur);if(e)cardDlg(e.L.l.id,e.c,()=>draw())};
+$('sa').onclick=e=>{if(e.target.closest('#flip'))flip();const b=e.target.closest('[data-r]');if(b)rate(+b.dataset.r)};
+$('stage').onclick=e=>{const z=e.target.closest('[data-z]');if(z){const u=z.querySelector('img').src;if(u)zoom(u)}else if(e.target.closest('[data-a=quit]'))quit();else if(e.target.closest('.big')&&!String(getSelection()))flip()};
+addEventListener('keydown',e=>{if(!sess||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(k==='Escape')quit();else if(k===' '||k==='Enter'){if(e.target.closest?.('.sh,.ims,.done'))return;e.preventDefault();sess.show?rate(3):flip()}
+  else if(sess.show&&'1234'.includes(k)&&k.length===1)rate(+k);else if('uUו'.includes(k))undo();else if('eEק'.includes(k)&&sess.cur){e.preventDefault();$('se').click()}});
+
+/* ---------- import ---------- */
+const lib=(u,g)=>window[g]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no({he:'לא הצלחתי לטעון את כלי הקריאה. בדוק את החיבור ונסה שוב'});document.head.append(s)});
+function h2t(h){h=String(h||'').replace(/\[sound:[^\]]*\]/g,'');const im=[];if(!/[<&]/.test(h))return{t:h.trim(),im};
+  const walk=n=>{let o='';for(const c of n.childNodes){if(c.nodeType===3){o+=c.nodeValue.replace(/[\s\u00a0]+/g,' ');continue}if(c.nodeType!==1)continue;const g=c.tagName;
+    if(/^(STYLE|SCRIPT)$/.test(g))continue;if(g==='BR'||g==='HR'){o+='\n';continue}if(g==='IMG'){im.push(c.getAttribute('src')||'');continue}const t=walk(c);
+    if(/^(B|STRONG)$/.test(g)&&t.trim()&&!t.includes('\n')&&!t.includes('**'))o+=t.replace(/^(\s*)([\s\S]*?)(\s*)$/,'$1**$2**$3');else if(/^T[DH]$/.test(g))o+=t.trim()+' | ';else if(g==='LI')o+='\n- '+t.trim()+'\n';else if(/^(DIV|P|TR|UL|OL|TABLE|H\d|SECTION)$/.test(g))o+='\n'+t.replace(/ \| $/,'')+'\n';else o+=t}return o};
+  return{t:walk(new DOMParser().parseFromString(h,'text/html').body).split('\n').map(x=>x.trim()).join('\n').replace(/\n{2,}/g,'\n').trim(),im}}
+function table(text){const rows=[];let r=[],f='',q=false;const l=text.split('\n').find(x=>x.trim()&&!x.startsWith('#'))||'';const sep=l.includes('\t')?'\t':l.includes('|')?'|':l.includes(';')&&!l.includes(',')?';':',';
+  text=text.replace(/\r/g,'');for(let i=0;i<text.length;i++){const ch=text[i];if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"'&&!f.trim()){q=true;f=''}else if(ch===sep){r.push(f);f=''}else if(ch==='\n'){r.push(f);rows.push(r);r=[];f=''}else f+=ch}
+  r.push(f);rows.push(r);return rows.filter(x=>x.join('').trim())}
+function readText(text){let deck=-1;const skip=new Set(),out={};text=text.replace(/^\uFEFF/,'').split('\n').filter(l=>{if(!l.startsWith('#'))return true;const m=l.match(/^#(deck|tags|notetype|guid) column:(\d+)/i);if(m){skip.add(m[2]-1);if(/deck/i.test(m[1]))deck=m[2]-1}return!/^#[a-z ]+:/i.test(l)}).join('\n');
+  for(const r of table(text)){const f=r.filter((_,i)=>!skip.has(i)),k=deck>=0?(r[deck]||'').split('::').pop():'';if(f[0]?.trim())(out[k]??=[]).push([f[0],f.slice(1).filter(x=>x.trim()).join('<br>')])}return{decks:out}}
+function mediaNames(b){const o={};let p=0,n=0;const vi=()=>{let r=0,s=0,x;do{x=b[p++];r+=(x&127)*2**s;s+=7}while(x&128);return r};
+  while(p<b.length){const t=vi();if((t&7)!==2){vi();continue}const end=vi()+p;if(t>>3!==1){p=end;continue}while(p<end){const f=vi();if((f&7)===2){const l=vi();if(f>>3===1)o[new TextDecoder().decode(b.subarray(p,p+l))]=String(n);p+=l}else vi()}n++;p=end}return o}
+async function readApkg(file,say){say('קורא את החפיסה…');
+  await lib('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','JSZip');await lib('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js','initSqlJs');
+  const zip=await JSZip.loadAsync(file),nw=zip.file('collection.anki21b');if(nw)await lib('https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js','fzstd');
+  const un=async f=>{const b=await f.async('uint8array');return nw&&b[0]===0x28&&b[1]===0xb5?fzstd.decompress(b):b};
+  const f=nw||zip.file('collection.anki21')||zip.file('collection.anki2');if(!f)throw{he:'זה לא נראה כמו קובץ של אנקי'};
+  const SQL=await initSqlJs(),d=new SQL.Database(await un(f)),q=s=>{try{return d.exec(s)[0]?.values||[]}catch(e){return[]}};
+  const dn={},nd={};try{const j=JSON.parse(q('SELECT decks FROM col')[0][0]);for(const k in j)dn[k]=j[k].name}catch(e){}
+  for(const[i,n]of q('SELECT CAST(id AS TEXT),name FROM decks'))dn[i]=String(n).replace(/\x1f/g,'::');
+  for(const[n,k]of q('SELECT CAST(nid AS TEXT),CAST(did AS TEXT) FROM cards'))nd[n]??=k;
+  const out={};for(const[i,x]of q('SELECT CAST(id AS TEXT),flds FROM notes ORDER BY id')){const v=String(x).split('\x1f'),k=(dn[nd[i]]||'').split('::').pop();(out[k]??=[]).push([v[0],v.slice(1).filter(y=>y.trim()).join('<br>')])}d.close();
+  let media={};const m=zip.file('media');if(m){if(nw)media=mediaNames(await un(m));else{const j=JSON.parse(await m.async('string')||'{}');for(const k in j)media[j[k]]=k}}
+  return{decks:out,pic:async name=>{const z=media[name]!=null&&zip.file(media[name]);if(!z)return null;const e=name.split('.').pop().toLowerCase(),t={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',bmp:'image/bmp',avif:'image/avif'}[e];return t?savePic(new Blob([await un(z)],{type:t})):null}}}
+function restore(j){let n=0;const put1=(k,id,d)=>{const me=DB[k].get(id);if(me&&(me.u||0)>=(d.u||0))return;DB[k].set(id,d);touch(k,id)};
+  if(j.app==='anki-naki'){const have=new Set(ix().card.keys());for(const c of j.courses){const me=DB.courses.get(c.id);if(me){for(const l of c.lessons)if(!me.lessons.some(x=>x.id===l.id))me.lessons.push(l);touch('courses',c.id)}else put1('courses',c.id,c)}
+    for(const b of j.boxes){const add=b.cards.filter(c=>!have.has(c.id));if(add.length){addCards(b.l,add);n+=add.length}}for(const m of j.meta)if(!DB.meta.has(m.id))put1('meta',m.id,m.d);return n}
+  if(Array.isArray(j.courses)&&j.cards){for(const c of j.courses){const id='old'+String(c.id).replace(/\W/g,'');if(!DB.courses.has(id)){DB.courses.set(id,{id,o:Date.now()+n,name:String(c.name),color:DB.courses.size%8,exam:'',lessons:(c.lessons||[]).map(l=>({id:'old'+String(l.id).replace(/\W/g,''),name:String(l.name)}))});touch('courses',id)}
+      for(const l of c.lessons||[]){const lid='old'+String(l.id).replace(/\W/g,''),have=new Set((ix().les.get(lid)?.cards||[]).map(x=>x.id));
+        const add=(j.cards[l.id]||[]).map((x,i)=>{const r=x.s==='r'||x.rl,iv=Math.max(1,x.iv||1);return{id:'old'+String(x.id).replace(/\W/g,''),g:'g'+h(x.f),cl:x.cl|0,f:h2t(x.f).t,b:h2t(x.b).t,fi:[],bi:[],at:Date.now(),n:seq++,...fresh(),...(r?{s:2,S:iv,D:lim(5+(2.5-(x.ef||2.5))*5,1,10),iv,due:dayStart(x.due||Date.now()),last:dayStart(x.due||Date.now(),-iv),rp:x.rp||1,lp:x.lp||0}:{})}}).filter(x=>(x.f||x.b)&&!have.has(x.id));
+        if(add.length){addCards(lid,add);n+=add.length}}}return n}
+  throw{he:'הקובץ לא נראה כמו גיבוי'}}
+const h=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))|0;return(x>>>0).toString(36)};
+function importDlg(cid,lid){
+  let got=null;const e=open('ייבוא כרטיסיות',`<label for="mf">קובץ</label><input type="file" id="mf" accept=".apkg,.colpkg,.txt,.csv,.tsv,.json"><p class="mut sm" style="margin-top:6px">חפיסת אנקי (apkg) עם התמונות, קובץ טקסט או CSV, או קובץ גיבוי.</p>
+  <label for="mt">או הדבקת טקסט</label><textarea id="mt" dir="auto" placeholder="שאלה | תשובה, כרטיסייה בכל שורה"></textarea>
+  <label for="mc">לקורס</label><select id="mc">${ix().c.map(c=>`<option value="${esc(c.id)}"${c.id===cid?' selected':''}>${esc(c.name)}</option>`).join('')}<option value="">קורס חדש</option></select><input id="mn" placeholder="שם הקורס החדש" aria-label="שם הקורס החדש" style="margin-top:8px">
+  <label for="ml">לשיעור</label><select id="ml"></select><input id="mm" placeholder="שם השיעור החדש" aria-label="שם השיעור החדש" style="margin-top:8px">
+  <label class="ck"><input type="checkbox" id="md" checked>ללמוד את החדשות כבר היום, מעבר למכסה היומית</label><p id="ms" role="status" style="margin-top:12px;font-weight:600"></p>`,
+  [['ייבא','p',run],['ביטול','g']]);
+  const say=t=>{if($('ms'))$('ms').textContent=t};
+  const sync=()=>{const c=DB.courses.get($('mc').value);$('mn').hidden=!!c;const v=$('ml').value||lid;$('ml').innerHTML=(got&&Object.keys(got.decks).length>1?'<option value="*">כל חפיסה לשיעור משלה</option>':'')+(c?.lessons||[]).map(l=>`<option value="${esc(l.id)}"${l.id===v?' selected':''}>${esc(l.name)}</option>`).join('')+'<option value="">שיעור חדש</option>';$('mm').hidden=!!$('ml').value};
+  $('mc').onchange=sync;$('ml').onchange=()=>{$('mm').hidden=!!$('ml').value};sync();
+  $('mf').onchange=async()=>{const f=$('mf').files[0];got=null;if(!f)return;try{if(/\.(apkg|colpkg)$/i.test(f.name))got=await readApkg(f,say);else if(/\.json$/i.test(f.name)){got={json:JSON.parse(await f.text()),decks:{}};say('זה קובץ גיבוי. הקורסים והשיעורים ייכנסו עם השמות שלהם.');return}else got=readText(await f.text());
+      const k=Object.keys(got.decks);if(k.length===1&&k[0]&&!$('mm').value)$('mm').value=k[0];sync();say(`נמצאו ${Object.values(got.decks).reduce((s,x)=>s+x.length,0)} רשומות.`)}catch(x){got=null;say(x.he||'לא הצלחתי לקרוא את הקובץ')}};
+  async function run(){
+    try{
+      if(got?.json){const n=restore(got.json);e.close();toast(`נוספו ${cardsN(n)}`);return}
+      if(!got&&$('mt').value.trim())got=readText($('mt').value);
+      if(!got||!Object.keys(got.decks).length){say('בחר קובץ או הדבק טקסט');return false}
+      const D=got.decks,names=Object.keys(D),nn=$('mn').value.trim(),nl=$('mm').value.trim(),td=$('md').checked,tk=dayKey(Date.now());let sel=$('ml').value,lost=0,tot=0;
+      const plan=[];const cache={};const all=names.reduce((s,k)=>s+D[k].length,0);let i=0;const at=Date.now();
+      for(const k of names){const cs=[];for(const[a,b]of D[k]){if(++i%20===0){say(`מכין ${i} מתוך ${all}…`);await new Promise(r=>setTimeout(r))}
+          const A=h2t(a),B=h2t(b),im=async l=>{const o=[];for(let s of l){try{s=decodeURIComponent(s)}catch(e){}if(!(s in cache)){try{cache[s]=await got.pic?.(s)||null}catch(x){cache[s]=null}}cache[s]?o.push(cache[s]):lost++}return o};
+          const fi=await im(A.im),bi=await im(B.im);if(!A.t&&!fi.length)continue;const m=make(A.t.slice(0,15000),B.t.slice(0,15000),fi,bi,at);if(td)m.forEach(x=>x.pr=tk);cs.push(...m)}plan.push([k,cs]);tot+=cs.length}
+      if(!tot){say('לא נמצאו כרטיסיות בקובץ');return false}
+      let c=DB.courses.get($('mc').value);if(!c){c={id:uid(),o:Date.now(),name:nn||'קורס חדש',color:DB.courses.size%8,exam:'',lessons:[]};DB.courses.set(c.id,c)}
+      const les=n=>{let l=c.lessons.find(x=>x.name===n);if(!l){l={id:uid(),name:n};c.lessons.push(l)}return l.id};
+      let one=sel&&sel!=='*'?sel:sel===''?les(nl||'שיעור חדש'):null;
+      for(const[k,cs]of plan)addCards(one||les(k||'ללא שם'),cs);
+      touch('courses',c.id);if(td)logAdd({x:tot});
+      setTimeout(()=>go(one?'l-'+one:'c-'+c.id));toast(`נוספו ${cardsN(tot)}${lost?lost===1?'. תמונה אחת לא נכנסה':`. ${lost} תמונות לא נכנסו`:''}`)
+    }catch(x){say(x.he||'הייבוא נכשל. שום כרטיסייה לא נוספה');return false}}
+}
+
+/* ---------- settings ---------- */
+function setDlg(){const s=setg();let ret=s.ret;
+  const e=open('הגדרות',`<label for="sn">כמה כרטיסיות חדשות ביום</label><input id="sn" type="number" min="0" max="9999" value="${+s.perDay}">
+  <label>כמה חשוב לזכור</label><div class="seg">${[[.85,'85%, פחות חזרות'],[.9,'90%, מומלץ'],[.95,'95%, יותר חזרות']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===ret}">${t}</button>`).join('')}</div><p class="mut sm" style="margin-top:6px">הסיכוי שתזכור כרטיסייה ביום שבו היא חוזרת. מרווחי הזמן מחושבים לפי האלגוריתם FSRS.</p>
+  <label>גיבוי</label><div class="tools" style="margin:0"><button id="bk">הורד קובץ גיבוי</button><button id="br">שחזור מקובץ</button></div><p class="mut sm" style="margin-top:6px">הכול נשמר בחשבון שלך ומופיע בכל מכשיר. הגיבוי כולל טקסט והתקדמות, והתמונות נשארות שמורות כאן.</p>
+  <label>מקשים בזמן לימוד</label><p class="sm">רווח: הצגת תשובה, ואז טוב. 1 שוב, 2 קשה, 3 טוב, 4 קל. U ביטול, E עריכה, Esc יציאה. בכרטיסייה חדשה, Ctrl+Enter שומר.</p>`,
+  [['שמור','p',()=>{DB.meta.set('settings',{...DB.meta.get('settings'),perDay:lim(Math.round(+$('sn').value)||0,0,9999),ret});touch('meta','settings')}],['ביטול','g']]);
+  e.querySelector('.seg').onclick=x=>{const b=x.target.closest('[data-v]');if(b){ret=+b.dataset.v;e.querySelectorAll('[data-v]').forEach(y=>y.setAttribute('aria-pressed',y===b))}};
+  $('br').onclick=()=>importDlg();
+  $('bk').onclick=async()=>{const t=JSON.stringify({app:'anki-naki',at:new Date().toISOString(),courses:[...DB.courses.values()],boxes:[...DB.boxes.values()],meta:[...DB.meta].map(([id,d])=>({id,d}))});
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=`anki-backup-${dayKey(Date.now())}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);toast('הגיבוי ירד')}}
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!b.closest('main,#hero')||!ready)return;const{a,c,l,i,n}=b.dataset,K=c&&DB.courses.get(c),L=l&&ix().les.get(l);
+  ({home:()=>go(''),goc:()=>{clearQ();go('c-'+c)},gol:()=>go('l-'+l),course:()=>courseDlg(K),lesson:()=>lessonDlg(K,l),card:()=>cardDlg(l),edit:()=>{const x=ix().card.get(i);if(x)cardDlg(x.L.l.id,x.c)},import:()=>importDlg(c,l),clear:()=>{clearQ();route()},
+    studyall:()=>study(allL(),'כל הקורסים','k5'),studyc:()=>study(lids(K),K.name,kl(K)),studyl:()=>study([l],L.l.name,kl(L.c)),cramc:()=>study(lids(K),K.name,kl(K),true),craml:()=>study([l],L.l.name,kl(L.c),true),
+    more:()=>{const w=stat(cardsIn(allL())).n-newLeft();logAdd({x:Math.min(+n,w)});route()}})[a]?.()});
+const clearQ=()=>{$('q').value=''};
+$('home').onclick=()=>{clearQ();go('')};$('bset').onclick=()=>{if(ready)setDlg()};
+let qt=0;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(route,150)};
+addEventListener('hashchange',()=>{if(sess)return;scrollTo(0,0);route()});
+let today=dayKey(Date.now());setInterval(()=>{const d=dayKey(Date.now());if(d!==today){today=d;redraw()}},60000);
+boot();
+}
+</script>
+</body>
+</html>
