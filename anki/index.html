@@ -100,7 +100,7 @@ ul{list-style:none;margin:0;padding:0}
 .big{margin:auto;width:min(100%,760px);background:var(--card);border-radius:24px;padding:clamp(22px,4.5vw,46px);min-height:min(320px,50vh);display:flex;flex-direction:column;justify-content:center;gap:16px;box-shadow:0 9px 0 -4px color-mix(in srgb,var(--cb,var(--soft)) 74%,var(--ink))}
 .t{font-size:clamp(20px,2.6vw,25px);line-height:1.55;text-align:center;overflow-wrap:anywhere}.t.m{text-align:start}.t .li{padding-inline-start:1em}.t mark{background:none;color:var(--pri);font-weight:700}
 .t div:empty{height:.7em}.t.ans{font-size:clamp(18px,2.4vw,22px)}
-.av{display:grid;gap:16px}@media(min-width:900px){.big:has(.av .t):has(.av .ims){width:min(100%,1060px)}.av:has(.t):has(.ims){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}}
+.big .tg{background:var(--soft);align-self:center}.av{display:grid;gap:16px}@media(min-width:900px){.big:has(.av .t):has(.av .ims){width:min(100%,1060px)}.av:has(.t):has(.ims){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}}
 .mine{background:var(--soft);border-radius:16px;padding:14px 18px;display:grid;gap:10px}.mine h3{font-size:17px;color:var(--pri)}.big .row{justify-content:center}
 .big hr{border:0;border-top:2px dashed var(--line);width:100%;margin:4px 0}
 .ims{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.ims button{padding:0;background:none;max-width:100%;min-height:0}.ims img{display:block;max-width:100%;max-height:46vh;border-radius:14px;background:#fff}
@@ -228,9 +228,11 @@ async function pull(all){ // rows changed since the last look
 async function packs(){for(const p of await(await fetch('packs/index.json',{cache:'no-cache'})).json()){
   const m=DB.meta.get('packs')||{v:{}},have=m.v[p.id]||0,cid='pk-'+p.id;if(have>=p.v)continue;
   const d=await(await fetch(`packs/${p.id}.json?v=${p.v}`)).json();if(ready)return;
-  if(!have||DB.courses.has(cid)){const c=DB.courses.get(cid)||{id:cid,o:Date.now(),name:d.name,color:d.color,exam:'',lessons:[]},own=new Set([...DB.boxes.values()].flatMap(b=>b.cards.map(x=>x.id))),at=Date.now();
-    d.lessons.forEach(l=>{const lid=cid+'-'+l.id,add=l.cards.filter(x=>x.v>have&&!own.has(cid+'-'+x.id));if(!add.length)return;if(!c.lessons.some(x=>x.id===lid))c.lessons.push({id:lid,name:l.name});
-      for(let i=0;i<add.length;i+=40){const id=`${lid}-v${p.v}-${i/40}`;DB.boxes.set(id,{id,l:lid,cards:add.slice(i,i+40).map(x=>({id:cid+'-'+x.id,g:cid+'-'+x.id,cl:0,f:x.f,b:x.b,fi:x.fi||[],bi:x.bi||[],at,n:seq++,...fresh(),u:at}))});touch('boxes',id)}});
+  const kept={};for(const o of have?[]:d.replaces||[]){const pre='pk-'+o+'-',cut=[...DB.boxes.values()].flatMap(b=>b.cards).filter(x=>x.id.startsWith(pre));for(const x of cut)if(x.m||x.mi?.length)kept[x.id.slice(pre.length)]=x;cutCards(cut.map(x=>x.id));
+    const c=DB.courses.get('pk-'+o);if(c){c.lessons=c.lessons.filter(l=>!l.id.startsWith(pre)||[...DB.boxes.values()].some(b=>b.l===l.id));c.lessons.length?touch('courses',c.id):drop('courses',c.id)}}
+  if(!have||DB.courses.has(cid)){const c=DB.courses.get(cid)||{id:cid,o:Date.now(),name:d.name,color:d.color,note:d.note||'',exam:'',lessons:[]},own=new Set([...DB.boxes.values()].flatMap(b=>b.cards.map(x=>x.id))),at=Date.now();
+    d.lessons.forEach(l=>{const lid=cid+'-'+l.id,add=l.cards.filter(x=>x.v>have&&!own.has(cid+'-'+x.id));if(!add.length)return;if(!c.lessons.some(x=>x.id===lid))c.lessons.push({id:lid,name:l.name,...(l.seq?{seq:1}:{})});
+      for(let i=0;i<add.length;i+=40){const id=`${lid}-v${p.v}-${i/40}`;DB.boxes.set(id,{id,l:lid,cards:add.slice(i,i+40).map(x=>({id:cid+'-'+x.id,g:cid+'-'+x.id,cl:0,f:x.f,b:x.b,fi:x.fi||[],bi:x.bi||[],m:kept[x.id]?.m||'',mi:kept[x.id]?.mi||[],tg:x.tg||'',at,n:seq++,...fresh(),u:at}))});touch('boxes',id)}});
     DB.courses.set(cid,c);touch('courses',cid)}
   m.v[p.id]=p.v;DB.meta.set('packs',m);touch('meta','packs')}}
 const G='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.700-2 5-4.300 6.600v5.500h7C42.600 36.800 45 31.200 45 24.500z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7-5.500c-2 1.300-4.500 2.100-7.500 2.100-5.700 0-10.600-3.900-12.300-9.100H4.400v5.700C8 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200a13.300 13.300 0 0 1 0-8.400v-5.700H4.400a22 22 0 0 0 0 19.800z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.200-6.200C34.900 4.300 29.900 2 24 2 15.400 2 8 6.900 4.400 14.100l7.300 5.700C13.400 14.600 18.300 10.700 24 10.700z"/></svg>';
@@ -266,14 +268,18 @@ let ixr=-1,IX;
 function ix(){if(ixr===rev)return IX;ixr=rev;IX={card:new Map(),les:new Map(),c:[]};
   IX.c=[...DB.courses.values()].sort((a,b)=>(a.o||0)-(b.o||0));for(const c of IX.c)for(const l of c.lessons||[])IX.les.set(l.id,{c,l,cards:[]});
   for(const b of DB.boxes.values()){const L=IX.les.get(b.l);if(L)for(const c of b.cards){IX.card.set(c.id,{c,b,L});L.cards.push(c)}}
-  for(const L of IX.les.values())L.cards.sort((a,b)=>(a.at||0)-(b.at||0)||(a.n||0)-(b.n||0));return IX}
+  for(const L of IX.les.values())L.cards.sort((a,b)=>(a.at||0)-(b.at||0)||(a.n||0)-(b.n||0));
+  // seq lessons open one after the other: new cards wait until every card of the one before has been learned
+  for(const c of IX.c){let hold=null,pv=null;for(const l of c.lessons||[]){if(!l.seq)continue;const L=IX.les.get(l.id);L.left=L.cards.filter(x=>!x.s||x.s===1).length;L.lock=hold&&!l.open?hold:null;L.prev=pv;pv=L;if(!hold&&L.left)hold=L}}
+  return IX}
+const locked=c=>!c.s&&!!ix().card.get(c.id)?.L.lock;
 const cardsIn=ids=>ids.flatMap(i=>ix().les.get(i)?.cards||[]);
 const allL=()=>[...ix().les.keys()],lids=c=>(c.lessons||[]).map(l=>l.id);
 const setg=()=>({perDay:50,ret:.9,...DB.meta.get('settings')});
 const logOf=key=>DB.meta.get('log-'+key.slice(0,7))?.days?.[key]||{n:0,r:0,x:0};
 function logAdd(p){const key=dayKey(Date.now()),id='log-'+key.slice(0,7);if(!DB.meta.has(id))DB.meta.set(id,{days:{}});const m=DB.meta.get(id),d=m.days[key]={n:0,r:0,x:0,...m.days[key]};for(const k in p)d[k]=Math.max(0,d[k]+p[k]);touch('meta',id)}
 const newLeft=()=>{const d=logOf(dayKey(Date.now()));return Math.max(0,setg().perDay+(d.x||0)-d.n)};
-function stat(cs){const end=dayStart(Date.now(),1);const r={n:0,l:0,d:0,y:0,m:0,t:cs.length};for(const c of cs){if(!c.s)r.n++;else if(c.s!==2)r.l++;else{if(c.due<end)r.d++;(c.iv>=21)?r.m++:r.y++}}r.today=r.d+r.l+Math.min(r.n,newLeft());return r}
+function stat(cs){const end=dayStart(Date.now(),1);const r={n:0,k:0,l:0,d:0,y:0,m:0,t:cs.length};for(const c of cs){if(!c.s){r.n++;if(locked(c))r.k++}else if(c.s!==2)r.l++;else{if(c.due<end)r.d++;(c.iv>=21)?r.m++:r.y++}}r.can=r.n-r.k;r.today=r.d+r.l+Math.min(r.can,newLeft());return r}
 const schedOpt=L=>({ret:setg().ret,exam:examDays(L.c)});
 
 /* ---------- changing the data ---------- */
@@ -299,7 +305,7 @@ function saveNote(c,l,v){ // edit a card and the other gaps cut from the same te
 }
 
 /* ---------- card text ---------- */
-const LAT=/[A-Za-z0-9\u0370-\u03FF](?:[A-Za-z0-9\u0370-\u03FF\-–\/+'’.,=×]*[A-Za-z0-9\u0370-\u03FF])?[+%]?(?: ?[A-Za-z0-9\u0370-\u03FF](?:[A-Za-z0-9\u0370-\u03FF\-–\/+'’.,=×]*[A-Za-z0-9\u0370-\u03FF])?[+%]?)*/g;
+const LAT=/[A-Za-z0-9\u0370-\u03FF\u2070-\u209F](?:[A-Za-z0-9\u0370-\u03FF\u2070-\u209F\-–\/+'’.,=×]*[A-Za-z0-9\u0370-\u03FF\u2070-\u209F])?[+%]?(?: ?[A-Za-z0-9\u0370-\u03FF\u2070-\u209F](?:[A-Za-z0-9\u0370-\u03FF\u2070-\u209F\-–\/+'’.,=×]*[A-Za-z0-9\u0370-\u03FF\u2070-\u209F])?[+%]?)*/g;
 const lat=s=>{let o='',i=0;for(const m of s.matchAll(LAT)){o+=esc(s.slice(i,m.index))+'<bdi>'+esc(m[0])+'</bdi>';i=m.index+m[0].length}return o+esc(s.slice(i))};
 const TAG={'\u0001':'<mark>','\u0002':'</mark>','\u0003':'<b>','\u0004':'</b>'};
 const gap=(f,cl,show)=>f.replace(/\{\{c(\d+)::([\s\S]*?)(?:::([^}]*))?\}\}/g,(m,n,t,h)=>+n!==cl?t:show?t.split('\n').map(x=>'\u0001'+x+'\u0002').join('\n'):'\u0001['+(h||'…')+']\u0002');
@@ -340,19 +346,19 @@ function vHome(){
   const all=cardsIn(allL()),s=stat(all),lg=logOf(dayKey(Date.now())),now=Date.now();
   const f=[s.today,0,0,0,0,0,0];for(const c of all)if(c.s===2){const d=daysBetween(now,c.due);if(d>0&&d<7)f[d]++}const mx=Math.max(1,...f);
   let run=0;for(let i=lg.r?0:1;logOf(dayKey(dayStart(now,-i)+36e5)).r;i++)run++;
-  const wait=s.n-Math.min(s.n,newLeft());
-  H.innerHTML=`<div><h1>${s.today?(s.today===1?'כרטיסייה אחת מחכה היום':s.today+' כרטיסיות מחכות היום'):s.t?'סיימת להיום':'עכשיו מוסיפים כרטיסיות'}</h1><p class="sub">${s.today?`${[[s.d,'לחזרה'],[s.l,'בלמידה'],[Math.min(s.n,newLeft()),Math.min(s.n,newLeft())===1?'חדשה':'חדשות']].filter(x=>x[0]).map(x=>x.join(' ')).join(', ')}`:s.t?(f[1]?`מחר יחזרו ${cardsN(f[1])}`:'אין חזרות למחר'):'היכנס לקורס, פתח שיעור והוסף לו כרטיסיות'}${lg.r?`. ענית היום על ${lg.r}`:''}${run>1?`. ${run} ימים ברצף`:''}</p><div class="row">${s.today?'<button class="p" data-a="studyall">מתחילים</button>':''}${wait?`<button data-a="more" data-n="20">עוד ${Math.min(20,wait)} חדשות להיום</button>`:''}</div></div>
+  const wait=s.can-Math.min(s.can,newLeft());
+  H.innerHTML=`<div><h1>${s.today?(s.today===1?'כרטיסייה אחת מחכה היום':s.today+' כרטיסיות מחכות היום'):s.t?'סיימת להיום':'עכשיו מוסיפים כרטיסיות'}</h1><p class="sub">${s.today?`${[[s.d,'לחזרה'],[s.l,'בלמידה'],[Math.min(s.can,newLeft()),Math.min(s.can,newLeft())===1?'חדשה':'חדשות']].filter(x=>x[0]).map(x=>x.join(' ')).join(', ')}`:s.t?(f[1]?`מחר יחזרו ${cardsN(f[1])}`:'אין חזרות למחר'):'היכנס לקורס, פתח שיעור והוסף לו כרטיסיות'}${lg.r?`. ענית היום על ${lg.r}`:''}${run>1?`. ${run} ימים ברצף`:''}</p><div class="row">${s.today?'<button class="p" data-a="studyall">מתחילים</button>':''}${wait?`<button data-a="more" data-n="20">עוד ${Math.min(20,wait)} חדשות להיום</button>`:''}</div></div>
   ${s.t?`<div class="fc7" aria-label="עומס החזרות בשבוע הקרוב">${f.map((n,i)=>`<div><b>${n}</b><i style="height:${Math.round(n/mx*96)}px"></i>${i?new Date(dayStart(now,i)+36e5).toLocaleDateString('he-IL',{weekday:'narrow'}):'היום'}</div>`).join('')}</div>`:''}`;
   M.innerHTML=`<div class="bar"><h2>הקורסים שלי</h2><button data-a="import">ייבוא</button><button class="p" data-a="course">קורס חדש</button></div><div class="decks">${cs.map(c=>{const s=stat(cardsIn(lids(c))),n=lids(c).length;return`<article class="deck ${kl(c)}" data-a="goc" data-c="${esc(c.id)}"><h3><button>${esc(c.name)}</button></h3><p class="sm">${n===1?'שיעור אחד':n+' שיעורים'}, ${cardsN(s.t)}</p>${examTx(c)?`<span class="pill">${examTx(c)}</span>`:''}<div class="row"><span><span class="num">${s.today}</span> להיום</span>${s.t?`<button class="${s.today?'p':'add'}" data-a="studyc" data-c="${esc(c.id)}">${s.today?'למד':'חזרה חופשית'}</button>`:''}</div>${mix(s)}</article>`}).join('')}</div>`;
 }
 function vCourse(c){$('hero').hidden=true;const s=stat(cardsIn(lids(c)));
   $('main').innerHTML=`<div class="chead ${kl(c)}"><button class="crumb" data-a="home">כל הקורסים</button><h2>${esc(c.name)}</h2><p>${cardsN(s.t)}, ${s.today} להיום${examTx(c)?', '+examTx(c):''}</p><div class="row">${s.t?`<button class="p" data-a="studyc" data-c="${esc(c.id)}">${s.today?'למד את הקורס':'חזרה חופשית'}</button>`:''}${s.t&&s.today?`<button data-a="cramc" data-c="${esc(c.id)}">חזרה חופשית</button>`:''}<button data-a="import" data-c="${esc(c.id)}">ייבוא</button><button data-a="course" data-c="${esc(c.id)}">עריכת הקורס</button></div></div>
-  <div class="bar"><h2>שיעורים</h2><button class="p" data-a="lesson" data-c="${esc(c.id)}">שיעור חדש</button></div>
-  <ul>${lids(c).map(i=>{const L=ix().les.get(i),s=stat(L.cards);return`<li class="les"><button class="nm" data-a="gol" data-l="${esc(i)}">${esc(L.l.name)}<span>${s.t?`${cardsN(s.t)}, ${s.today} להיום`:'עוד אין כרטיסיות'}</span></button>${s.t?mix(s):''}${s.t?`<button data-a="studyl" data-l="${esc(i)}">${s.today?'למד':'חזרה'}</button>`:`<button data-a="card" data-l="${esc(i)}">הוספה</button>`}</li>`}).join('')||'<li class="mut">הקורס ריק. הוסף שיעור ראשון.</li>'}</ul>`}
+  ${c.note?`<p class="mut" style="margin:0 0 22px;max-width:70ch">${esc(c.note)}</p>`:''}<div class="bar"><h2>${lids(c).length&&(c.lessons||[]).every(l=>l.seq)?'קטגוריות':'שיעורים'}</h2><button class="p" data-a="lesson" data-c="${esc(c.id)}">שיעור חדש</button></div>
+  <ul>${lids(c).map(i=>{const L=ix().les.get(i),s=stat(L.cards);return`<li class="les"><button class="nm" data-a="gol" data-l="${esc(i)}">${esc(L.l.name)}<span>${L.lock?`${cardsN(s.t)}. נפתחת אחרי "${esc(L.prev.l.name)}"`:s.t?`${cardsN(s.t)}, ${L.l.seq?(L.left?`נלמדו ${s.t-L.left}, `:'הקטגוריה הושלמה, '):''}${s.today} להיום`:'עוד אין כרטיסיות'}</span></button>${s.t?mix(s):''}${s.t?`<button${s.today&&L.l.seq?' class="p"':''} data-a="studyl" data-l="${esc(i)}">${s.today?'למד':L.lock?'נעולה':'חזרה'}</button>`:`<button data-a="card" data-l="${esc(i)}">הוספה</button>`}</li>`}).join('')||'<li class="mut">הקורס ריק. הוסף שיעור ראשון.</li>'}</ul>`}
 const due=c=>{if(!c.s)return'חדשה';if(c.s!==2)return'בלמידה';const d=daysBetween(Date.now(),c.due);return d<=0?'לחזרה היום':d===1?'מחר':`בעוד ${d} ימים`};
 const listHTML=(cs,where)=>`<ul class="cards">${cs.slice(0,250).map(c=>{const im=c.fi?.[0]||c.bi?.[0]||c.mi?.[0];return`<li><button class="cd" data-a="edit" data-i="${esc(c.id)}">${im?img(im,'','loading="lazy"'):''}<span class="tx"><b>${bidi(plain(c.f)||'תמונה')}</b><span class="mut">${where?esc(ix().card.get(c.id).L.c.name+', '+ix().card.get(c.id).L.l.name):c.cl?'השלמה '+c.cl:bidi(plain(c.b)||(c.bi?.length?'תמונה':''))}</span></span><span class="chip c${c.s|0}">${due(c)}</span></button></li>`}).join('')}</ul>${cs.length>250?`<p class="mut" style="margin-top:12px">מוצגות 250 מתוך ${cs.length}. חפש כדי למצוא את השאר.</p>`:''}`;
 function vLesson(l){$('hero').hidden=true;const{c,l:L,cards}=ix().les.get(l),s=stat(cards);
-  $('main').innerHTML=`<div class="chead ${kl(c)}"><button class="crumb" data-a="goc" data-c="${esc(c.id)}">${esc(c.name)}</button><h2>${esc(L.name)}</h2><p>${cardsN(s.t)}, ${s.today} להיום</p><div class="row">${s.t?`<button class="p" data-a="studyl" data-l="${esc(l)}">${s.today?'למד את השיעור':'חזרה חופשית'}</button>`:''}${s.t&&s.today?`<button data-a="craml" data-l="${esc(l)}">חזרה חופשית</button>`:''}<button data-a="import" data-c="${esc(c.id)}" data-l="${esc(l)}">ייבוא</button><button data-a="lesson" data-c="${esc(c.id)}" data-l="${esc(l)}">עריכת השיעור</button></div></div>
+  $('main').innerHTML=`<div class="chead ${kl(c)}"><button class="crumb" data-a="goc" data-c="${esc(c.id)}">${esc(c.name)}</button><h2>${esc(L.name)}</h2><p>${cardsN(s.t)}, ${s.today} להיום</p><div class="row">${s.t?`<button class="p" data-a="studyl" data-l="${esc(l)}">${s.today?(L.seq?'למד את הקטגוריה':'למד את השיעור'):ix().les.get(l).lock?'פתיחת הקטגוריה':'חזרה חופשית'}</button>`:''}${s.t&&(s.today||ix().les.get(l).lock)?`<button data-a="craml" data-l="${esc(l)}">חזרה חופשית</button>`:''}<button data-a="import" data-c="${esc(c.id)}" data-l="${esc(l)}">ייבוא</button><button data-a="lesson" data-c="${esc(c.id)}" data-l="${esc(l)}">עריכת השיעור</button></div></div>
   <div class="bar"><h2>כרטיסיות</h2><button class="p" data-a="card" data-l="${esc(l)}">כרטיסייה חדשה</button></div>${s.t?listHTML(cards):'<p class="mut">השיעור ריק. הוסף כרטיסייה, או ייבא רשימה מוכנה.</p>'}`}
 function vSearch(q){$('hero').hidden=true;const k=q.toLowerCase(),r=[...ix().card.values()].map(e=>e.c).filter(c=>(c.f+' '+c.b+' '+(c.m||'')).toLowerCase().includes(k));
   $('main').innerHTML=`<div class="bar"><h2>${r.length?`נמצאו ${cardsN(r.length)}`:'לא נמצאו כרטיסיות'}</h2><button data-a="clear">ניקוי החיפוש</button></div>${listHTML(r,true)}`}
@@ -410,25 +416,29 @@ let zid='';const zoom=(u,id)=>{zid=id||'';const z=$('zoom');$('zd').hidden=!zid|
 
 /* ---------- study ---------- */
 let sess=null;
+function lockDlg(i,title,color){const L=ix().les.get(i),h=L.lock,n=h.left;open(`קודם מסיימים את "${h.l.name}"`,`<p>${n===1?'נשארה שם כרטיסייה אחת':'נשארו שם '+n+' כרטיסיות'} ללמוד. ${L.prev===h?`ברגע שתסיים, "${esc(L.l.name)}" תיפתח לבד.`:`אחריה תיפתח "${esc(ix().les.get(L.prev.l.id).l.name)}", ורק אז "${esc(L.l.name)}".`}</p>`,[[`למד את "${h.l.name}"`,'p',()=>{setTimeout(()=>study([h.l.id],h.l.name,color))}],['פתח בכל זאת','',()=>{L.l.open=1;touch('courses',L.c.id);setTimeout(()=>study([i],title,color))}],['סגור','g']])}
 const mixUp=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function study(ids,title,color,cram){
   if(!ready)return;const cs=cardsIn(ids),end=dayStart(Date.now(),1),tk=dayKey(Date.now()),s=stat(cs);
+  const lk=ids.length===1&&ix().les.get(ids[0])?.lock;
+  if(!cram&&!s.today&&s.k&&lk){lockDlg(ids[0],title,color);return}
   if(!cram&&!s.today){
-    if(s.n){open('סיימת את החדשות להיום',`<p>יש כאן עוד ${cardsN(s.n)} חדשות. אפשר להוסיף מעבר למכסה היומית.</p>`,[[`הוסף ${Math.min(20,s.n)}`,'p',()=>{logAdd({x:Math.min(20,s.n)-newLeft()});setTimeout(()=>study(ids,title,color))}],...(s.n>20?[[`הוסף את כל ה-${s.n}`,'',()=>{logAdd({x:s.n});setTimeout(()=>study(ids,title,color))}]]:[]),['חזרה חופשית','',()=>{setTimeout(()=>study(ids,title,color,true))}],['סגור','g']]);return}
+    if(s.can){open('סיימת את החדשות להיום',`<p>יש כאן עוד ${cardsN(s.can)} חדשות. אפשר להוסיף מעבר למכסה היומית.</p>`,[[`הוסף ${Math.min(20,s.can)}`,'p',()=>{logAdd({x:Math.min(20,s.can)-newLeft()});setTimeout(()=>study(ids,title,color))}],...(s.can>20?[[`הוסף את כל ה-${s.can}`,'',()=>{logAdd({x:s.can});setTimeout(()=>study(ids,title,color))}]]:[]),['חזרה חופשית','',()=>{setTimeout(()=>study(ids,title,color,true))}],['סגור','g']]);return}
     cram=true}
   let main,wait=[];
   if(cram)main=mixUp(cs.map(c=>c.id));
-  else{const rv=mixUp(cs.filter(c=>c.s===2&&c.due<end).map(c=>c.id)),nw=cs.filter(c=>!c.s).sort((a,b)=>(b.pr===tk)-(a.pr===tk)).slice(0,newLeft()).map(c=>c.id);
+  else{const rv=mixUp(cs.filter(c=>c.s===2&&c.due<end).map(c=>c.id)),nw=cs.filter(c=>!c.s&&!locked(c)).sort((a,b)=>(b.pr===tk)-(a.pr===tk)).slice(0,newLeft()).map(c=>c.id);
     wait=cs.filter(c=>c.s===1||c.s===3).map(c=>c.id);main=[];const k=nw.length?Math.max(1,Math.round(rv.length/nw.length)):1;while(rv.length||nw.length){main.push(...rv.splice(0,k));if(nw.length)main.push(nw.shift())}}
-  sess={title,cram,main,wait,cur:null,show:false,done:0,ok:0,hist:[]};$('study').className=color||'';$('study').hidden=false;document.body.style.overflow='hidden';$('st').textContent=title+(cram?', חזרה חופשית':'');next()}
+  sess={ids,color,title,cram,main,wait,cur:null,show:false,done:0,ok:0,hist:[],locks:new Set(allL().filter(i=>ix().les.get(i).lock))};$('study').className=color||'';$('study').hidden=false;document.body.style.overflow='hidden';$('st').textContent=title+(cram?', חזרה חופשית':'');next()}
 const C=id=>ix().card.get(id)?.c;
 function next(){const s=sess,now=Date.now();s.wait=s.wait.filter(C);s.main=s.main.filter(C);s.wait.sort((a,b)=>C(a).due-C(b).due);
   s.cur=s.wait.length&&(C(s.wait[0]).due<=now||!s.main.length)?s.wait.shift():s.main.shift()||null;s.show=false;draw()}
 function draw(){const s=sess,left=s.main.length+s.wait.length+(s.cur?1:0);$('sp').style.width=s.done/(s.done+left||1)*100+'%';$('su').disabled=!s.hist.length;$('se').disabled=!s.cur;$('scnt').textContent=left?'נשארו '+left:'';
   const e=s.cur&&ix().card.get(s.cur);if(s.cur&&!e)return next();
-  if(!s.cur){$('stage').innerHTML=`<div class="done"><h2>סיימת</h2><p>ענית על ${cardsN(s.done)}${s.done?`, ידעת ${Math.round(s.ok/s.done*100)}%`:''}.</p><div class="row"><button class="p" data-a="quit">חזרה לקורסים</button></div></div>`;$('sa').innerHTML='';return}
+  if(!s.cur){const near=[...new Set(s.ids.map(i=>ix().les.get(i)?.c).filter(Boolean))].flatMap(c=>lids(c)).map(i=>ix().les.get(i)),op=s.cram?[]:near.filter(L=>L.l.seq&&s.locks?.has(L.l.id)&&!L.lock),go2=[...new Set([...s.ids,...op.map(L=>L.l.id)])],more=s.cram?0:stat(cardsIn(go2)).today;s.next=go2;
+    $('stage').innerHTML=`<div class="done"><h2>${op.length?'נפתחה קטגוריה חדשה':'סיימת'}</h2><p>ענית על ${cardsN(s.done)}${s.done?`, ידעת ${Math.round(s.ok/s.done*100)}%`:''}.</p>${op.length?`<p style="margin-top:8px">סיימת את הקטגוריה הקודמת, ועכשיו פתוחה ${op.map(x=>`"${esc(x.l.name)}"`).join(', ')}.</p>`:''}<div class="row">${more?`<button class="p" data-a="on">ממשיכים, עוד ${more}</button>`:''}<button${more?'':' class="p"'} data-a="quit">חזרה לקורסים</button></div></div>`;$('sa').innerHTML='';return}
   const c=e.c,o=schedOpt(e.L),Q=rich(c.cl?gap(c.f,c.cl,false):c.f)+pics(c.fi);
-  $('stage').innerHTML=`<div class="big">${s.show&&c.cl?rich(gap(c.f,c.cl,true))+pics(c.fi):Q}${s.show&&(c.b||c.bi?.length)?'<hr><div class="av">'+rich(c.b,'ans')+pics(c.bi)+'</div>':''}${s.show?(c.m||c.mi?.length?`<div class="mine"><h3>האסוציאציה שלי</h3>${rich(c.m||'','ans')}${pics(c.mi)}</div>`:'')+`<div class="row"><button data-e="m">${c.m||c.mi?.length?'שינוי האסוציאציה':'הוספת אסוציאציה'}</button><button data-e="all">עריכת הכרטיסייה</button></div>`:''}</div>`;
+  $('stage').innerHTML=`<div class="big">${c.tg?`<span class="pill tg">${esc(c.tg)}</span>`:''}${s.show&&c.cl?rich(gap(c.f,c.cl,true))+pics(c.fi):Q}${s.show&&(c.b||c.bi?.length)?'<hr><div class="av">'+rich(c.b,'ans')+pics(c.bi)+'</div>':''}${s.show?(c.m||c.mi?.length?`<div class="mine"><h3>האסוציאציה שלי</h3>${rich(c.m||'','ans')}${pics(c.mi)}</div>`:'')+`<div class="row"><button data-e="m">${c.m||c.mi?.length?'שינוי האסוציאציה':'הוספת אסוציאציה'}</button><button data-e="all">עריכת הכרטיסייה</button></div>`:''}</div>`;
   $('sa').innerHTML='<div>'+(!s.show?'<button class="all" id="flip">הצג תשובה</button>':s.cram?'<button class="r1" data-r="1" style="grid-column:span 2">לא ידעתי</button><button class="r3" data-r="3" style="grid-column:span 2">ידעתי</button>':[['שוב',1],['קשה',2],['טוב',3],['קל',4]].map(([t,g])=>`<button class="r${g}" data-r="${g}">${t}<small>${label(c,g,o)}</small></button>`).join(''))+'</div>';
   if(!s.show){$('stage').scrollTop=0}}
 function flip(){if(sess?.cur&&!sess.show){sess.show=true;draw()}}
@@ -440,7 +450,7 @@ function undo(){const s=sess,h=s?.hist.pop();if(!h)return;if(!h.cram){const now=
 function quit(){sess=null;$('study').hidden=true;document.body.style.overflow='';flush();route()}
 $('sx').onclick=quit;$('su').onclick=undo;const edit=only=>{const e=ix().card.get(sess.cur);if(e)cardDlg(e.L.l.id,e.c,()=>draw(),only)};$('se').onclick=()=>edit('');
 $('sa').onclick=e=>{if(e.target.closest('#flip'))flip();const b=e.target.closest('[data-r]');if(b)rate(+b.dataset.r)};
-$('stage').onclick=e=>{const z=e.target.closest('[data-z]');const ed=e.target.closest('[data-e]');if(z){const m=z.querySelector('img');if(m.src)zoom(m.src,m.dataset.p)}else if(ed)edit(ed.dataset.e==='m'?'m':'');else if(e.target.closest('[data-a=quit]'))quit();else if(e.target.closest('.big')&&!String(getSelection()))flip()};
+$('stage').onclick=e=>{const z=e.target.closest('[data-z]');const ed=e.target.closest('[data-e]');if(z){const m=z.querySelector('img');if(m.src)zoom(m.src,m.dataset.p)}else if(ed)edit(ed.dataset.e==='m'?'m':'');else if(e.target.closest('[data-a=on]')){const q=sess;study(q.next,q.next.length>q.ids.length&&q.ids.length===1?ix().les.get(q.next.at(-1)).c.name:q.title,q.color)}else if(e.target.closest('[data-a=quit]'))quit();else if(e.target.closest('.big')&&!String(getSelection()))flip()};
 addEventListener('keydown',e=>{if(!sess||document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
   if(k==='Escape')quit();else if(k===' '||k==='Enter'){if(e.target.closest?.('.sh,.ims,.done,[data-e]'))return;e.preventDefault();sess.show?rate(3):flip()}
   else if(sess.show&&'1234'.includes(k)&&k.length===1)rate(+k);else if('uUו'.includes(k))undo();else if('eEק'.includes(k)&&sess.cur){e.preventDefault();$('se').click()}else if(sess.show&&'aAש'.includes(k)&&sess.cur){e.preventDefault();edit('m')}});
@@ -529,7 +539,7 @@ function setDlg(){const s=setg();let ret=s.ret;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!b.closest('main,#hero')||!ready)return;const{a,c,l,i,n}=b.dataset,K=c&&DB.courses.get(c),L=l&&ix().les.get(l);
   ({home:()=>go(''),goc:()=>{clearQ();go('c-'+c)},gol:()=>go('l-'+l),course:()=>courseDlg(K),lesson:()=>lessonDlg(K,l),card:()=>cardDlg(l),edit:()=>{const x=ix().card.get(i);if(x)cardDlg(x.L.l.id,x.c)},import:()=>importDlg(c,l),clear:()=>{clearQ();route()},
     studyall:()=>study(allL(),'כל הקורסים','k5'),studyc:()=>study(lids(K),K.name,kl(K)),studyl:()=>study([l],L.l.name,kl(L.c)),cramc:()=>study(lids(K),K.name,kl(K),true),craml:()=>study([l],L.l.name,kl(L.c),true),
-    more:()=>{const w=stat(cardsIn(allL())).n-newLeft();logAdd({x:Math.min(+n,w)});route()}})[a]?.()});
+    more:()=>{const w=stat(cardsIn(allL())).can-newLeft();logAdd({x:Math.min(+n,w)});route()}})[a]?.()});
 const clearQ=()=>{$('q').value=''};
 $('home').onclick=()=>{clearQ();go('')};$('bset').onclick=()=>{if(ready)setDlg()};
 let qt=0;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(route,150)};
