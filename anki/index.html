@@ -225,14 +225,18 @@ async function pull(all){ // rows changed since the last look
     if(me&&dirty.has(p)){if(x.k!=='boxes')continue;const m=new Map(me.cards.map(c=>[c.id,c]));for(const c of d.cards){const o=m.get(c.id);if(!o||(c.u||0)>(o.u||0))m.set(c.id,c)}me.cards=[...m.values()];me.u=Math.max(me.u,d.u)+1}
     else DB[x.k].set(x.id,d);ch=true}
   if(ch){rev++;if(ready)redraw()}}
-// ready-made courses (packs/list.json): everyone gets their own copy once. Raise v there, and give new cards that v, to send additions to everyone;
+// ready-made courses (packs/list3.json; api there = the least API below that can install it): everyone gets their own copy once. Raise v there, and give new cards that v, to send additions to everyone;
 // a course the learner deleted stays deleted. A card they already have keeps its progress, and gets a new text (was = the text before) only if they never edited it
-async function packs(){for(const p of await(await fetch('packs/list.json',{cache:'no-cache'})).json()){
-  const m=DB.meta.get('packs')||{v:{}},have=m.v[p.id]||0,cid='pk-'+p.id;if(have>=p.v)continue;
+const API=3;
+async function packs(){for(const p of await(await fetch('packs/list3.json',{cache:'no-cache'})).json()){
+  const m=DB.meta.get('packs')||{v:{}},have=m.v[p.id]||0,cid='pk-'+p.id;if(have>=p.v||(p.api||0)>API)continue;
   const d=await(await fetch(`packs/${p.id}.json?v=${p.v}`)).json();if(ready)return;
   const kept={};for(const o of have?[]:d.replaces||[]){const pre='pk-'+o+'-',cut=[...DB.boxes.values()].flatMap(b=>b.cards).filter(x=>x.id.startsWith(pre));for(const x of cut)if(x.m||x.mi?.length)kept[x.id.slice(pre.length)]=x;cutCards(cut.map(x=>x.id));
     const c=DB.courses.get('pk-'+o);if(c){c.lessons=c.lessons.filter(l=>!l.id.startsWith(pre)||[...DB.boxes.values()].some(b=>b.l===l.id));c.lessons.length?touch('courses',c.id):drop('courses',c.id)}}
   if(!have||DB.courses.has(cid)){const c=DB.courses.get(cid)||{id:cid,o:Date.now(),name:d.name,color:d.color,note:d.note||'',exam:'',lessons:[]},own=new Set([...DB.boxes.values()].flatMap(b=>b.cards.map(x=>x.id))),at=Date.now();c.note=d.note||'';if(d.fams)c.fams=d.fams;
+    for(const[f,t]of Object.entries(d.merge||{})){const F=cid+'-'+f,T=cid+'-'+t,i=c.lessons.findIndex(l=>l.id===F);if(i<0)continue;for(const b of DB.boxes.values())if(b.l===F){b.l=T;touch('boxes',b.id)}
+      if(c.lessons.some(l=>l.id===T))c.lessons.splice(i,1);else c.lessons[i].id=T}
+    for(const l of d.lessons){const o=c.lessons.find(x=>x.id===cid+'-'+l.id);if(o&&l.was===o.name)o.name=l.name}
     const by=new Map(d.lessons.flatMap(l=>l.cards).map(x=>[cid+'-'+x.id,x]));for(const b of DB.boxes.values()){let ch=0;b.cards=b.cards.map(o=>{const x=by.get(o.id);if(!x)return o;const t=x.was&&o.b===x.was?x.b:o.b;if(o.fam===x.fam&&o.tg===x.tg&&t===o.b)return o;ch=1;return{...o,b:t,fam:x.fam,tg:x.tg||'',u:at}});if(ch)touch('boxes',b.id)}
     d.lessons.forEach(l=>{const lid=cid+'-'+l.id,add=l.cards.filter(x=>x.v>have&&!own.has(cid+'-'+x.id));if(!add.length)return;if(!c.lessons.some(x=>x.id===lid))c.lessons.push({id:lid,name:l.name,...(l.seq?{seq:1}:{})});
       for(let i=0;i<add.length;i+=40){const id=`${lid}-v${p.v}-${i/40}`;DB.boxes.set(id,{id,l:lid,cards:add.slice(i,i+40).map(x=>({id:cid+'-'+x.id,g:cid+'-'+x.id,cl:0,f:x.f,b:x.b,fi:x.fi||[],bi:x.bi||[],m:kept[x.id]?.m||'',mi:kept[x.id]?.mi||[],tg:x.tg||'',fam:x.fam||'',at,n:seq++,...fresh(),u:at}))});touch('boxes',id)}});
