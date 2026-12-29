@@ -21,25 +21,25 @@ let NOW={id:'',cs:[],page:''}; // מה מוצג עכשיו
 // ---- דף הבית של האתר
 // הגוף ברקע מגיב לשורה שמסמנים. השורות מוצגות מיד, וההתקדמות נכנסת כשהקורסים נטענים.
 let HERO=null,hero=null,cyc=0;const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-const ENT=[...COURSES,{id:'mix',title:'הכול יחד',about:'מבחן ותרגול שמערבבים בין הקורסים, כמו במבחן הבלוק',glow:'#8fd0ff'}];
+const ENT=[...COURSES,{id:'mix',title:'הכול יחד',about:'מבחן ותרגול שמערבבים בין הקורסים, כמו במבחן הבלוק',glow:'#1f6fb8'}];
 function home(cs){const lastAt=C=>store.get(C.id).m.last?.[1]||0,L=cs&&[...cs].sort((x,y)=>lastAt(y)-lastAt(x))[0],n=L&&lastAt(L)&&next(L);
- const row=c=>{const C=cs?.find(x=>x.id==c.id),d=C?C.LS.filter(l=>C.S.d[l.id]).length:0;return`<a class="ent" data-e="${c.id}" href="#${c.id}${c.id=='mix'?'/exam':''}" style="--a:${c.glow};--p:${C?d/C.LS.length*100:0}%"><b>${c.title}</b><span>${c.about}<small>${C?d?`סיימתם ${d} מתוך ${C.LS.length} שיעורים`:`${C.LS.length} שיעורים, ${C.Q.length} שאלות`:c.id=='mix'&&cs?`${cs.reduce((s,C)=>s+C.Q.length,0)} שאלות מכל הקורסים`:'&nbsp;'}</small></span></a>`};
+ const row=c=>{const C=cs?.find(x=>x.id==c.id),d=C?C.LS.filter(l=>C.S.d[l.id]).length:0;return`<a class="ent" data-e="${c.id}" href="#${c.id}${c.id=='mix'?'/exam':''}" style="--a:${c.glow};--p:${C?d/C.LS.length*100:0}%"><b>${c.title}</b><span>${c.about}</span><small>${C?d?`סיימתם ${d} מתוך ${C.LS.length} שיעורים`:`${C.LS.length} שיעורים<br>${C.Q.length} שאלות`:c.id=='mix'&&cs?`${cs.reduce((s,C)=>s+C.Q.length,0)} שאלות<br>מכל הקורסים`:'&nbsp;'}</small></a>`};
  if(!cs||!app.querySelector('.home')){app.innerHTML=`<section class="home"><div class="stage" aria-hidden="true"></div><div class="menu"><h1>מדעי היסוד, למבחן</h1><nav class="ents" aria-label="קורסים">${ENT.map(row).join('')}</nav><div class="foot"></div></div><p class="hcred"><bdi>BodyParts3D, CC BY 4.0</bdi></p></section>`;stage()}
  else app.querySelectorAll('.ent').forEach((e,i)=>{const t=document.createElement('div');t.innerHTML=row(ENT[i]);const f=t.firstChild;e.style.cssText=f.style.cssText;e.lastElementChild.innerHTML=f.lastElementChild.innerHTML});
  if(cs){const f=app.querySelector('.foot'),bad=cs.some(C=>C.Q.some(q=>C.S.a[q.i]!=null&&!right(q,C.S.a[q.i])));f.innerHTML=`${n?`<a class="btn" href="#${L.id}/l/${n.id}"><span>להמשיך: ${L.title}, ${L.md(n.t)}</span></a>`:''}${bad?'<a class="btn s" href="#mix/bad">הטעויות שלי</a>':''}${searchBox('חיפוש בכל הקורסים: UPD, אמיודרון, Emax')}`;searchOn(cs)}}
 function stage(){const box=app.querySelector('.stage'),ents=[...app.querySelectorAll('.ent')],H=app.querySelector('.home');let i=0;clearInterval(cyc);
- const pick=id=>{const e=ENT.find(x=>x.id==id);H.style.setProperty('--a',e?.glow||'#5f9ff2');ents.forEach(x=>x.classList.toggle('on',x.dataset.e==id));hero?.set(id||'home',rgb(e?.glow||'#ffffff'))};
+ const pick=id=>{const e=ENT.find(x=>x.id==id);H.style.setProperty('--a',e?.glow||'#3f7fc0');ents.forEach(x=>x.classList.toggle('on',x.dataset.e==id));hero?.set(id||'home',rgb(e?.glow||'#3f7fc0'))};
  const stop=()=>{clearInterval(cyc);cyc=0};
  ents.forEach(e=>{e.addEventListener('pointerenter',()=>{stop();pick(e.dataset.e)});e.addEventListener('focus',()=>{stop();pick(e.dataset.e)});
   e.addEventListener('click',v=>{if(!hero||hero.still||v.metaKey||v.ctrlKey||v.shiftKey||v.button)return;v.preventDefault();stop();pick(e.dataset.e);hero.dive();H.classList.add('go2');setTimeout(()=>location.hash=e.getAttribute('href').slice(1),420)})});
  const auto=()=>{if(!H.isConnected)return stop();pick(ENT[i++%ENT.length].id)};if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(()=>{if(H.isConnected&&!cyc&&!H.querySelector('.ent.on')){auto();cyc=setInterval(auto,5200)}},1500)}
- const put=h=>{if(!box.isConnected)return;hero=h;box.append(h.canvas);h.set('home',[1,1,1]);h.start();requestAnimationFrame(()=>box.classList.add('live'))};
+ const put=h=>{if(!box.isConnected)return;hero=h;box.append(h.canvas);h.set('home',[.25,.5,.75]);h.start();requestAnimationFrame(()=>box.classList.add('live'))};
  HERO??=import('./hero.js').then(m=>m.create());HERO.then(put).catch(e=>{console.warn('3d',e)})}
 function course(C){app.innerHTML=C.home(C);searchOn([C]);C.homeOn?.(C)}
 
 // ---- שיעור
 function lesson(C,id){const i=C.LS.findIndex(l=>l.id==id);if(i<0)return location.replace('#'+C.id);const l=C.LS[i],nx=C.LS[i+1],pv=C.LS[i-1];if(C.S.last!=id)store.set(C.id,'m','last',id);
- app.innerHTML=`${C.top?.(l,C)||''}<div class="wrap2 t"><aside aria-label="שיעורים">${C.CH.map(c=>`<b>${C.part} ${c.id}: ${C.md(c.t)}</b>${c.L.map(x=>`<a href="#${C.id}/l/${x.id}" class="${C.S.d[x.id]?'d':''}" ${x.id==id?'aria-current="page"':''}>${C.md(x.t)}</a>`).join('')}`).join('')}</aside><article>${C.top?'':`<p class="mu">${C.part} ${l.c.id}, ${C.md(l.c.t)}. שיעור ${l.c.L.findIndex(x=>x.id==id)+1} מתוך ${l.c.L.length}</p><h1>${C.md(l.t)}</h1>`}${l.b.map(b=>C.B[b[0]](b)).join('')}<div class="mkb"><p>רוצים לזכור את השיעור? סמנו כל משפט בו, או בחרו מתוך ההצעות.</p><button class="btn s" data-mk>כרטיסיות מהשיעור</button></div><div class="end">${pv?`<a class="btn s" href="#${C.id}/l/${pv.id}">הקודם</a>`:'<span></span>'}<button class="btn" id="fin"><span>${nx?`סיימתי. הבא: ${C.md(nx.t)}`:'סיימתי. למבחן'}</span></button></div></article></div>`;
+ app.innerHTML=`${C.top?.(l,C)||''}<div class="wrap2 t"><aside aria-label="שיעורים">${C.CH.map(c=>`<details name="nav" ${c==l.c||c.id==l.c.id?'open':''}><summary>${C.part} ${c.id}: ${C.md(c.t)}<small>${c.L.filter(x=>C.S.d[x.id]).length||''}${c.L.some(x=>C.S.d[x.id])?'/':''}${c.L.length}</small></summary>${c.L.map(x=>`<a href="#${C.id}/l/${x.id}" class="${C.S.d[x.id]?'d':''}" ${x.id==id?'aria-current="page"':''}>${C.md(x.t)}</a>`).join('')}</details>`).join('')}</aside><article>${C.top?'':`<p class="mu">${C.part} ${l.c.id}, ${C.md(l.c.t)}. שיעור ${l.c.L.findIndex(x=>x.id==id)+1} מתוך ${l.c.L.length}</p><h1>${C.md(l.t)}</h1>`}${l.b.map(b=>C.B[b[0]](b)).join('')}<div class="mkb"><p>רוצים לזכור את השיעור? סמנו כל משפט בו, או בחרו מתוך ההצעות.</p><button class="btn s" data-mk>כרטיסיות מהשיעור</button></div><div class="end">${pv?`<a class="btn s" href="#${C.id}/l/${pv.id}">הקודם</a>`:'<span></span>'}<button class="btn" id="fin"><span>${nx?`סיימתי. הבא: ${C.md(nx.t)}`:'סיימתי. למבחן'}</span></button></div></article></div>`;
  if(C.GL&&!C.noGloss)gloss(C,app.querySelector('article'),i);
  app.querySelectorAll('[data-sim]').forEach(e=>{try{C.SIM[e.dataset.sim](e)}catch(x){e.remove();console.error(x)}});
  C.live?.(app);cards.watch(C,l);
@@ -90,7 +90,7 @@ async function route(keep){const my=++turn,[id='',page='',arg='']=decodeURICompo
  const cid=m?.id||(id=='cards'?'cards':'home');root.dataset.c=cid;
  where.hidden=!m&&cid!='cards';where.textContent=m?m.title:cid=='cards'?'כרטיסיות':'';where.href='#'+(cid=='mix'?'mix/practice':cid);
  const at=page=='l'?'':page=='path'||page=='bad'?'practice':page,items=cid=='home'||cid=='cards'?[]:cid=='mix'?[['practice','תרגול'],['exam','מבחן'],['cards','כרטיסיות']]:[['','שיעורים'],['practice','תרגול'],['cards','כרטיסיות'],...(m.pages||[]),['exam','מבחן'],['sheet','דף סיכום']];
- sub.hidden=!items.length;sub.innerHTML=items.map(([p,t])=>`<a href="#${cid}${p?'/'+p:''}" ${p==at?'aria-current="page"':''}>${t}</a>`).join('');
+ sub.hidden=!items.length;sub.innerHTML=items.map(([p,t])=>`<a href="#${cid}${p?'/'+p:''}" ${p==at?'aria-current="page"':''}>${t}</a>`).join('');const cu=sub.querySelector('[aria-current]');if(cu)sub.scrollLeft+=cu.getBoundingClientRect().left-sub.getBoundingClientRect().left-sub.clientWidth/2+cu.offsetWidth/2;
  document.title=(m&&cid!='mix'?m.title+' למבחן':'מדעי היסוד, למבחן');
  if(cid=='cards'||page=='cards'){vids.disconnect();cards.page(app,cid=='cards'||cid=='mix'?'':cid);scrollTo(0,0);return}
  if(!m&&!keep){home(null);scrollTo(0,0)}
@@ -105,7 +105,7 @@ async function route(keep){const my=++turn,[id='',page='',arg='']=decodeURICompo
  catch(e){console.error(e);if(my==turn)mid('<h1>הדף לא נטען</h1><p>בדקו את החיבור לאינטרנט ונסו שוב.</p><div class="go"><button class="btn" data-again>לנסות שוב</button></div>')}}
 addEventListener('hashchange',()=>route());
 
-app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('.sim'))return;const d=t.dataset,box=t.closest('[data-q]'),stay=f=>{const y=scrollY;f();scrollTo(0,y)},{cs,page}=NOW,C=cs[0];
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('.sim')||(t.closest('.names')&&!t.closest('[data-q]')))return;const d=t.dataset,box=t.closest('[data-q]'),stay=f=>{const y=scrollY;f();scrollTo(0,y)},{cs,page}=NOW,C=cs[0];
  if('again'in d)return route();
  if(d.g!=null){const g=C.GL[d.g],r=t.getBoundingClientRect();tip.innerHTML=`<b>${esc(t.textContent)}</b> ${C.md(g[1])} <a href="#${C.id}/l/${g[2]}">לשיעור</a>`;tip.hidden=false;const W=tip.offsetWidth;tip.style.left=Math.max(12,Math.min(innerWidth-W-12,r.left+r.width/2-W/2))+'px';tip.style.top=(r.bottom+scrollY+6)+'px';return}
  if(box&&'mkq'in d){const X=cs.find(c=>c.id==box.dataset.c);return cards.fromQuestion(X,X.BY[box.dataset.q])}
@@ -113,7 +113,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
  if(box&&(d.p!=null||'retry'in d)){const X=cs.find(c=>c.id==box.dataset.c),q=X.BY[box.dataset.q];
   if(page=='exam'){const E=EXS();if(E&&!E.done){exSet({...E,p:{...E.p,[key(X,q)]:+d.p}});stay(exam)}return}
   store.set(X.id,'a',q.i,d.p!=null?+d.p:null);
-  if(page!='l'){PR().seen='retry'in d?0:1;stay(practice)}else box.outerHTML=qHTML(X,q,{n:box.dataset.n,link:box.dataset.link}),X.live?.(app);
+  if(['practice','path','bad'].includes(page)){PR().seen='retry'in d?0:1;stay(practice)}else box.outerHTML=qHTML(X,q,{n:box.dataset.n,link:box.dataset.link}),X.live?.(app);
   app.querySelector(`[data-q="${q.i}"] ${d.p!=null?'.lk':'.op'}`)?.focus({preventScroll:true});return}
  if(d.pr){const P=PR();P[d.pr]=d.v;P.list=null;P.i=0;P.seen=0;stay(practice)}
  else if(d.mv){const P=PR();P.i+=+d.mv;P.seen=0;practice();scrollTo(0,0)}

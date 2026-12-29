@@ -76,7 +76,7 @@ CH.push(
 ["p","השם אומר שני דברים: **מאיזו רקמה** ו**האם ממאיר**."],
 ["sim","namer"],
 ["t",["מקור","שפיר","ממאיר"],[["בלוטה","{Adenoma}","{Adenocarcinoma}"],["אפיתל קשקשי","{Papilloma}","{Squamous cell carcinoma}"],["שומן","{Lipoma}","{Liposarcoma}"],["שריר חלק","{Leiomyoma}","{Leiomyosarcoma}"],["סחוס","{Chondroma}","{Chondrosarcoma}"],["עצם","{Osteoma}","{Osteosarcoma}"]]],
-["h","ה-{oma} שמשקרים"],
+["a","#patho/names/build","לתרגל את כל השמות: בונה, יוצאי הדופן ותמונות"],["h","ה-{oma} שמשקרים"],
 ["p","נשמעים שפירים ואינם: **{Melanoma, Lymphoma, Seminoma, Mesothelioma, Glioma}**. גם {Immature teratoma} ממאירה."],
 ["im","t_terat.jpg","טרטומה בשלה של השחלה: שיער ושן. מתאי נבט, שיודעים להפוך לכל רקמה."],
 ["h","לא בדיוק גידולים"],

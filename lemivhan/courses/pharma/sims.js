@@ -62,8 +62,8 @@ export function stage(cv, ratio, draw) { // draw(g,W,H,dt,t)
   const inView = new IntersectionObserver(e => { on = e.at(-1).isIntersecting && !window.__hold; if (on && !raf) raf = requestAnimationFrame(loop); }, { rootMargin: '80px' }); inView.observe(cv);
   cv._api = api; return api;
 }
-const txt = (g, s, x, y, size, c = INK, al = 'center', w = 700, ltr) => { g.font = `${w} ${size}px "IBM Plex Sans Hebrew",Arial,sans-serif`; g.fillStyle = c; g.textAlign = al; g.textBaseline = 'middle'; g.direction = ltr ? 'ltr' : 'rtl'; g.fillText(s, x, y); };
-const big = (g, s, x, y, size, c = INK, al = 'center') => { g.strokeStyle = '#fff'; g.lineJoin = 'round'; g.lineWidth = size * .16; g.font = `700 ${size}px Karantina,"IBM Plex Sans Hebrew",Arial`; g.fillStyle = c; g.textAlign = al; g.textBaseline = 'middle'; g.direction = 'ltr'; g.strokeText(s, x, y); g.fillText(s, x, y); };
+const txt = (g, s, x, y, size, c = INK, al = 'center', w = 700, ltr) => { g.font = `${w} ${size}px Assistant,Arial,sans-serif`; g.fillStyle = c; g.textAlign = al; g.textBaseline = 'middle'; g.direction = ltr ? 'ltr' : 'rtl'; g.fillText(s, x, y); };
+const big = (g, s, x, y, size, c = INK, al = 'center') => { g.strokeStyle = '#fff'; g.lineJoin = 'round'; g.lineWidth = size * .16; g.font = `700 ${size}px Assistant,Arial`; g.fillStyle = c; g.textAlign = al; g.textBaseline = 'middle'; g.direction = 'ltr'; g.strokeText(s, x, y); g.fillText(s, x, y); };
 const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); };
 
 export const SIM = {};
@@ -94,7 +94,7 @@ function journey(root, ch, cyclo) {
     const fs = Math.max(13, 15 * s), nb = Math.max(26, 44 * s);
     txt(g, 'מעי', gx, gy - 84 * s, fs); txt(g, 'כבד', lx - 4 * s, lly - 4 * s, fs, '#fff'); txt(g, 'הדם הכללי', px, py + 92 * s, fs);
     txt(g, st.r === 'iv' ? '' : 'פה', P.mouth[0] + (P.v ? -44 * s : 0), P.mouth[1] - (P.v ? 0 : 40 * s), fs);
-    const lost = (n, l, x, y) => { if (!n) return; g.font = `700 ${fs}px "IBM Plex Sans Hebrew",Arial`; const w = Math.max(74 * s, g.measureText(l).width + 46 * s + 8); rr(g, x - w / 2, y - 15 * s - 2, w, 30 * s + 4, 20); g.fillStyle = '#23112be0'; g.fill(); txt(g, `${l} ${n}`, x, y + 1, fs, '#fff'); };
+    const lost = (n, l, x, y) => { if (!n) return; g.font = `700 ${fs}px Assistant,Arial`; const w = Math.max(74 * s, g.measureText(l).width + 46 * s + 8); rr(g, x - w / 2, y - 15 * s - 2, w, 30 * s + 4, 20); g.fillStyle = '#23112be0'; g.fill(); txt(g, `${l} ${n}`, x, y + 1, fs, '#fff'); };
     lost(cnt.fec, 'לא נספג', P.fec[0] + (P.v ? 20 * s : -70 * s), P.fec[1] + (P.v ? 70 * s : -6 * s)); lost(cnt.gut, 'במעי', gx + (P.v ? 120 * s : -10 * s), gy + (P.v ? 86 * s : 70 * s)); lost(cnt.liv, 'בכבד', lx + (P.v ? 110 * s : 10 * s), lly + 62 * s);
     for (const b of B) { b.t += dt * b.v; const pts = path(b); if (b.t >= pts.length - 1) { if (!b.in) { b.in = 1; cnt[b.to]++; rd(root, { f: cnt.pl + '%', l: cnt.fec + cnt.gut + cnt.liv }); if (cnt.pl + cnt.fec + cnt.gut + cnt.liv === 100) end(); } }
       if (b.t < 0) continue; const u = Math.min(b.t, pts.length - 1.0001), i = Math.floor(u), f = u - i, A = pts[i], C = pts[i + 1]; let x = A[0] + (C[0] - A[0]) * f + b.jx * 13 * s, y = A[1] + (C[1] - A[1]) * f + b.jy * 13 * s, al = 1, r = 6.4 * s + 1, c = ch.id === 'c1' ? '#ffd42e' : '#ff4f3d';
