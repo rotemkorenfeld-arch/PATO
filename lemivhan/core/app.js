@@ -9,7 +9,7 @@ const MIX={id:'mix',title:'כל הקורסים'};
 // ---- טעינת קורס: פעם אחת, רק כשצריך
 const LOAD={};
 const load=id=>LOAD[id]??=(async()=>{const m=COURSES.find(c=>c.id==id),base=`courses/${id}/`,[mod,Q]=await Promise.all([import(`../${base}course.js`),fetch(base+'q.json').then(r=>{if(!r.ok)throw Error(id+' q.json');return r.json()})]);
- const C={...m,base,...mod.default,Q,BY:{},get S(){return store.view(id)}};
+ const C={store,again:()=>{for(const p of Object.values(PRS)){p.list=null;p.i=0;p.seen=0}route(true)},...m,base,...mod.default,Q,BY:{},get S(){return store.view(id)}};
  // הפריסה של mod.default מעתיקה פונקציות, ו-S נשאר חי דרך ה-getter
  C.LS=C.CH.flatMap(c=>c.L.map(l=>({...l,c})));for(const q of Q)C.BY[q.i]=q;C.init?.(C);C.B=blocks(C);return C})().catch(e=>{delete LOAD[id];throw e});
 const all=()=>Promise.all(COURSES.map(c=>load(c.id)));
@@ -23,7 +23,7 @@ let NOW={id:'',cs:[],page:''}; // מה מוצג עכשיו
 let HERO=null,hero=null,cyc=0;const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const ENT=[...COURSES,{id:'mix',title:'הכול יחד',about:'מבחן ותרגול שמערבבים בין הקורסים, כמו במבחן הבלוק',glow:'#1f6fb8'}];
 function home(cs){const lastAt=C=>store.get(C.id).m.last?.[1]||0,L=cs&&[...cs].sort((x,y)=>lastAt(y)-lastAt(x))[0],n=L&&lastAt(L)&&next(L);
- const row=c=>{const C=cs?.find(x=>x.id==c.id),d=C?C.LS.filter(l=>C.S.d[l.id]).length:0;return`<a class="ent" data-e="${c.id}" href="#${c.id}${c.id=='mix'?'/exam':''}" style="--a:${c.glow};--p:${C?d/C.LS.length*100:0}%"><b>${c.title}</b><span>${c.about}</span><small>${C?d?`סיימתם ${d} מתוך ${C.LS.length} שיעורים`:`${C.LS.length} שיעורים<br>${C.Q.length} שאלות`:c.id=='mix'&&cs?`${cs.reduce((s,C)=>s+C.Q.length,0)} שאלות<br>מכל הקורסים`:'&nbsp;'}</small></a>`};
+ const row=c=>{const C=cs?.find(x=>x.id==c.id),d=C?C.LS.filter(l=>C.S.d[l.id]).length:0;return`<a class="ent" data-e="${c.id}" href="#${c.id}${c.id=='mix'?'/exam':''}" style="--a:${c.glow};--pn:${C?d/C.LS.length:0}"><b>${c.title}</b><span>${c.about}</span><small>${C?d?`סיימתם ${d} מתוך ${C.LS.length} שיעורים`:`${C.LS.length} שיעורים, <br>${C.Q.length} שאלות`:c.id=='mix'&&cs?`${cs.reduce((s,C)=>s+C.Q.length,0)} שאלות <br>מכל הקורסים`:'&nbsp;'}</small></a>`};
  if(!cs||!app.querySelector('.home')){app.innerHTML=`<section class="home"><div class="stage" aria-hidden="true"></div><div class="menu"><h1>מדעי היסוד, למבחן</h1><nav class="ents" aria-label="קורסים">${ENT.map(row).join('')}</nav><div class="foot"></div></div><p class="hcred"><bdi>BodyParts3D, CC BY 4.0</bdi></p></section>`;stage()}
  else app.querySelectorAll('.ent').forEach((e,i)=>{const t=document.createElement('div');t.innerHTML=row(ENT[i]);const f=t.firstChild;e.style.cssText=f.style.cssText;e.lastElementChild.innerHTML=f.lastElementChild.innerHTML});
  if(cs){const f=app.querySelector('.foot'),bad=cs.some(C=>C.Q.some(q=>C.S.a[q.i]!=null&&!right(q,C.S.a[q.i])));f.innerHTML=`${n?`<a class="btn" href="#${L.id}/l/${n.id}"><span>להמשיך: ${L.title}, ${L.md(n.t)}</span></a>`:''}${bad?'<a class="btn s" href="#mix/bad">הטעויות שלי</a>':''}${searchBox('חיפוש בכל הקורסים: UPD, אמיודרון, Emax')}`;searchOn(cs)}}
@@ -57,7 +57,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape')tip.hidden=true});document.add
 const PRS={};const PR=()=>PRS[NOW.id]??={c:'all',s:'new',k:'all',i:0,list:null,seen:0};
 const part=q=>q.l.split('-')[0];
 function practice(){const{id,cs}=NOW,mix=id=='mix',P=PR(),C=cs[0],F=mix?[['na','רק נ״א',(q,C)=>C.isNew(q)]]:C.filters(C),f=F.find(x=>x[0]==P.k)?.[2];
- if(!P.list){P.list=cs.flatMap(C=>{const L=C.Q.filter(q=>(P.c=='all'||(mix?C.id:part(q))==P.c)&&(!f||f(q,C))&&(P.s=='all'||(P.s=='new'?C.S.a[q.i]==null:C.S.a[q.i]!=null&&!right(q,C.S.a[q.i]))));return(C.order?C.order(L,C):L).map(q=>[C,q])});
+ if(!P.list){P.list=cs.flatMap(C=>{const L=(C.pool?.()||C.Q).filter(q=>(P.c=='all'||(mix?C.id:part(q))==P.c)&&(!f||f(q,C))&&(P.s=='all'||(P.s=='new'?C.S.a[q.i]==null:C.S.a[q.i]!=null&&!right(q,C.S.a[q.i]))));return(C.order?C.order(L,C):L).map(q=>[C,q])});
   if(mix){const g=cs.map(C=>P.list.filter(x=>x[0]==C)),n=P.list.length;P.list=P.list.map((x,j)=>[...g].map(a=>a[j])).flat().filter(Boolean).slice(0,n)}}
  const N=P.list,it=N[P.i],intro=!mix&&C.intro?.(C,P);
  mid(`<h1>${mix?'תרגול מעורב':'תרגול שחזורים'}</h1>${mix?'<p class="mu">שאלה מכל קורס, לסירוגין. התשובות נספרות גם בקורס עצמו.</p>':intro||''}${segs('s',[['new','שלא עניתי'],['bad','שטעיתי בהן'],['all','הכול']],P.s,'אילו שאלות')}${segs('k',[['all','כל המועדים'],...F],P.k,'מאיזה מבחן')}${segs('c',mix?[['all','כל הקורסים'],...cs.map(C=>[C.id,C.title])]:[['all','כל הנושאים'],...C.CH.filter(c=>C.Q.some(q=>part(q)==c.id)).map(c=>[c.id,C.md(c.t)])],P.c,'נושא')}
@@ -77,7 +77,7 @@ function exam(){const{id,cs}=NOW,mix=id=='mix',E=EXS(),C0=cs[0];
 function examDo(v){const{id,cs}=NOW,E=EXS();
  if(v=='new')exSet(null);
  else if(v=='end'){for(const k in E.p){const[c,i]=k.split(':');store.set(c,'a',i,E.p[k])}exSet({...E,done:1})}
- else{let q;if(id=='mix'){const n=+v,g=cs.map(C=>shuffle(C.Q).map(q=>key(C,q)));q=[];for(let j=0;q.length<n&&g.some(a=>a[j]);j++)for(const a of g)if(a[j]&&q.length<n)q.push(a[j]);q=shuffle(q)}else q=cs[0].pick(v,cs[0],shuffle).map(i=>id+':'+i);exSet({q,p:{},i:0})}
+ else{let q;if(id=='mix'){const n=+v,g=cs.map(C=>shuffle(C.pool?.()||C.Q).map(q=>key(C,q)));q=[];for(let j=0;q.length<n&&g.some(a=>a[j]);j++)for(const a of g)if(a[j]&&q.length<n)q.push(a[j]);q=shuffle(q)}else q=cs[0].pick(v,cs[0],shuffle).map(i=>id+':'+i);exSet({q,p:{},i:0})}
  exam();scrollTo(0,0)}
 
 function sheet(C){app.innerHTML=`<div class="wrap2"><article class="mid broad"><h1>דף סיכום: ${C.title}</h1>${C.sheet(C)}<h2>איפוס</h2><div id="rs"><button class="btn s" data-rs="1">למחוק את ההתקדמות ב${C.title}</button></div></article></div>`;C.sheetOn?.(C)}
