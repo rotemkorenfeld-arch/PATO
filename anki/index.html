@@ -231,8 +231,8 @@ async function pull(all){ // rows changed since the last look
     else DB[x.k].set(x.id,d);ch=true}
   if(ch){rev++;if(ready)redraw()}}
 // ready-made courses (packs/list3.json; api there = the least API below that can install it): everyone gets their own copy once. Raise v there, and give new cards that v, to send additions to everyone;
-// a course the learner deleted stays deleted. A card they already have keeps its progress, and gets a new text (was = the text before) only if they never edited it
-const API=4;
+// a course the learner deleted stays deleted. A card they already have keeps its progress, and gets a new text (was = the text before) only if they never edited it (br = the opening line, added once to everyone when they pass version `brief`)
+const API=5;
 async function packs(){let nth=0;for(const p of await(await fetch('packs/list3.json',{cache:'no-cache'})).json()){
   const m=DB.meta.get('packs')||{v:{}},have=m.v[p.id]||0,cid='pk-'+p.id;if(have>=p.v||(p.api||0)>API)continue;
   const d=await(await fetch(`packs/${p.id}.json?v=${p.v}`)).json();if(ready)return;
@@ -242,9 +242,9 @@ async function packs(){let nth=0;for(const p of await(await fetch('packs/list3.j
     for(const[f,t]of Object.entries(d.merge||{})){const F=cid+'-'+f,T=cid+'-'+t,i=c.lessons.findIndex(l=>l.id===F);if(i<0)continue;for(const b of DB.boxes.values())if(b.l===F){b.l=T;touch('boxes',b.id)}
       if(c.lessons.some(l=>l.id===T))c.lessons.splice(i,1);else c.lessons[i].id=T}
     for(const l of d.lessons){const o=c.lessons.find(x=>x.id===cid+'-'+l.id);if(o&&l.was===o.name)o.name=l.name}
-    const by=new Map(d.lessons.flatMap(l=>l.cards).map(x=>[cid+'-'+x.id,x]));for(const b of DB.boxes.values()){let ch=0;b.cards=b.cards.map(o=>{const x=by.get(o.id);if(!x)return o;const t=x.was&&o.b===x.was?x.b:o.b;if(o.fam===x.fam&&o.tg===x.tg&&t===o.b)return o;ch=1;return{...o,b:t,fam:x.fam,tg:x.tg||'',u:at}});if(ch)touch('boxes',b.id)}
+    const by=new Map(d.lessons.flatMap(l=>l.cards).map(x=>[cid+'-'+x.id,x]));for(const b of DB.boxes.values()){let ch=0;b.cards=b.cards.map(o=>{const x=by.get(o.id);if(!x)return o;let t=x.was&&o.b===x.was?x.b:o.b;if(x.br&&have<d.brief&&!t.includes('**בקצרה:**'))t=x.br+(t?'\n\n'+t:'');if(o.fam===x.fam&&o.tg===x.tg&&t===o.b)return o;ch=1;return{...o,b:t,fam:x.fam,tg:x.tg||'',u:at}});if(ch)touch('boxes',b.id)}
     d.lessons.forEach(l=>{const lid=cid+'-'+l.id,add=l.cards.filter(x=>x.v>have&&!own.has(cid+'-'+x.id));if(!add.length)return;if(!c.lessons.some(x=>x.id===lid))c.lessons.push({id:lid,name:l.name,...(l.seq?{seq:1}:{})});
-      for(let i=0;i<add.length;i+=40){const id=`${lid}-v${p.v}-${i/40}`;DB.boxes.set(id,{id,l:lid,cards:add.slice(i,i+40).map(x=>({id:cid+'-'+x.id,g:cid+'-'+x.id,cl:0,f:x.f,b:x.b,fi:x.fi||[],bi:x.bi||[],m:kept[x.id]?.m||'',mi:kept[x.id]?.mi||[],tg:x.tg||'',fam:x.fam||'',...(x.sw?{sw:x.sw}:{}),at,n:seq++,...fresh(),u:at}))});touch('boxes',id)}});
+      for(let i=0;i<add.length;i+=40){const id=`${lid}-v${p.v}-${i/40}`;DB.boxes.set(id,{id,l:lid,cards:add.slice(i,i+40).map(x=>({id:cid+'-'+x.id,g:cid+'-'+x.id,cl:0,f:x.f,b:(x.br?x.br+'\n\n':'')+x.b,fi:x.fi||[],bi:x.bi||[],m:kept[x.id]?.m||'',mi:kept[x.id]?.mi||[],tg:x.tg||'',fam:x.fam||'',...(x.sw?{sw:x.sw}:{}),at,n:seq++,...fresh(),u:at}))});touch('boxes',id)}});
     DB.courses.set(cid,c);touch('courses',cid)}
   m.v[p.id]=p.v;DB.meta.set('packs',m);touch('meta','packs')}}
 const G='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.700-2 5-4.300 6.600v5.500h7C42.600 36.800 45 31.200 45 24.500z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7-5.500c-2 1.300-4.500 2.100-7.500 2.100-5.700 0-10.600-3.900-12.300-9.100H4.400v5.700C8 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200a13.300 13.300 0 0 1 0-8.400v-5.700H4.400a22 22 0 0 0 0 19.800z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.200-6.200C34.900 4.300 29.900 2 24 2 15.400 2 8 6.900 4.400 14.100l7.300 5.700C13.400 14.600 18.300 10.700 24 10.700z"/></svg>';
