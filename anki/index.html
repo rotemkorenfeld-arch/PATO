@@ -284,7 +284,7 @@ function ix(){if(ixr===rev)return IX;ixr=rev;IX={card:new Map(),les:new Map(),c:
 const locked=c=>!c.s&&!!ix().card.get(c.id)?.L.lock;
 const cardsIn=ids=>ids.flatMap(i=>ix().les.get(i)?.cards||[]);
 const allL=()=>[...ix().les.keys()],lids=c=>(c.lessons||[]).map(l=>l.id);
-const setg=()=>({perDay:50,ret:.9,...DB.meta.get('settings')});
+const setg=()=>({perDay:100,ret:.9,...DB.meta.get('settings')});
 const logOf=key=>DB.meta.get('log-'+key.slice(0,7))?.days?.[key]||{n:0,r:0,x:0};
 function logAdd(p){const key=dayKey(Date.now()),id='log-'+key.slice(0,7);if(!DB.meta.has(id))DB.meta.set(id,{days:{}});const m=DB.meta.get(id),d=m.days[key]={n:0,r:0,x:0,...m.days[key]};for(const k in p)d[k]=Math.max(0,d[k]+p[k]);touch('meta',id)}
 const newLeft=()=>{const d=logOf(dayKey(Date.now()));return Math.max(0,setg().perDay+(d.x||0)-d.n)};
