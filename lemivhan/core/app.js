@@ -2,6 +2,7 @@
 import {COURSES} from '../courses/index.js';
 import * as store from './store.js';
 import * as account from './account.js';
+import * as cards from './cards.js';
 import {esc,right,qHTML,blocks,searchBox,searchOn,bar,one,next} from './ui.js';
 const app=document.getElementById('app'),where=document.getElementById('where'),sub=document.getElementById('sub'),root=document.documentElement,$=id=>document.getElementById(id);
 const MIX={id:'mix',title:'כל הקורסים'};
@@ -38,10 +39,10 @@ function course(C){app.innerHTML=C.home(C);searchOn([C]);C.homeOn?.(C)}
 
 // ---- שיעור
 function lesson(C,id){const i=C.LS.findIndex(l=>l.id==id);if(i<0)return location.replace('#'+C.id);const l=C.LS[i],nx=C.LS[i+1],pv=C.LS[i-1];if(C.S.last!=id)store.set(C.id,'m','last',id);
- app.innerHTML=`${C.top?.(l,C)||''}<div class="wrap2 t"><aside aria-label="שיעורים">${C.CH.map(c=>`<b>${C.part} ${c.id}: ${C.md(c.t)}</b>${c.L.map(x=>`<a href="#${C.id}/l/${x.id}" class="${C.S.d[x.id]?'d':''}" ${x.id==id?'aria-current="page"':''}>${C.md(x.t)}</a>`).join('')}`).join('')}</aside><article>${C.top?'':`<p class="mu">${C.part} ${l.c.id}, ${C.md(l.c.t)}. שיעור ${l.c.L.findIndex(x=>x.id==id)+1} מתוך ${l.c.L.length}</p><h1>${C.md(l.t)}</h1>`}${l.b.map(b=>C.B[b[0]](b)).join('')}<div class="end">${pv?`<a class="btn s" href="#${C.id}/l/${pv.id}">הקודם</a>`:'<span></span>'}<button class="btn" id="fin"><span>${nx?`סיימתי. הבא: ${C.md(nx.t)}`:'סיימתי. למבחן'}</span></button></div></article></div>`;
+ app.innerHTML=`${C.top?.(l,C)||''}<div class="wrap2 t"><aside aria-label="שיעורים">${C.CH.map(c=>`<b>${C.part} ${c.id}: ${C.md(c.t)}</b>${c.L.map(x=>`<a href="#${C.id}/l/${x.id}" class="${C.S.d[x.id]?'d':''}" ${x.id==id?'aria-current="page"':''}>${C.md(x.t)}</a>`).join('')}`).join('')}</aside><article>${C.top?'':`<p class="mu">${C.part} ${l.c.id}, ${C.md(l.c.t)}. שיעור ${l.c.L.findIndex(x=>x.id==id)+1} מתוך ${l.c.L.length}</p><h1>${C.md(l.t)}</h1>`}${l.b.map(b=>C.B[b[0]](b)).join('')}<div class="mkb"><p>רוצים לזכור את השיעור? סמנו כל משפט בו, או בחרו מתוך ההצעות.</p><button class="btn s" data-mk>כרטיסיות מהשיעור</button></div><div class="end">${pv?`<a class="btn s" href="#${C.id}/l/${pv.id}">הקודם</a>`:'<span></span>'}<button class="btn" id="fin"><span>${nx?`סיימתי. הבא: ${C.md(nx.t)}`:'סיימתי. למבחן'}</span></button></div></article></div>`;
  if(C.GL&&!C.noGloss)gloss(C,app.querySelector('article'),i);
  app.querySelectorAll('[data-sim]').forEach(e=>{try{C.SIM[e.dataset.sim](e)}catch(x){e.remove();console.error(x)}});
- C.live?.(app);
+ C.live?.(app);cards.watch(C,l);
  $('fin').onclick=()=>{store.set(C.id,'d',id,1);location.hash=nx?`${C.id}/l/${nx.id}`:C.id+'/exam'};
  const cur=app.querySelector('aside [aria-current]');if(cur&&cur.offsetParent)cur.closest('aside').scrollTop=cur.offsetTop-200}
 // מילון: ההופעה הראשונה של מונח שכבר נלמד נפתחת בלחיצה
@@ -85,12 +86,13 @@ function sheet(C){app.innerHTML=`<div class="wrap2"><article class="mid broad"><
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const vids=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});
 let turn=0;
-async function route(keep){const my=++turn,[id='',page='',arg='']=decodeURIComponent(location.hash.slice(1)).split('/'),m=id=='mix'?MIX:COURSES.find(c=>c.id==id);tip.hidden=true;
- const cid=m?.id||'home';root.dataset.c=cid;
- where.hidden=!m;where.textContent=m?m.title:'';where.href='#'+(cid=='mix'?'mix/practice':cid);
- const at=page=='l'?'':page=='path'||page=='bad'?'practice':page,items=cid=='home'?[]:cid=='mix'?[['practice','תרגול'],['exam','מבחן']]:[['','שיעורים'],['practice','תרגול'],...(m.pages||[]),['exam','מבחן'],['sheet','דף סיכום']];
+async function route(keep){const my=++turn,[id='',page='',arg='']=decodeURIComponent(location.hash.slice(1)).split('/'),m=id=='mix'?MIX:COURSES.find(c=>c.id==id);tip.hidden=true;cards.watch(null);
+ const cid=m?.id||(id=='cards'?'cards':'home');root.dataset.c=cid;
+ where.hidden=!m&&cid!='cards';where.textContent=m?m.title:cid=='cards'?'כרטיסיות':'';where.href='#'+(cid=='mix'?'mix/practice':cid);
+ const at=page=='l'?'':page=='path'||page=='bad'?'practice':page,items=cid=='home'||cid=='cards'?[]:cid=='mix'?[['practice','תרגול'],['exam','מבחן'],['cards','כרטיסיות']]:[['','שיעורים'],['practice','תרגול'],['cards','כרטיסיות'],...(m.pages||[]),['exam','מבחן'],['sheet','דף סיכום']];
  sub.hidden=!items.length;sub.innerHTML=items.map(([p,t])=>`<a href="#${cid}${p?'/'+p:''}" ${p==at?'aria-current="page"':''}>${t}</a>`).join('');
  document.title=(m&&cid!='mix'?m.title+' למבחן':'מדעי היסוד, למבחן');
+ if(cid=='cards'||page=='cards'){vids.disconnect();cards.page(app,cid=='cards'||cid=='mix'?'':cid);scrollTo(0,0);return}
  if(!m&&!keep){home(null);scrollTo(0,0)}
  try{const cs=!m||cid=='mix'?await all():[await load(cid)];if(m)await Promise.all(cs.map(C=>C.need?.()));if(my!=turn)return;const C=cs[0],y=scrollY;NOW={id:cid,cs,page};vids.disconnect();
   if(!m){home(cs);return}
@@ -106,6 +108,8 @@ addEventListener('hashchange',()=>route());
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('.sim'))return;const d=t.dataset,box=t.closest('[data-q]'),stay=f=>{const y=scrollY;f();scrollTo(0,y)},{cs,page}=NOW,C=cs[0];
  if('again'in d)return route();
  if(d.g!=null){const g=C.GL[d.g],r=t.getBoundingClientRect();tip.innerHTML=`<b>${esc(t.textContent)}</b> ${C.md(g[1])} <a href="#${C.id}/l/${g[2]}">לשיעור</a>`;tip.hidden=false;const W=tip.offsetWidth;tip.style.left=Math.max(12,Math.min(innerWidth-W-12,r.left+r.width/2-W/2))+'px';tip.style.top=(r.bottom+scrollY+6)+'px';return}
+ if(box&&'mkq'in d){const X=cs.find(c=>c.id==box.dataset.c);return cards.fromQuestion(X,X.BY[box.dataset.q])}
+ if('mk'in d){const l=C.LS.find(l=>l.id==location.hash.split('/l/')[1]);return cards.fromLesson(C,l,app.querySelector('article'))}
  if(box&&(d.p!=null||'retry'in d)){const X=cs.find(c=>c.id==box.dataset.c),q=X.BY[box.dataset.q];
   if(page=='exam'){const E=EXS();if(E&&!E.done){exSet({...E,p:{...E.p,[key(X,q)]:+d.p}});stay(exam)}return}
   store.set(X.id,'a',q.i,d.p!=null?+d.p:null);

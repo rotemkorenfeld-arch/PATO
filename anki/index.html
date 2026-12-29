@@ -26,6 +26,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:
 .w{max-width:1120px;margin:0 auto;padding-inline:18px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mut{color:var(--mut)}.sm{font-size:14px}.grow{flex:1}
 .k0{--cb:light-dark(#dcd6ff,#383163)}.k1{--cb:light-dark(#c9efdc,#1e4a39)}.k2{--cb:light-dark(#ffd5c7,#5c3226)}.k3{--cb:light-dark(#c8e6fb,#1f425a)}.k4{--cb:light-dark(#ffd0e1,#592c42)}.k5{--cb:light-dark(#ffe9a3,#52461a)}.k6{--cb:light-dark(#dff0b0,#3d4a1c)}.k7{--cb:light-dark(#e6e2dc,#403c38)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.in .logo,html.in #me{display:none}html.in header{background:var(--soft)}html.in body{background:#fff}
 </style>
 </head>
 <body>
@@ -145,6 +146,8 @@ dialog::backdrop{background:#120f24a6}
 <script>
 {
 const $=i=>document.getElementById(i);
+// inside the study site (lemivhan/) the app runs in a frame: one sign-in for both, no logo, always light. The address says which course: #in-pharma
+const IN=(()=>{try{return self!==top&&top.location.origin===location.origin&&/[?&]in=/.test(location.search)}catch(e){return false}})(),AUTH=IN?'mafes-auth':'anki-auth';if(IN){document.documentElement.classList.add('in');document.documentElement.dataset.theme='light'}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -245,7 +248,7 @@ async function packs(){let nth=0;for(const p of await(await fetch('packs/list3.j
     DB.courses.set(cid,c);touch('courses',cid)}
   m.v[p.id]=p.v;DB.meta.set('packs',m);touch('meta','packs')}}
 const G='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.500c0-1.600-.1-3.100-.4-4.500H24v8.500h11.800c-.5 2.700-2 5-4.300 6.600v5.500h7C42.600 36.800 45 31.200 45 24.500z"/><path fill="#34A853" d="M24 46c5.900 0 10.900-2 14.500-5.300l-7-5.500c-2 1.300-4.500 2.100-7.500 2.100-5.700 0-10.600-3.900-12.300-9.100H4.400v5.700C8 41.100 15.400 46 24 46z"/><path fill="#FBBC05" d="M11.700 28.200a13.300 13.300 0 0 1 0-8.400v-5.700H4.400a22 22 0 0 0 0 19.800z"/><path fill="#EA4335" d="M24 10.700c3.200 0 6.100 1.100 8.400 3.300l6.200-6.200C34.900 4.300 29.900 2 24 2 15.400 2 8 6.900 4.400 14.100l7.300 5.700C13.400 14.600 18.300 10.700 24 10.700z"/></svg>';
-function gate(note){sv('');for(const i of['q','bset','me','hero'])$(i).hidden=true;
+function gate(note){sv('');if(IN){for(const i of['q','bset','me','hero'])$(i).hidden=true;$('main').innerHTML='<div class="empty"><div><h2>הכרטיסיות מחכות בחשבון</h2><p class="mut" style="margin-bottom:22px">מתחברים פעם אחת, ומקבלים כרטיסיות מוכנות בפרמקולוגיה, בפתולוגיה ובגנטיקה, ואת הכרטיסיות שיוצרים מהשיעורים. המערכת קובעת מתי לחזור על כל אחת.</p><button class="p" id="gin">התחברות עם Google</button></div></div>';$('gin').onclick=()=>parent.postMessage('cards-login',location.origin);return}for(const i of['q','bset','me','hero'])$(i).hidden=true;
   $('main').innerHTML=`<div class="empty"><div><h2>כרטיסיות שחוזרות בדיוק בזמן</h2><p class="mut" style="margin-bottom:22px">פותחים קורסים ושיעורים, מוסיפים כרטיסיות עם טקסט ותמונות, והמערכת מחשבת מתי לחזור על כל אחת. לכל אחד סביבה משלו, וההתקדמות נשמרת בכל מכשיר.</p><button class="gb" id="gin">${G}כניסה עם Google</button><p id="gm" role="status" style="margin-top:14px;font-weight:600">${esc(note)}</p><p class="mut sm" style="margin-top:14px">נשמרים השם, המייל ותמונת הפרופיל מחשבון גוגל, הכרטיסיות וההתקדמות. משתמשים אחרים לא רואים אותם, ואפשר למחוק הכול בכל רגע. <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></p></div><div class="pic" aria-hidden="true"><div class="k2"></div><div class="k0"></div><div>שאלה בצד אחד,<br>תשובה ותמונה בצד השני</div></div></div>`;
   $('gin').onclick=async()=>{$('gin').disabled=true;try{const s=await(await fetch(SB+'/auth/v1/settings',{headers:{apikey:PK}})).json();if(!s.external?.google){$('gm').textContent='הכניסה עם Google עוד לא הופעלה באתר.';$('gin').disabled=false;return}
     const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)throw error}catch(e){console.warn(e);$('gm').textContent='זה לא הצליח. בדוק את החיבור ונסה שוב.';$('gin').disabled=false}}}
@@ -259,7 +262,7 @@ function meDlg(){open('החשבון שלי',`<p><b><bdi>${esc(nameOf(user))}</bd
 async function boot(){
   try{idb=await new Promise((ok,no)=>{const r=indexedDB.open('anki-site',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}catch(e){}
   const back=/[?&](code|error|error_description)=/.test(location.search);
-  sb=supabase.createClient(SB,PK,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storageKey:'anki-auth'}});
+  sb=supabase.createClient(SB,PK,{auth:{flowType:'pkce',detectSessionInUrl:!IN,persistSession:true,autoRefreshToken:true,storageKey:AUTH}});
   const{data}=await sb.auth.getSession();if(back)history.replaceState(null,'',location.pathname);
   if(!data.session)return gate(back?'הכניסה לא הושלמה. נסה שוב.':'');
   user=data.session.user;sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'||(s&&s.user.id!==user.id))location.reload()});
@@ -343,7 +346,10 @@ $('dlg').addEventListener('close',()=>redraw());
 /* ---------- views ---------- */
 const go=h=>{if(location.hash==='#'+h||(!h&&!location.hash))route();else location.hash=h};
 function redraw(){if(ready&&!$('dlg').open&&!sess){const y=scrollY;route();scrollTo(0,y)}else if(sess&&!sess.cur)draw()}
-function route(){if(!ready)return;const h=location.hash.slice(1),q=$('q').value.trim();
+// #in-<course> from the site: the ready-made course, else the one the site opened for the lessons' cards, else one with the same name
+const SITE={pharma:['pk-pharma2','st-pharma','פרמקולוגיה'],patho:['pk-patho','st-patho','פתולוגיה'],gen:['pk-gen','st-gen','גנטיקה'],phys:['pk-phys','st-phys','פיזיולוגיה']};
+function route(){if(!ready)return;let h=location.hash.slice(1);const q=$('q').value.trim();
+  if(h.startsWith('in-')){const w=SITE[h.slice(3)],c=w&&(DB.courses.get(w[0])||DB.courses.get(w[1])||[...DB.courses.values()].find(c=>c.name.trim()===w[2]));if(w&&!c&&!q){$('hero').hidden=true;$('main').innerHTML=`<div class="empty"><div><h2>עוד אין כרטיסיות ב${w[2]}</h2><p class="mut" style="margin-bottom:22px">נכנסים לשיעור, מסמנים משפט או לוחצים "כרטיסיות מהשיעור" בסופו, והן מופיעות כאן.</p><div class="row"><button class="p" data-a="home">כל הקורסים</button></div></div></div>`;return}h=c?'c-'+c.id:'';history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}
   if(q)return vSearch(q);
   if(h.startsWith('l-')&&ix().les.has(h.slice(2)))return vLesson(h.slice(2));
   if(h.startsWith('c-')&&DB.courses.has(h.slice(2)))return vCourse(DB.courses.get(h.slice(2)));vHome()}
