@@ -1,5 +1,6 @@
 // השלד של האתר: ניווט, שיעור, תרגול, מבחן, ודף הבית. אין כאן שום דבר ששייך לקורס מסוים.
 import {COURSES} from '../courses/index.js';
+import {APEL,FULL,apel,full} from './apel.js';
 import * as store from './store.js';
 import * as account from './account.js';
 import * as cards from './cards.js';
@@ -66,19 +67,21 @@ function practice(){const{id,cs}=NOW,mix=id=='mix',P=PR(),C=cs[0],F=mix?[['na','
 
 // ---- מבחן
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-const EXS=()=>store.view(NOW.id).ex,exSet=v=>store.set(NOW.id,'m','ex',v);
-function exam(){const{id,cs}=NOW,mix=id=='mix',E=EXS(),C0=cs[0];
- if(!E)return mid(mix?`<h1>מבחן מעורב</h1><p>שאלות מכל הקורסים, בכמות שווה ובסדר אקראי. התשובות וההסברים מופיעים רק בסוף.</p><h2>כמה שאלות?</h2><div class="go">${[20,40,60].map((n,i)=>`<button class="btn ${i?'s':''}" data-ex="${n}">${n} שאלות</button>`).join('')}</div>`:`<h1>מבחן</h1><p>התשובות וההסברים מופיעים רק בסוף.</p>${C0.exams(C0)}`);
+// NOW.ap: מספר מבחן אפל הפתוח, או 0 למבחן רגיל. לכל אחד שמירה משלו
+const EXK=()=>NOW.ap?'ap'+NOW.ap:'ex',EXS=()=>store.view(NOW.id).m[EXK()]||null,exSet=v=>store.set(NOW.id,'m',EXK(),v);
+const exStart=cs=>{const V=store.view('mix').m,X=V.ex,xl=X?X.q.length-Object.keys(X.p).length:0;return`<h1>מבחן מעורב</h1><p>התשובות וההסברים מופיעים רק בסוף. אפשר לצאת באמצע ולחזור.</p>${X?`<p class="k">${X.done?`המבחן האחרון שלכם: ${X.q.length} שאלות.`:`יש לכם מבחן פתוח, ${X.q.length} שאלות${xl?`, ומתוכן ${one(xl,'אחת','')} בלי תשובה`:''}.`} <a href="#mix/exam/run">${X.done?'לראות את התוצאה':'להמשיך בו'}</a></p>`:''}<section class="exf"><h2>מבחן מלא, ${FULL.n} שאלות שחזור</h2><p>שאלות מהמאגר, בחלוקה כמו במבחן הבלוק: ${cs.map(C=>`${C.title} ${FULL.by[C.id]}`).join(', ')}. בכל פעם נבחרות שאלות אחרות.</p><div class="go"><button class="btn" data-ex="full">להתחיל מבחן מלא</button></div><p class="sh"><span>או מבחן קצר:</span>${[20,40,60].map(n=>`<button class="btn s" data-ex="${n}">${n} שאלות</button>`).join('')}</p></section><h2>ארבעת מבחני אפל</h2><p>מבחנים קבועים עם מפתח משלהם, נפרדים ממאגר השחזורים. התשובות כאן לא משנות את ההתקדמות בקורסים.</p><div class="aps">${APEL.map(([t,n,d],i)=>{const E=V['ap'+(i+1)],k=E?Object.keys(E.p).length:0;return`<a href="#mix/exam/${i+1}"><b>${t}</b><span>${n} שאלות${d?`, ${d}`:''}</span><small>${!E?'להתחיל':E.done?`ציון <bdi dir="ltr">${E.ok}/${n}</bdi>`:`באמצע, עניתם על ${k}`}</small></a>`}).join('')}</div>`};
+function exam(){const{id,cs,ap}=NOW,mix=id=='mix',T=ap?APEL[ap-1][0]:mix?'מבחן מעורב':'מבחן',E=EXS(),C0=cs[0];
+ if(!E||NOW.menu)return mid(ap?`<p><a href="#mix/exam">כל המבחנים</a></p><h1>${T}</h1><p>${NOW.apq.length} שאלות: ${cs.map(C=>`${C.title} ${C.Q.length}`).join(', ')}.${APEL[ap-1][2]?` זה ${APEL[ap-1][2]}.`:''} התשובות וההסברים מופיעים רק בסוף, ואפשר לצאת באמצע ולחזור.</p><div class="go"><button class="btn" data-ex="ap">להתחיל</button></div>`:mix?exStart(cs):`<h1>מבחן</h1><p>התשובות וההסברים מופיעים רק בסוף.</p>${C0.exams(C0)}`);
  const N=E.q.map(k=>[k,find(cs,k)]).filter(x=>x[1]);
  if(!N.length){exSet(null);return exam()}
  if(E.done){const good=([k,[,q]])=>right(q,E.p[k]),rows=(mix?cs.map(C=>[C.title,N.filter(x=>x[1][0]==C),C.id]):C0.CH.map(c=>[C0.md(c.t),N.filter(x=>part(x[1][1])==c.id),id])).filter(r=>r[1].length);
-  return mid(`<h1>תוצאה</h1><p class="score"><bdi dir="ltr">${N.filter(good).length}/${N.length}</bdi></p><div class="res">${rows.map(([t,x,c])=>{const k=x.filter(good).length;return`<div data-c="${c}"><span>${t}</span>${bar(k/x.length*100)}<b dir="ltr">${k}/${x.length}</b></div>`}).join('')}</div><div class="go"><button class="btn" data-ex="new">מבחן חדש</button></div><h2>כל השאלות</h2>${N.map(([k,[C,q]],i)=>qHTML(C,q,{n:String(i+1),pick:E.p[k]??null,show:true,final:1,link:1,tag:mix})).join('')}`),cs.forEach(C=>C.live?.(app))}
+  return mid(`${mix?'<p><a href="#mix/exam">כל המבחנים</a></p>':''}<h1>${ap?T+': תוצאה':'תוצאה'}</h1><p class="score"><bdi dir="ltr">${N.filter(good).length}/${N.length}</bdi></p><div class="res">${rows.map(([t,x,c])=>{const k=x.filter(good).length;return`<div data-c="${c}"><span>${t}</span>${bar(k/x.length*100)}<b dir="ltr">${k}/${x.length}</b></div>`}).join('')}</div><div class="go"><button class="btn" data-ex="new">${ap?'לעשות שוב מההתחלה':'מבחן חדש'}</button>${ap?'<a class="btn s" href="#mix/exam">למבחן אחר</a>':''}</div><h2>כל השאלות</h2>${N.map(([k,[C,q]],i)=>qHTML(C,q,{n:String(i+1),pick:E.p[k]??null,show:true,final:1,link:1,tag:mix})).join('')}`),cs.forEach(C=>C.live?.(app))}
  const i=Math.min(E.i,N.length-1),[k,[C,q]]=N[i],left=N.filter(x=>E.p[x[0]]==null).length;
- mid(`<h1>${mix?'מבחן מעורב':'מבחן'}</h1><div class="seg nums1" role="group" aria-label="מעבר לשאלה">${N.map(([x],j)=>`<button data-go="${j}" class="${E.p[x]!=null?'an':''}" aria-pressed="${j==i}" aria-label="שאלה ${j+1}${E.p[x]!=null?', נענתה':''}">${j+1}</button>`).join('')}</div>${qHTML(C,q,{n:`${i+1} מתוך ${N.length}`,pick:E.p[k]??null,show:false,tag:mix})}<div class="end"><button class="btn s" data-go="${i-1}" ${i?'':'disabled'}>הקודמת</button>${i<N.length-1?`<button class="btn" data-go="${i+1}">הבאה</button>`:''}<button class="btn ${left?'s':''}" data-ex="end">${left?`לסיים (${one(left,'שאלה אחת','שאלות')} בלי תשובה)`:'לסיים ולבדוק'}</button></div>`);cs.forEach(C=>C.live?.(app))}
+ mid(`${mix?'<p><a href="#mix/exam">כל המבחנים</a></p>':''}<h1>${T}</h1><details class="nv" ${innerWidth>800?'open':''}><summary>כל השאלות, עניתם על ${N.length-left} מתוך ${N.length}</summary><div class="seg nums1" role="group" aria-label="מעבר לשאלה">${N.map(([x],j)=>`<button data-go="${j}" class="${E.p[x]!=null?'an':''}" aria-pressed="${j==i}" aria-label="שאלה ${j+1}${E.p[x]!=null?', נענתה':''}">${j+1}</button>`).join('')}</div></details>${qHTML(C,q,{n:`${i+1} מתוך ${N.length}`,pick:E.p[k]??null,show:false,tag:mix})}<div class="end"><button class="btn s" data-go="${i-1}" ${i?'':'disabled'}>הקודמת</button>${i<N.length-1?`<button class="btn" data-go="${i+1}">הבאה</button>`:''}<button class="btn ${left?'s':''}" data-ex="end">${left?`לסיים (${one(left,'שאלה אחת','שאלות')} בלי תשובה)`:'לסיים ולבדוק'}</button></div>`);cs.forEach(C=>C.live?.(app))}
 function examDo(v){const{id,cs}=NOW,E=EXS();
- if(v=='new')exSet(null);
- else if(v=='end'){for(const k in E.p){const[c,i]=k.split(':');store.set(c,'a',i,E.p[k])}exSet({...E,done:1})}
- else{let q;if(id=='mix'){const n=+v,g=cs.map(C=>shuffle(C.pool?.()||C.Q).map(q=>key(C,q)));q=[];for(let j=0;q.length<n&&g.some(a=>a[j]);j++)for(const a of g)if(a[j]&&q.length<n)q.push(a[j]);q=shuffle(q)}else q=cs[0].pick(v,cs[0],shuffle).map(i=>id+':'+i);exSet({q,p:{},i:0})}
+ if(v=='new'){exSet(null);if(id=='mix'&&!NOW.ap)return location.hash='mix/exam'}
+ else if(v=='end'){if(NOW.ap)return exSet({...E,done:1,ok:E.q.filter(k=>{const f=find(cs,k);return f&&E.p[k]!=null&&right(f[1],E.p[k])}).length}),exam(),scrollTo(0,0);for(const k in E.p){const[c,i]=k.split(':');store.set(c,'a',i,E.p[k])}exSet({...E,done:1})}
+ else{let q;if(v=='ap')q=NOW.apq;else if(v=='full')q=full(cs,shuffle);else if(id=='mix'){const n=+v,g=cs.map(C=>shuffle(C.pool?.()||C.Q).map(q=>key(C,q)));q=[];for(let j=0;q.length<n&&g.some(a=>a[j]);j++)for(const a of g)if(a[j]&&q.length<n)q.push(a[j]);q=shuffle(q)}else q=cs[0].pick(v,cs[0],shuffle).map(i=>id+':'+i);exSet({q,p:{},i:0});if(id=='mix'&&!NOW.ap)return location.hash='mix/exam/run'}
  exam();scrollTo(0,0)}
 
 function sheet(C){app.innerHTML=`<div class="wrap2"><article class="mid broad"><h1>דף סיכום: ${C.title}</h1>${C.sheet(C)}<h2>איפוס</h2><div id="rs"><button class="btn s" data-rs="1">למחוק את ההתקדמות ב${C.title}</button></div></article></div>`;C.sheetOn?.(C)}
@@ -99,7 +102,7 @@ async function route(keep){const my=++turn,[id='',page='',arg='']=decodeURICompo
  try{const cs=!m||cid=='mix'?await all():[await load(cid)];if(m)await Promise.all(cs.map(C=>C.need?.()));if(my!=turn)return;const C=cs[0],y=scrollY;NOW={id:cid,cs,page};vids.disconnect();
   if(!m){home(cs);return}
   else if(page=='practice'||page=='path'||page=='bad'){if(!keep){const P=PR();P.list=null;P.i=0;P.seen=0;if(page=='path'){P.k='path';P.c='all';P.s='new'}if(arg)P.c=arg;if(page=='bad'){P.s='bad';P.c='all';P.k='all'}}practice()}
-  else if(page=='exam')exam();
+  else if(page=='exam'){const n=cid=='mix'&&APEL[arg-1]?+arg:0;NOW.menu=cid=='mix'&&!arg;if(n){const A=await apel(n,cs);if(my!=turn)return;NOW={...NOW,cs:A.cs,ap:n,apq:A.q}}exam()}
   else if(C.pages?.[page])C.pages[page][1](app,C);
   else if(cid=='mix')return location.replace('#mix/practice');
   else if(page=='l')lesson(C,arg);else if(page=='sheet')sheet(C);else course(C);

@@ -5,7 +5,7 @@ export const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':
 const RX=/[A-Za-z0-9][A-Za-z0-9+\-.\/²⁺₂αβµμ,:]*(?: +[A-Za-z0-9=(][A-Za-z0-9+\-.\/²⁺αβµμ,:=()]*)*/g;
 export const bidi=s=>{let out='',at=0;for(const m of s.matchAll(RX)){let b=m[0],e=b.match(/[.,:]+$/)?.[0]||'';if(e)b=b.slice(0,-e.length);while(b.split(')').length>b.split('(').length&&b.endsWith(')')){b=b.slice(0,-1);e=')'+e}while(b.split('(').length>b.split(')').length){const c=b.lastIndexOf('('),k=b.slice(0,c).trimEnd().length;e=b.slice(k)+e;b=b.slice(0,k)}out+=esc(s.slice(at,m.index))+`<bdi dir="ltr">${esc(b)}</bdi>`+esc(e);at=m.index+m[0].length}return out+esc(s.slice(at))};
 export const plain=s=>s.replace(/[{}*]/g,'');
-export const right=(q,p)=>q.a.includes(p),he='אבגדהוזח';
+export const right=(q,p)=>q.a.includes(p),HE='אבגדהוזח',he=HE;
 export const one=(n,a,b)=>n==1?a:n+' '+b;
 export const bar=p=>`<span class="bar"><i style="width:${p}%"></i></span>`;
 // פירוק ההסבר: קודם הנימוק, ואחריו כל מסיח בשורה משלו
@@ -13,7 +13,7 @@ const ORD={'ראשון':0,'שני':1,'שלישי':2,'רביעי':3,'חמישי':
 function sol(x,f){const P=x.split(/(?=המסיח ה(?:ראשון|שני|שלישי|רביעי|חמישי) )/),lead=P.shift();
  return[f(lead),P.map(s=>{const m=s.match(/^המסיח ה(\S+) (?:שגוי כי )?([\s\S]*)$/);return m&&ORD[m[1]]!=null?`<li><b>${he[ORD[m[1]]]}</b><span>${f(m[2].trim())}</span></li>`:`<li><b></b><span>${f(s)}</span></li>`}).join('')]}
 // o.pick תשובה שנבחרה, o.show להציג פתרון, o.n מספר, o.link קישור לשיעור, o.tag שם הקורס, o.final בלי "לענות שוב"
-export function qHTML(C,q,o={}){const p='pick'in o?o.pick:C.S.a[q.i],show='show'in o?o.show:p!=null,[lead,why]=show?sol(q.x,C.qt):[],L=C.LS.find(l=>l.id==q.l);
+export function qHTML(C,q,o={}){const p='pick'in o?o.pick:C.S.a[q.i],show='show'in o?o.show:p!=null,he=C.num?'123456789':HE,[lead,why]=!show?[]:q.w?[C.qt(q.x),Object.entries(q.w).map(([i,t])=>`<li><b>${he[i]}</b><span>${C.qt(t)}</span></li>`).join('')]:sol(q.x,C.qt),L=C.LS.find(l=>l.id==q.l);
  return`<div class="q" data-c="${C.id}" data-q="${q.i}" data-n="${o.n||''}" data-link="${o.link?1:''}"><small>${o.tag?`<b class="tag">${C.title}</b>`:''}${o.n?`<b>${o.n}</b> · `:''}${C.meta(q)}</small><p class="t">${C.qt(q.q)}</p>${C.pic?.(q)||''}${q.o.map((t,i)=>`<button class="op ${show?(right(q,i)?'ok':i===p?'no':''):i===p?'sel':''}" data-p="${i}" ${show?'disabled':''}><b>${he[i]}</b><span>${C.qt(t)}</span></button>`).join('')}${show?`<div class="sol" aria-live="polite"><p><b class="${p==null?'':right(q,p)?'ok':'bad'}">${p==null?'לא נענתה.':right(q,p)?'נכון.':'לא נכון.'}</b> ${lead}</p>${why?`<details><summary>למה לא האחרות</summary><ul class="why">${why}</ul></details>`:''}${q.n?`<p class="w">${C.qt(q.n)}</p>`:''}${C.more?.(q)||''}${o.link&&L?`<p><a href="#${C.id}/l/${q.l}">לשיעור: ${C.md(L.t)}</a></p>`:''}${o.final?'':'<button class="lk" data-retry>לענות שוב</button> '}${q.own?'':'<button class="lk" data-mkq>להפוך לכרטיסייה</button>'}</div>`:''}</div>`}
 // הבלוקים של שיעור. קורס יכול להוסיף או להחליף ב-C.blocks
 export const blocks=C=>{const md=C.md,B={
