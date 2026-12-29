@@ -8,7 +8,7 @@ import {NAMES} from './names.js';
 import {PICS} from './pics.js';
 import {CO,EX,FAM} from './data.js';
 import {SIM} from './sims.js';
-import {esc,plain,bidi as bi,right,qHTML,startBtn,statline,lessonList,searchBox,one} from '../../core/ui.js';
+import {esc,plain,bidi as bi,right,qHTML,startBtn,statline,lessonList,searchBox,one,views} from '../../core/ui.js';
 const md=s=>esc(s).replace(/\{(.+?)\}/g,'<bdi dir="ltr">$1</bdi>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[(\S+?)\|(.+?)\]\]/g,'<a href="$1" target="_blank" rel="noopener">$2</a>');
 let C,Q=[],LS=[],BY={},PATH=[];const NC=CO.length,NOW=NC-1,co=q=>EX[q.e][1],les=id=>LS.find(l=>l.id==id);
 const mz=n=>n==1?'מחזור אחד':n==2?'שני מחזורים':`${n} מחזורים`,sq=n=>n==1?'שאלה אחת':n==2?'שתי שאלות':`${n} שאלות`,pc=(a,b)=>Math.round(a/b*100);
@@ -75,13 +75,14 @@ function research(app){
  <h2>המקורות</h2><ul><li>השאלות: מאגר שחזורי הפתולוגיה מאתר ההכנה למבחן הבלוק.</li><li>השיעורים: הלומדה "פתולוגיה מבפנים", שנבנתה מתמלולי ההרצאות והתרגולים, ודגשי המרצים מהנוטבוק "מבוא לפאתולוגיה כללית". את הדגשים שלפיו כדאי לוודא מול ההקלטות, כי סוכמו אוטומטית.</li><li>תמונות אמיתיות: מצגות ההרצאות, תמונות התרגולים, סיכום מחזור נ״א והאתר "שמות של גידולים", שמשולב כאן במלואו.</li><li>התא והרקמה התלת-ממדיים ותמונות המיקרוסקופ אלקטרונים: מ"מורה פרטי: נזק תאי". האיורים והסרטים: מ"פתולוגיה מבפנים" ומ"גידולים מבפנים". ההדמיות האינטראקטיביות נבנו כאן והן סכמטיות.</li></ul><p class="mu">הלומדה נבנתה בעזרת Claude. היא חומר עזר של סטודנטים ולא חומר רשמי של הקורס.</p></article></div>`}
 
 
-function home(C){const hot=rank().filter(f=>nf(f)>=5),[k,n]=D.known(NOW),hq=Q.filter(q=>nf(q.f)>=5).length,cell=(x)=>`<svg viewBox="0 0 40 36" aria-hidden="true" class="cells"><rect class="${x?'on':'off'}" x="4" y="4" width="32" height="28" rx="10"/>${x==1?'<circle cx="20" cy="18" r="7.5"/>':x?'<circle cx="14" cy="16" r="5.6"/><circle cx="26" cy="20" r="5.6"/>':''}</svg>`;
+const CELL=(x)=>`<svg viewBox="0 0 40 36" aria-hidden="true" class="cells"><rect class="${x?'on':'off'}" x="4" y="4" width="32" height="28" rx="10"/>${x==1?'<circle cx="20" cy="18" r="7.5"/>':x?'<circle cx="14" cy="16" r="5.6"/><circle cx="26" cy="20" r="5.6"/>':''}</svg>`;
+function home(C){
  return`<section class="hero"><div><h1>פתולוגיה למבחן</h1><p>${Q.length} שאלות שחזור הן בעצם ${Object.keys(FAM).length} רעיונות שחוזרים. לומדים אותם ב-${LS.length} שיעורים קצרים, או ישר מהשאלות.</p><div class="go">${startBtn(C)}<a class="btn s" href="#patho/ideas"><span>ללמוד לפי שאלות</span></a><a class="btn s" href="#patho/pics/all"><span>תמונות המתרגלות</span></a><a class="btn s" href="#patho/path"><span>קצר בזמן: מסלול ${PATH.length}</span></a></div><p class="pr">${statline(C)}</p></div><video poster="courses/patho/img/r_ven_diapedesis.jpg" src="courses/patho/v/diapedesis.mp4" muted loop playsinline preload="metadata" aria-label="נויטרופיל עובר דרך דופן של כלי דם"></video></section>
- <section class="wide"><h2 class="h1b">מה שחוזר, חוזר הרבה</h2><div class="facts"><div><b><bdi dir="ltr">${k}/${n}</bdi></b>השאלות ששוחזרו מנ״א היו על רעיון שכבר נשאל במחזור קודם</div><div><b>${hot.length}</b>רעיונות הופיעו בחמישה מחזורים או יותר, והם ${pc(hq,Q.length)}% מכל השאלות</div><div><b>${EX.length}</b>מבחנים נותחו, מתשעה מחזורים: מ״ג עד נ״א</div></div><p><a href="#patho/research">איך מיפינו, ומה הנתונים אומרים על המבחן</a></p>
+ ${views(C)}`}
+const studyViews=C=>({les:['לפי שיעורים',`${LS.length} שיעורים, שלב אחרי שלב`,()=>`${searchBox('למשל: Congo red, מטפלזיה')}${lessonList(C)}`],rep:['לפי חזרתיות','מה נשאל הכי הרבה',()=>{const hot=rank().filter(f=>nf(f)>=5),[k,n]=D.known(NOW),hq=Q.filter(q=>nf(q.f)>=5).length,cell=CELL;return`<div class="facts"><div><b><bdi dir="ltr">${k}/${n}</bdi></b>השאלות ששוחזרו מנ״א היו על רעיון שכבר נשאל במחזור קודם</div><div><b>${hot.length}</b>רעיונות הופיעו בחמישה מחזורים או יותר, והם ${pc(hq,Q.length)}% מכל השאלות</div><div><b>${EX.length}</b>מבחנים נותחו, מתשעה מחזורים: מ״ג עד נ״א</div></div><p><a href="#patho/research">איך מיפינו, ומה הנתונים אומרים על המבחן</a></p>
  <p class="legend">${cell(1)} הופיע במחזור ${cell(2)} בשני מועדים או יותר ${cell(0)} לא הופיע</p>
- <div class="map"><div class="row hd"><span>25 הרעיונות שחזרו הכי הרבה</span>${cols()}<span>מחזורים</span></div>${rows(rank().slice(0,25))}</div><div class="go"><a class="btn s" href="#patho/ideas">כל ${Object.keys(FAM).length} הרעיונות</a></div></section>
- <section class="stages"><div class="wide"><h2 class="h1b">השיעורים, שלב אחרי שלב</h2>${searchBox('למשל: Congo red, מטפלזיה')}${lessonList(C)}</div></section>`}
-export default{CH,SIM,md,qt:bi,home,isNew:q=>co(q)==NOW,
+ <div class="map"><div class="row hd"><span>25 הרעיונות שחזרו הכי הרבה</span>${cols()}<span>מחזורים</span></div>${rows(rank().slice(0,25))}</div><div class="go"><a class="btn s" href="#patho/ideas">כל ${Object.keys(FAM).length} הרעיונות</a></div>`}]});
+export default{CH,SIM,md,qt:bi,home,views:studyViews,isNew:q=>co(q)==NOW,
  init(c){C=c;Q=c.Q;LS=c.LS;BY=c.BY;analyse();
   // השאלות נוספות לבד בסוף כל שיעור, לפי הרעיונות ששייכים אליו
   for(const l of LS)l.b.push(['fams',l.id])},

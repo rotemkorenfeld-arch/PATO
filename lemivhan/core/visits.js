@@ -1,4 +1,4 @@
-// כניסות לאתר: מי נכנס, לאיזה קורס ולכמה זמן. מי שמחובר מופיע בשם רק אחרי שראה הודעה על כך, ויכול להסתיר אותו.
+// כניסות לאתר: מי נכנס, לאיזה קורס ולכמה זמן. מי שמחובר מופיע בשם רק אם התחבר דרך החלון שבו זה כתוב, ויכול להסתיר את השם בחשבון שלו.
 // הנתונים נכתבים דרך use_ping ונקראים דרך use_stats, שעונה רק לבעל האתר (schema.sql).
 import * as store from './store.js';
 import * as account from './account.js';
@@ -21,10 +21,8 @@ export function start(){setTimeout(ping,2500);setInterval(ping,60000);
 // ---- השם: 1 מוצג, 0 מוסתר, null עוד לא נאמר. נשמר בחשבון, ולכן חל על כל המכשירים
 export const named=()=>store.view('site').m.named??null;
 export async function setNamed(v){store.set('site','m','named',v?1:0);if(!v){const s=await account.session();if(s){const{error}=await s.sb.rpc('use_forget');if(error)throw error}}else ping()}
-let bar=null;
-function tell(){if(!account.who())return;if(!account.synced())return void setTimeout(tell,3000);if(named()!=null||ls('lemivhan.mine')||bar)return;bar=document.createElement('div');bar.id='usen';bar.setAttribute('role','region');bar.setAttribute('aria-label','הודעה על כניסות');
- bar.innerHTML='<p><b>האתר סופר כניסות.</b> מנהל האתר, רותם, יכול לראות את השם שלכם, באילו קורסים למדתם וכמה זמן. התשובות שלכם לא מוצגות לו שם.</p><div class="go"><button class="btn" data-n="1">בסדר</button><button class="btn s" data-n="0">להסתיר את השם שלי</button></div>';
- bar.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;setNamed(+b.dataset.n).catch(()=>{});bar.remove();bar=null});document.body.append(bar)}
+// מי שהתחבר דרך החלון ראה שם שמנהל האתר רואה מי נכנס. רק אז השם נרשם. מי שהיה מחובר מקודם נספר בלי שם
+function tell(){if(!account.who())return;if(!account.synced())return void setTimeout(tell,3000);if(named()==null&&ls('lemivhan.told')&&!ls('lemivhan.mine'))setNamed(1)}
 // ---- העמוד של בעל האתר
 const T={home:'מסך הבית',mix:'הכול יחד',cards:'כרטיסיות',...Object.fromEntries(COURSES.map(c=>[c.id,c.title]))};
 const dur=s=>s<60?'פחות מדקה':s<3600?one(Math.round(s/60),'דקה','דקות'):`<bdi>${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}</bdi> שעות`;

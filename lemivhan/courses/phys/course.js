@@ -3,7 +3,7 @@ import {CH} from './lessons1.js';
 import './lessons2.js';
 import {EX,FAM} from './data.js';
 import {SIM} from './sims.js';
-import {esc,plain,bidi as bi,right,qHTML,startBtn,statline,lessonList,searchBox} from '../../core/ui.js';
+import {esc,plain,bidi as bi,right,qHTML,startBtn,statline,lessonList,searchBox,views} from '../../core/ui.js';
 const ION={Na:'<span class="na">נתרן</span>',Ca:'<span class="ca">סידן</span>',K:'<span class="kk">אשלגן</span>'};
 const md=s=>esc(s).replace(/\[(Na|Ca|K)\]( נתרן| סידן| אשלגן)?/g,(m,k,h)=>ION[k]).replace(/\{(.+?)\}/g,'<bdi dir="ltr">$1</bdi>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 let C,Q=[],LS=[],BY={};const NE=EX.length;
@@ -61,15 +61,13 @@ function info(){
 const strip=C=>{let s='';C.LS.forEach((l,i)=>{const x=i*40,on=C.S.d[l.id];s+=`<path class="${on?'on':'off'}" d="${on?`M${x},40h7q3,-8 6,0h3l2,4l4,-36l4,42l2,-10h3q4,-12 8,0h1`:`M${x},40h40`}"/>`});return`<svg class="beat prog" viewBox="0 0 ${C.LS.length*40} 56" preserveAspectRatio="none" role="img" aria-label="סיימתם ${Object.keys(C.S.d).length} מתוך ${C.LS.length} שיעורים">${s}</svg>`};
 const heart=`<video src="courses/phys/v/v1.mp4" muted loop playsinline preload="metadata" poster="courses/phys/img/v1.jpg" aria-label="גל חשמלי עובר בלב"></video>`;
 function home(C){
- const na=Q.filter(q=>q.e==8),old=na.filter(q=>Q.some(x=>x.f==q.f&&x.e>=0&&x.e<8)).length,hot=rank().filter(f=>fl(f).length>=5),hq=Q.filter(q=>q.e>=0&&hot.includes(q.f)).length,dt=Q.filter(q=>q.e>=0).length;
  return`<section class="hero"><div><h1>פיזיולוגיה למבחן</h1><p>${LS.length} שיעורים קצרים על הלב, בסדר שבונה הבנה. בסוף כל שיעור מחכות השאלות שנשאלו עליו, ורואים כמה פעמים כל אחת חזרה.</p><p><b>4 עד 5 שעות, וכל השחזורים שאספנו מ-2021 עד 2026 פתורים.</b> אין זמן? מסלול ${PATH.length} לוקח כשעה.</p><div class="go">${startBtn(C)}<a class="btn s" href="#phys/path"><span>מסלול ${PATH.length}: השאלות החשובות</span></a><button class="btn s" data-info>איך זה בנוי</button></div></div>${heart}<div class="pr">${strip(C)}<p>${statline(C)} כל שיעור שמסיימים הופך לפעימה.</p></div></section>
- <section class="wide"><h2 class="h1b">רוב המבחן כבר נשאל</h2><div class="facts"><div><b><bdi dir="ltr">${old}/${na.length}</bdi></b>מהשאלות במועד א׳ של נ״א היו על רעיון שכבר הופיע במועד קודם</div><div><b>${hot.length}</b>רעיונות הופיעו בחמישה מועדים או יותר. הם ${hq} מתוך ${dt} השאלות המתוארכות</div><div><b>${Q.length}</b>שאלות נותחו, מ-${NE} מועדים בין 2021 ל-2026 ומאוסף משלים</div></div>
- <div class="seg" role="group" aria-label="סדר המפה"><span>סדר</span><button data-sort="rep" aria-pressed="${SORT=='rep'}">לפי חזרתיות</button><button data-sort="les" aria-pressed="${SORT!='rep'}">לפי שיעורים</button></div>
+ ${views(C)}`}
+const studyViews=C=>({les:['לפי שיעורים',`${LS.length} שיעורים, שלב אחרי שלב`,()=>`${searchBox('למשל: אמיודרון, HCN4, מוביץ')}${lessonList(C)}`],rep:['לפי חזרתיות','מה נשאל הכי הרבה',()=>{const na=Q.filter(q=>q.e==8),old=na.filter(q=>Q.some(x=>x.f==q.f&&x.e>=0&&x.e<8)).length,hot=rank().filter(f=>fl(f).length>=5),hq=Q.filter(q=>q.e>=0&&hot.includes(q.f)).length,dt=Q.filter(q=>q.e>=0).length;SORT='rep';return`<div class="facts"><div><b><bdi dir="ltr">${old}/${na.length}</bdi></b>מהשאלות במועד א׳ של נ״א היו על רעיון שכבר הופיע במועד קודם</div><div><b>${hot.length}</b>רעיונות הופיעו בחמישה מועדים או יותר. הם ${hq} מתוך ${dt} השאלות המתוארכות</div><div><b>${Q.length}</b>שאלות נותחו, מ-${NE} מועדים בין 2021 ל-2026 ומאוסף משלים</div></div>
  <p class="mu">כל שורה היא רעיון שנשאל, וכל עמודה היא מועד. פעימה: הרעיון הופיע. קו ישר: לא. לחיצה פותחת את השיעור.</p>
  <div class="map"><div class="row hd"><span>הרעיון</span>${cols()}<span>מועדים</span></div><div id="mp">${mapRows()}</div></div>
- <p class="w">השאלות על שריר חלק, כיווץ איזוטוני ופינוי סידן חזרו מעט רק כי נכנסו למבחן בנ״א. הן בתוכנית החדשה, ולכן אל תדלגו עליהן. לא מצאתי שאלות מתשפ״ב, וחלק מהמועדים שוחזרו חלקית.</p></section>
- <section class="stages"><div class="wide"><h2 class="h1b">השיעורים, שלב אחרי שלב</h2>${searchBox('למשל: אמיודרון, HCN4, מוביץ')}${lessonList(C)}</div></section>`}
-export default{CH,SIM,md,qt:bi,pic,home,isNew:q=>q.e>7,
+ <p class="w">השאלות על שריר חלק, כיווץ איזוטוני ופינוי סידן חזרו מעט רק כי נכנסו למבחן בנ״א. הן בתוכנית החדשה, ולכן אל תדלגו עליהן. לא מצאתי שאלות מתשפ״ב, וחלק מהמועדים שוחזרו חלקית.</p>`}]});
+export default{CH,SIM,md,qt:bi,pic,home,views:studyViews,isNew:q=>q.e>7,
  init(c){C=c;Q=c.Q;LS=c.LS;BY=c.BY;analyse();path()},
  meta:q=>{const same=st.va[q.f+q.v].size,fe=st.fam[q.f].e.size;return`${q.e<0?'אוסף משלים, בלי תאריך':esc(EX[q.e][0])}<br>השאלה הזו: <b>${mo(same)}</b>${fe>same?` · הרעיון שלה: <b>${mo(fe)}</b>`:''}`},
  more:q=>q.p?'<p class="mu">מאוסף בלי תאריך. מפתח התשובות שלו לא אומת מול מבחן.</p>':'',

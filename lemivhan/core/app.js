@@ -4,7 +4,7 @@ import * as store from './store.js';
 import * as account from './account.js';
 import * as cards from './cards.js';
 import * as visits from './visits.js';
-import {esc,right,qHTML,blocks,searchBox,searchOn,bar,one,next} from './ui.js';
+import {esc,right,qHTML,blocks,searchBox,searchOn,bar,one,next,setView,viewNow} from './ui.js';
 const app=document.getElementById('app'),where=document.getElementById('where'),sub=document.getElementById('sub'),root=document.documentElement,$=id=>document.getElementById(id);
 const MIX={id:'mix',title:'כל הקורסים'};
 // ---- טעינת קורס: פעם אחת, רק כשצריך
@@ -36,7 +36,7 @@ function stage(){const box=app.querySelector('.stage'),ents=[...app.querySelecto
  const auto=()=>{if(!H.isConnected)return stop();pick(ENT[i++%ENT.length].id)};if(!matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(()=>{if(H.isConnected&&!cyc&&!H.querySelector('.ent.on')){auto();cyc=setInterval(auto,5200)}},1500)}
  const put=h=>{if(!box.isConnected)return;hero=h;box.append(h.canvas);h.set('home',[.25,.5,.75]);h.start();requestAnimationFrame(()=>box.classList.add('live'))};
  HERO??=import('./hero.js').then(m=>m.create());HERO.then(put).catch(e=>{console.warn('3d',e)})}
-function course(C){app.innerHTML=C.home(C);searchOn([C]);C.homeOn?.(C)}
+function course(C){app.innerHTML=C.home(C);searchOn([C]);C.homeOn?.(C);if(C.views)C.viewOn?.(app.querySelector('.vw'),viewNow(C))}
 
 // ---- שיעור
 function lesson(C,id){const i=C.LS.findIndex(l=>l.id==id);if(i<0)return location.replace('#'+C.id);const l=C.LS[i],nx=C.LS[i+1],pv=C.LS[i-1];if(C.S.last!=id)store.set(C.id,'m','last',id);
@@ -123,7 +123,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
  else if(d.ex)examDo(d.ex);
  else if(d.rs=='1')$('rs').innerHTML=`<p>זה ימחק את כל התשובות והשיעורים שסומנו ב${C.title}, גם בחשבון. קורסים אחרים לא ישתנו.</p><div class="go"><button class="btn" data-rs="2">כן, למחוק</button><button class="btn s" data-rs="0">ביטול</button></div>`;
  else if(d.rs=='2'){store.reset(C.id);location.hash=C.id}else if(d.rs=='0')$('rs').innerHTML=`<button class="btn s" data-rs="1">למחוק את ההתקדמות ב${C.title}</button>`;
- else C?.click?.(d,t,C)});
+ else if(d.view)setView(C,d.view);else C?.click?.(d,t,C)});
 // התקדמות שהגיעה מהחשבון: מרעננים דפי סקירה, ולא מפריעים באמצע שיעור או תרגול
 let late=0;store.onChange((c,far)=>{if(!far||NOW.page)return;clearTimeout(late);late=setTimeout(()=>route(true),50)});
 for(const c of COURSES){const l=document.createElement('link');l.rel='stylesheet';l.href=`courses/${c.id}/theme.css`;document.head.append(l)}
