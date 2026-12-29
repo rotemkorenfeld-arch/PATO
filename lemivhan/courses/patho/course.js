@@ -2,8 +2,10 @@
 import {CH} from './lessons1.js';
 import './lessons2.js';
 import './lessons3.js';
+import './tidy.js';
 import {EXPL} from './explain.js';
 import {NAMES} from './names.js';
+import {PICS} from './pics.js';
 import {CO,EX,FAM} from './data.js';
 import {SIM} from './sims.js';
 import {esc,plain,bidi as bi,right,qHTML,startBtn,statline,lessonList,searchBox,one} from '../../core/ui.js';
@@ -41,9 +43,11 @@ function ideas(app){const list=rank().filter(f=>(FIL=='all'||(FIL=='hot'?nf(f)>=
  <div class="seg" role="group" aria-label="סינון">${b('fil','all','הכול',FIL)}${b('fil','hot','5 מחזורים ומעלה',FIL)}${b('fil','na','היו בנ״א',FIL)}${b('fil','new','שעוד לא פתרתי',FIL)}</div><div class="seg" role="group" aria-label="סדר"><span>סדר</span>${b('sort','rep','לפי חזרתיות',SORT)}${b('sort','les','לפי שיעורים',SORT)}</div><input id="fq" class="srch" type="search" placeholder="חיפוש רעיון" aria-label="חיפוש רעיון" value="${esc(FQ)}">
  <p class="mu">${list.length==1?'רעיון אחד':list.length+' רעיונות'}</p><div class="map"><div class="row hd"><span>הרעיון</span>${cols()}<span>מחזורים</span></div>${SORT=='rep'?rows(list):byLes().map(([l,fs])=>{const x=fs.filter(f=>list.includes(f));return x.length?`<h3 class="gr">${md(l.t)}</h3>${rows(x)}`:''}).join('')}${list.length?'':'<p>אין רעיון שמתאים. נסו "הכול".</p>'}</div></section>`;
  const i=document.getElementById('fq');i.addEventListener('input',()=>{FQ=i.value.trim().toLowerCase();const p=i.selectionStart;ideas(app);const j=document.getElementById('fq');j.focus();j.setSelectionRange(p,p)})}
+// תמונות רצופות יושבות זו ליד זו, ובלוקים שסומנו ב-tidy.js לא מוצגים
+const rowsB=B=>{B=B.filter(b=>!b.off);let o='';for(let i=0;i<B.length;i++){let j=i;while(B[j]?.[0]=='im')j++;if(j-i>1){o+=`<div class="ims">${B.slice(i,j).map(b=>C.B.im(b)).join('')}</div>`;i=j-1}else o+=C.B[B[i][0]](B[i])}return o};
 // ההסבר של רעיון: רק הבלוקים מהשיעור ששייכים אליו (explain.js)
-const refB=(x,own)=>{if(Array.isArray(x))return x;const m=/^(?:(\d-\d)\/)?(\d+)(?::([\d,]+))?$/.exec(x);if(!m)return['p',x];const b=les(m[1]||own)?.b[m[2]];if(!b||!m[3])return b;const it=m[3].split(',').map(i=>b[1][i]);return it.length>1?['l',it]:['p',it[0]]};
-const explain=(f,own)=>(EXPL[f]||[]).map(x=>refB(x,own)).filter(Boolean).map(b=>C.B[b[0]](b)).join('');
+const refB=(x,own)=>{if(Array.isArray(x))return x;const m=/^(?:(\d-\d)\/)?(\d+)(?::([\d,]+))?$/.exec(x);if(!m)return['p',x];const b=les(m[1]||own)?.b[m[2]];if(!b||b.off)return null;if(!m[3])return b;const it=m[3].split(',').map(i=>b[1][i]);return it.length>1?['l',it]:['p',it[0]]};
+const explain=(f,own)=>rowsB((EXPL[f]||[]).map(x=>refB(x,own)).filter(Boolean));
 function idea(app,f){if(!st[f])return ideas(app);const r=rank(),i=r.indexOf(f),F=FAM[f],l=les(st[f].l),sib=r.filter(x=>x!=f&&st[x].l==l.id).slice(0,6);
  app.innerHTML=`<div class="wrap2"><article class="mid"><p class="mu"><a href="#patho/ideas">כל הרעיונות</a> · מקום ${i+1} מתוך ${r.length} לפי חזרתיות</p><h1>${md(F.t)}</h1><p class="mu">קודם ההסבר, ואחריו ${st[f].q.length==1?'השאלה שנשאלה':st[f].q.length==2?'שתי השאלות שנשאלו':`כל ${st[f].q.length} השאלות שנשאלו`} על זה. <button class="lk in" data-jump>ישר לשאלות</button></p>${explain(f,l.id)}<p class="k">${md(F.r)}</p><p><a href="#patho/l/${l.id}">לשיעור המלא: ${md(l.t)}</a></p><h2 class="qs" id="qs">מה נשאל על זה</h2><p><b>מה משתנה בין המועדים:</b> ${md(F.w)}</p>${famHTML(f,1)}${sib.length?`<h2>רעיונות קרובים</h2><ul>${sib.map(x=>`<li><a href="#patho/ideas/${x}">${md(FAM[x].t)}</a></li>`).join('')}</ul>`:''}<div class="end">${i?`<a class="btn s" href="#patho/ideas/${r[i-1]}">הקודם</a>`:'<span></span>'}${r[i+1]?`<a class="btn" href="#patho/ideas/${r[i+1]}"><span>הבא: ${md(FAM[r[i+1]].t)}</span></a>`:''}</div></article></div>`;app.querySelectorAll('[data-sim]').forEach(e=>{try{SIM[e.dataset.sim](e)}catch(x){e.remove();console.error(x)}})}
 const rbar=(l,p,t)=>`<tr><th scope="row">${l}</th><td><span class="bar"><i style="width:${p}%"></i></span></td><td class="v0">${t}</td></tr>`;
@@ -72,7 +76,7 @@ function research(app){
 
 
 function home(C){const hot=rank().filter(f=>nf(f)>=5),[k,n]=D.known(NOW),hq=Q.filter(q=>nf(q.f)>=5).length,cell=(x)=>`<svg viewBox="0 0 40 36" aria-hidden="true" class="cells"><rect class="${x?'on':'off'}" x="4" y="4" width="32" height="28" rx="10"/>${x==1?'<circle cx="20" cy="18" r="7.5"/>':x?'<circle cx="14" cy="16" r="5.6"/><circle cx="26" cy="20" r="5.6"/>':''}</svg>`;
- return`<section class="hero"><div><h1>פתולוגיה למבחן</h1><p>${Q.length} שאלות שחזור הן בעצם ${Object.keys(FAM).length} רעיונות שחוזרים. לומדים אותם ב-${LS.length} שיעורים קצרים, או ישר מהשאלות.</p><div class="go">${startBtn(C)}<a class="btn s" href="#patho/ideas"><span>ללמוד לפי שאלות</span></a><a class="btn s" href="#patho/path"><span>קצר בזמן: מסלול ${PATH.length}</span></a></div><p class="pr">${statline(C)}</p></div><video poster="courses/patho/img/r_ven_diapedesis.jpg" src="courses/patho/v/diapedesis.mp4" muted loop playsinline preload="metadata" aria-label="נויטרופיל עובר דרך דופן של כלי דם"></video></section>
+ return`<section class="hero"><div><h1>פתולוגיה למבחן</h1><p>${Q.length} שאלות שחזור הן בעצם ${Object.keys(FAM).length} רעיונות שחוזרים. לומדים אותם ב-${LS.length} שיעורים קצרים, או ישר מהשאלות.</p><div class="go">${startBtn(C)}<a class="btn s" href="#patho/ideas"><span>ללמוד לפי שאלות</span></a><a class="btn s" href="#patho/pics/all"><span>תמונות המתרגלות</span></a><a class="btn s" href="#patho/path"><span>קצר בזמן: מסלול ${PATH.length}</span></a></div><p class="pr">${statline(C)}</p></div><video poster="courses/patho/img/r_ven_diapedesis.jpg" src="courses/patho/v/diapedesis.mp4" muted loop playsinline preload="metadata" aria-label="נויטרופיל עובר דרך דופן של כלי דם"></video></section>
  <section class="wide"><h2 class="h1b">מה שחוזר, חוזר הרבה</h2><div class="facts"><div><b><bdi dir="ltr">${k}/${n}</bdi></b>השאלות ששוחזרו מנ״א היו על רעיון שכבר נשאל במחזור קודם</div><div><b>${hot.length}</b>רעיונות הופיעו בחמישה מחזורים או יותר, והם ${pc(hq,Q.length)}% מכל השאלות</div><div><b>${EX.length}</b>מבחנים נותחו, מתשעה מחזורים: מ״ג עד נ״א</div></div><p><a href="#patho/research">איך מיפינו, ומה הנתונים אומרים על המבחן</a></p>
  <p class="legend">${cell(1)} הופיע במחזור ${cell(2)} בשני מועדים או יותר ${cell(0)} לא הופיע</p>
  <div class="map"><div class="row hd"><span>25 הרעיונות שחזרו הכי הרבה</span>${cols()}<span>מחזורים</span></div>${rows(rank().slice(0,25))}</div><div class="go"><a class="btn s" href="#patho/ideas">כל ${Object.keys(FAM).length} הרעיונות</a></div></section>
@@ -94,7 +98,8 @@ export default{CH,SIM,md,qt:bi,home,isNew:q=>co(q)==NOW,
   g:b=>`<details class="trm" open><summary>איך זה כתוב במבחן</summary><dl>${b[1].map(([x,y])=>`<div><dt>${md(x)}</dt><dd>${md(y)}</dd></div>`).join('')}</dl></details>`,
   fams:b=>{const fs=rank().filter(f=>st[f].l==b[1]);return fs.length?`<h2 class="qs" id="qs">מה נשאל על זה</h2><p class="mu">מהרעיון שחזר הכי הרבה ועד מה שנשאל פעם אחת.</p>${fs.map(f=>famHTML(f)).join('')}`:''}}),
  live(root){root.querySelectorAll('.d3:not([data-k])').forEach(e=>d3step(e,0));root.querySelectorAll('details[data-more]:not([data-w])').forEach(d=>{d.dataset.w=1;d.addEventListener('toggle',()=>{if(d.open&&d.dataset.more){d.lastElementChild.innerHTML=st[d.dataset.more].q.slice(+d.dataset.from).map(q=>qHTML(C,q)).join('');delete d.dataset.more}})})},
- find:NAMES.find,pages:{names:[0,app=>{NAMES.show({app,qs:ids=>ids.map((i,k)=>BY[i]?qHTML(C,BY[i],{n:`${k+1} מתוך ${ids.length}`,link:1}):'').join('')});C.live(app)}],ideas:[0,app=>{const f=decodeURIComponent(location.hash).split('/')[2];f?idea(app,f):ideas(app);C.live(app)}],research:[0,app=>research(app)]},
+ rows:rowsB,find:v=>[...PICS.find(v).map(([i,t])=>[`pics/c-${i}`,bi(t),'תמונה']),...NAMES.find(v).slice(0,4).map(t=>['names/names',t,'שם של גידול'])],
+ pages:{pics:[0,app=>PICS.show({app,md,bi})],names:[0,app=>{NAMES.show({app,qs:ids=>ids.map((i,k)=>BY[i]?qHTML(C,BY[i],{n:`${k+1} מתוך ${ids.length}`,link:1}):'').join('')});C.live(app)}],ideas:[0,app=>{const f=decodeURIComponent(location.hash).split('/')[2];f?idea(app,f):ideas(app);C.live(app)}],research:[0,app=>research(app)]},
  filters:()=>[['path','מסלול '+PATH.length,q=>PATH.includes(q.i)],['hot','5 מחזורים ומעלה',q=>nf(q.f)>=5],['na','רק נ״א',q=>co(q)==NOW],['img','עם תמונה',q=>q.g]],
  // קודם שאלה אחת מכל רעיון, מהחוזר ביותר, ורק אחר כך גרסאות נוספות
  order:L=>{const r=rank(),by={},out=[];L.sort((a,b)=>r.indexOf(a.f)-r.indexOf(b.f)||b.e-a.e).forEach(q=>(by[q.f]??=[]).push(q));for(let k=0;out.length<L.length;k++)for(const f in by)if(by[f][k])out.push(by[f][k]);return out},
