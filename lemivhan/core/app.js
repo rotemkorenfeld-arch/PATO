@@ -3,6 +3,7 @@ import {COURSES} from '../courses/index.js';
 import * as store from './store.js';
 import * as account from './account.js';
 import * as cards from './cards.js';
+import * as visits from './visits.js';
 import {esc,right,qHTML,blocks,searchBox,searchOn,bar,one,next} from './ui.js';
 const app=document.getElementById('app'),where=document.getElementById('where'),sub=document.getElementById('sub'),root=document.documentElement,$=id=>document.getElementById(id);
 const MIX={id:'mix',title:'כל הקורסים'};
@@ -93,6 +94,7 @@ async function route(keep){const my=++turn,[id='',page='',arg='']=decodeURICompo
  sub.hidden=!items.length;sub.innerHTML=items.map(([p,t])=>`<a href="#${cid}${p?'/'+p:''}" ${p==at?'aria-current="page"':''}>${t}</a>`).join('');const cu=sub.querySelector('[aria-current]');if(cu)sub.scrollLeft+=cu.getBoundingClientRect().left-sub.getBoundingClientRect().left-sub.clientWidth/2+cu.offsetWidth/2;
  document.title=(m&&cid!='mix'?m.title+' למבחן':'מדעי היסוד, למבחן');
  if(cid=='cards'||page=='cards'){vids.disconnect();cards.page(app,cid=='cards'||cid=='mix'?'':cid);scrollTo(0,0);return}
+ if(id=='stats'){root.dataset.c='mix';where.hidden=false;where.textContent='כניסות';where.href='#stats';visits.show(app);scrollTo(0,0);return}
  if(!m&&!keep){home(null);scrollTo(0,0)}
  try{const cs=!m||cid=='mix'?await all():[await load(cid)];if(m)await Promise.all(cs.map(C=>C.need?.()));if(my!=turn)return;const C=cs[0],y=scrollY;NOW={id:cid,cs,page};vids.disconnect();
   if(!m){home(cs);return}
@@ -125,4 +127,4 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
 // התקדמות שהגיעה מהחשבון: מרעננים דפי סקירה, ולא מפריעים באמצע שיעור או תרגול
 let late=0;store.onChange((c,far)=>{if(!far||NOW.page)return;clearTimeout(late);late=setTimeout(()=>route(true),50)});
 for(const c of COURSES){const l=document.createElement('link');l.rel='stylesheet';l.href=`courses/${c.id}/theme.css`;document.head.append(l)}
-route();account.start();
+route();visits.start();account.start();
