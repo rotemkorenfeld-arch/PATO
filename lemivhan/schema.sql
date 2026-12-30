@@ -59,6 +59,7 @@ begin
   c as(select who,e.key k,sum(e.value::int) secs from s,jsonb_each_text(s.courses) e group by 1,2)
  select jsonb_build_object(
   'live',(select count(distinct who) from s where seen>now()-interval '100 seconds'),
+  'now',(select coalesce(jsonb_agg(jsonb_build_array(case when l.uid is not null then coalesce(a.raw_user_meta_data->>'full_name',a.raw_user_meta_data->>'name',split_part(a.email,'@',1)) end,l.device,l.page) order by l.started),'[]') from(select distinct on(who) * from s where seen>now()-interval '100 seconds' order by who,seen desc) l left join auth.users a on a.id=l.uid),
   'today',(select jsonb_build_array(count(*),count(distinct who),coalesce(sum(secs),0)) from s,t where day=t.d),
   'week',(select jsonb_build_array(count(*),count(distinct who),coalesce(sum(secs),0)) from s,t where day>t.d-7),
   'all',(select jsonb_build_array(count(*),count(distinct who),coalesce(sum(secs),0)) from s),
