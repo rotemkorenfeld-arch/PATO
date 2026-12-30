@@ -18,11 +18,14 @@ addEventListener('message',e=>{const m=e.data;if(!frame||e.source!==frame.conten
  if(m.at)onAt?.(m.at);if(m.close)shut?.();if(m.q&&BYID?.[m.q]&&Number.isInteger(m.p))store.set('gen','a',m.q,m.p)});
 let BYID=null;export const init=C=>{BYID=C.BY};
 const make=h=>{const f=document.createElement('iframe');f.src='library/index.html#'+h;f.title='הספרייה הגנטית';return frame=f};
-export function page(app){const h=location.hash.split('/')[2]||'home';app.innerHTML='<section class="libp"></section>';const s=app.firstChild;s.style.top='0';s.append(make(/^[a-z0-9-]+$/.test(h)?h:'home'));
+// לאן חוזרים מהעמוד המלא: למקום האחרון בגנטיקה שממנו נכנסו
+let last='#gen';const seen=()=>{const h=location.hash;if(/^#gen(\/|$)/.test(h)&&!h.startsWith('#gen/library'))last=h};seen();addEventListener('hashchange',seen);
+const BACK='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
+export function page(app){const h=location.hash.split('/')[2]||'home';app.innerHTML=`<section class="libp"><div class="libh"><a class="btn" href="${last}">${BACK}<span>${/\/l\//.test(last)?'חזרה לשיעור':'חזרה ללומדת גנטיקה'}</span></a><b>הספרייה הגנטית</b></div></section>`;const s=app.firstChild;s.style.top='0';s.append(make(/^[a-z0-9-]+$/.test(h)?h:'home'));
  const fit=()=>{if(!s.isConnected)return removeEventListener('resize',fit);s.style.height=`calc(100dvh - ${Math.round(s.getBoundingClientRect().top+scrollY)}px)`};fit();addEventListener('resize',fit);shut=null;
  onAt=a=>{if(location.hash.startsWith('#gen/library'))history.replaceState(history.state,'','#gen/library'+(a=='home'?'':'/'+a))}}
 // חלון: נשארים בדיוק במקום שבו היינו. כפתור "אחורה" של הטלפון סוגר אותו
-export function open(h){const d=document.createElement('dialog'),back=document.activeElement;d.className='libd';d.innerHTML='<div class="libh"><b>הספרייה הגנטית</b><button class="btn s">חזרה ללומדה</button></div>';d.append(make(h));document.body.append(d);onAt=null;
+export function open(h){const d=document.createElement('dialog'),back=document.activeElement;d.className='libd';d.innerHTML='<div class="libh"><button class="btn">'+BACK+'<span>חזרה ללומדה</span></button><b>הספרייה הגנטית</b></div>';d.append(make(h));document.body.append(d);onAt=null;
  const bye=()=>{removeEventListener('popstate',bye);d.close();d.remove();frame=null;shut=null;document.documentElement.style.overflow='';back?.isConnected&&back.focus({preventScroll:true})};
  shut=()=>history.back();history.pushState({lib:1},'');addEventListener('popstate',bye);d.addEventListener('cancel',e=>{e.preventDefault();shut()});d.querySelector('button').onclick=()=>shut();document.documentElement.style.overflow='hidden';d.showModal()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-lib]');if(t)open(t.dataset.lib)});
