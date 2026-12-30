@@ -1,5 +1,6 @@
 import {md} from './text.js';
 import {esc} from '../../core/ui.js';
+import {show} from './library.js';
 // "בוחרים בדיקה" (שיעור 6-3): הכללים והמשחק. כל מקרה במשחק נשען על כלל אחד. המקרים חדשים, בסגנון המבחן, ואינם שחזורים.
 // כלל: מה כתוב בשאלה, מה בוחרים, למה
 export const RULES={
@@ -19,6 +20,7 @@ export const RULES={
  14:['**מוזאיקה** בדגימה מההיריון','**קריוטיפ מרקמה קרובה יותר לעובר**','סיסי שליה, ואז מי שפיר, ואז דם מחבל הטבור. קריוטיפ מסתכל תא אחר תא'],
  15:['חשד למחלה של **חזרות** (X שביר, הנטינגטון, מיוטוניק)','**בדיקת חזרות ממוקדת**','ריצוף רגיל קורא קטעים קצרים ולא יודע לספור כמה חזרות יש'],
  16:['ממצא מבודד, לא סימטרי, בלי משפחה. או סימנים של זיהום או תרופה','**לא בדיקה גנטית**: אנמנזה, סרולוגיה','מוטציה נמצאת בכל התאים, ולכן לא פוגעת ביד אחת בלבד']};
+const SEE={1:['tri','qf','karyo'],2:['rob','karyo','cgh'],3:['bal','karyo','cgh'],4:['del','cgh','karyo'],5:['upd','snp','cgh'],6:['exo','mlpa','sanger'],7:['pt','pcr','cgh'],8:['pt','panel','karyo'],9:['pt','wes','cgh'],10:['pt','sanger','karyo'],11:['imp','meth','cgh'],12:['bal','karyo','cgh'],13:['','cgh'],14:['','karyo'],15:['rep','south','wes']};
 export const ruleTable=(...n)=>['t',['כלל','מה כתוב בשאלה','מה בוחרים','למה'],n.map(i=>[`**${i}**`,...RULES[i]])];
 // מקרה: כלל, סיפור, התשובה, ההסבר, שלושה מסיחים [אפשרות, למה לא]
 const CASES=[
@@ -62,7 +64,7 @@ const deal=n=>{const L=[];while(L.length<n){if(!bag.length)bag=shuf(CASES.map((_
 const make=L=>L.map(i=>({i,o:shuf([0,1,2,3]),p:null}));
 const txt=(c,k)=>k?c[3+k][0]:c[2],why=(c,k)=>k?c[3+k][1]:c[3];
 export function game(el){el.innerHTML='<div class="simh">איזו בדיקה תבחרו?</div><div class="simb"></div>';const b=el.lastChild;let G=null;
- const sol=(c,x)=>`<div class="pk" aria-live="polite"><p><b class="${x.p==0?'ok':'bad'}">${x.p==0?'נכון.':`לא. התשובה: ${esc(c[2])}.`}</b> ${md(why(c,0))}</p><ul>${x.o.filter(k=>k).map(k=>`<li><b>${esc(txt(c,k))}</b>: ${md(why(c,k))}.</li>`).join('')}</ul><p class="rl"><b>כלל ${c[0]}</b> ${md(RULES[c[0]][0])}. בוחרים: ${md(RULES[c[0]][1])}.</p></div>`;
+ const sol=(c,x)=>`<div class="pk" aria-live="polite"><p><b class="${x.p==0?'ok':'bad'}">${x.p==0?'נכון.':`לא. התשובה: ${esc(c[2])}.`}</b> ${md(why(c,0))}</p><ul>${x.o.filter(k=>k).map(k=>`<li><b>${esc(txt(c,k))}</b>: ${md(why(c,k))}.</li>`).join('')}</ul><p class="rl"><b>כלל ${c[0]}</b> ${md(RULES[c[0]][0])}. בוחרים: ${md(RULES[c[0]][1])}.</p>${SEE[c[0]]?show(SEE[c[0]]):''}</div>`;
  const opts=(c,x,open)=>x.o.map((k,j)=>`<button class="op ${open?(k==0?'ok':k===x.p?'no':''):k===x.p?'sel':''}" data-g="${k}" ${open?'disabled':''}><b>${'אבגד'[j]}</b><span>${esc(txt(c,k))}</span></button>`).join('');
  function draw(){
   if(!G)return b.innerHTML=`<p>${CASES.length} מקרים, ${N} בכל סיבוב, בסדר אקראי. המקרים נכתבו במיוחד לתרגול בסגנון המבחן. הם לא שחזורים.</p><div class="go"><button class="btn" data-n="0">לתרגל, עם הסבר אחרי כל שאלה</button><button class="btn s" data-n="1">כמו במבחן, הסברים רק בסוף</button></div>`;

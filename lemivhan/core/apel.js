@@ -7,7 +7,7 @@ const qt=s=>esc(s).split(/(\u2066.*?\u2069)/).map((t,i)=>i%2?`<bdi dir="ltr">${t
 const got={};
 // מחזיר את הקורסים כשהשאלות שלהם הן שאלות המבחן, כך שהתצוגה הרגילה של שאלה עובדת כמו שהיא
 export async function apel(n,cs){if(!got[n]){const r=await fetch(`apel/${n}.json`);if(!r.ok)throw Error('apel '+r.status);got[n]=await r.json()}
- return{q:got[n].map(q=>q.c+':'+q.i),cs:cs.map(C=>{const Q=got[n].filter(q=>q.c==C.id);return{...C,Q,qt,BY:Object.fromEntries(Q.map(q=>[q.i,{...q,own:1}])),S:{a:{},d:{},m:{}},num:1,more:null,above:null,
+ return{q:got[n].map(q=>q.c+':'+q.i),cs:cs.map(C=>{const Q=got[n].filter(q=>q.c==C.id);return{...C,Q,qt,BY:Object.fromEntries(Q.map(q=>[q.i,{...q,own:1}])),S:{a:{},d:{},m:{}},num:1,more:C.libMore?q=>C.libMore({Q0:C.Q},q):null,above:null,
   meta:q=>esc(q.s),pic:q=>q.g?`<figure class="apic"><a href="apel/img/${q.i}.jpg" target="_blank" rel="noopener"><img src="apel/img/${q.i}.jpg" width="${q.g[0]}" height="${q.g[1]}" alt="התמונה של השאלה"></a><figcaption>לחיצה פותחת את התמונה בגודל מלא</figcaption></figure>`:''}})}}
 // מבחן מלא מהמאגר, בחלוקה של מבחן הבלוק
 export const FULL={n:86,by:{gen:14,pharma:23,phys:19,patho:30}};
