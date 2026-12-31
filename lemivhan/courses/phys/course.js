@@ -16,7 +16,7 @@ const fl=f=>[...st.fam[f].e],rank=()=>Object.keys(FAM).sort((a,b)=>fl(b).length-
 const beat=(es,lab=1)=>{let s='';for(let i=0;i<NE;i++){const x=i*40,on=es.includes(i);s+=`<path class="${on?'on':'off'}" d="${on?`M${x},24h7q3,-6 6,0h3l2,3l4,-24l4,27l2,-6h3q4,-8 8,0h1`:`M${x},24h40`}"/>`}
  return `<svg class="beat" viewBox="0 0 400 32" preserveAspectRatio="none" ${lab?`role="img" aria-label="הופיעה ב: ${es.length?es.sort((a,b)=>a-b).map(e=>EX[e][0]).join('; '):'אוסף משלים בלבד'}"`:'aria-hidden="true"'}>${s}</svg>`};
 const cols=()=>`<span class="cols" aria-hidden="true">${EX.map((e,i)=>`<b class="${i>7?'nw':''}">${e[1]}</b>`).join('')}</span>`;
-const pic=q=>{if(!q.g)return'';if(SIM.fig[q.g])return SIM.fig[q.g]();const f={pvc:'pvc',af:'q_af',av3:'av3',lt:'q_lt'}[q.g];return`<img class="pic" src="courses/phys/img/${f}.jpg" alt="${q.g=='lt'?'גרף אורך-מתח עם נקודות 1 עד 5':'רצועת אק״ג'}">`};
+const pic=q=>{if(!q.g)return'';if(SIM.fig[q.g])return SIM.fig[q.g]()+(q.g=='flutter'?'<p class="mu">שרטוט. הצילום המקורי של השאלה לא נשמר במאגר השחזורים.</p>':'');const f={pvc:'pvc',af:'q_af',av3:'av3',lt:'q_lt'}[q.g];return`<img class="pic" src="courses/phys/img/${f}.jpg" alt="${q.g=='lt'?'גרף אורך-מתח עם נקודות 1 עד 5':'רצועת אק״ג'}">`};
 // המסלול הממוקד: 20 רעיונות, ומכל ניסוח השאלה המתוארכת האחרונה
 const CORE=['auto','hcn','refr','kirrole','refrdrug','cv','half','kirwhere','waves','strip','inap','reentry','pqrs','iks','serca','muscle','ap','route','st','iso'];
 let PATH=[];

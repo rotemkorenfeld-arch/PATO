@@ -41,7 +41,7 @@ nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:n
 <div><div class="heart" id="h1"></div><div class="now" id="bnow"></div></div></div></div></div>
 <div class="w body"><style>.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 28px;margin-top:18px}.info h3{color:var(--wine);margin-bottom:4px}.exam{grid-column:1/-1;background:var(--field);padding:14px 18px;border-radius:8px;font-size:19px;line-height:1.5}.exam b{color:var(--el)}.exam span{display:block;font-weight:700;color:var(--wine);font-size:15px}.info header{all:unset;grid-column:1/-1;font:700 26px Rubik,Arial}@media(max-width:760px){.info{grid-template-columns:1fr}}</style>
 <div class="row" id="parts"></div><div class="info" id="pinfo" aria-live="polite"></div>
-<style>.rq{border-top:1.5px solid var(--line);padding:18px 0}.rq h4{margin:0 0 4px;font-size:18px;line-height:1.4}.rq .ex{color:var(--soft);font-size:15px;margin-bottom:10px}.rq .opts{margin-bottom:8px}.rq details{margin-bottom:8px}summary{cursor:pointer;min-height:32px;font-weight:600}</style>
+<style>.rq{border-top:1.5px solid var(--line);padding:18px 0}.rq h4{margin:0 0 4px;font-size:18px;line-height:1.4}.rq .ex{color:var(--soft);font-size:15px;margin-bottom:10px}.rq .opts{margin-bottom:8px}.rq details{margin-bottom:8px}.ph{display:block;width:100%;max-width:820px;height:auto;margin:4px 0 14px;border:1.5px solid var(--line);border-radius:6px;background:#fff}.noph{color:var(--soft);font-size:15.5px}summary{cursor:pointer;min-height:32px;font-weight:600}</style>
 <section id="prec" style="margin-top:26px"></section></div>
 </section>
 
@@ -57,13 +57,13 @@ nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:n
 </section>
 
 <section id="v-rhythms" hidden>
-<style>.pick{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:14px 22px;justify-content:start}.pick h3{font-size:15px;color:var(--wine);margin-bottom:6px}.pick button{min-height:44px;padding:5px 11px;font-size:15px}.pick .row{gap:6px}
+<style>.pick{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:14px 22px;justify-content:start}.pick h3{font-size:15px;color:var(--wine);margin-bottom:6px}.pick button{min-height:44px;padding:5px 11px;font-size:15px}.pick .row{gap:6px}.bd{font:700 13px/1 Assistant,Arial;display:inline-block;background:var(--wine);color:var(--bg);border:1.5px solid var(--wine);border-radius:7px;padding:3px 7px;margin-inline-start:7px;white-space:nowrap}.bd.o{background:var(--bg);color:var(--wine)}.top .lg{margin:0 0 14px;max-width:none;line-height:2}.lg .bd{margin-inline:0 4px}.lg .o{margin-inline-start:14px}.top #rask{margin:0 0 10px;max-width:none}
 @media(max-width:1000px){.pick{grid-template-columns:1fr 1fr}}@media(max-width:560px){.pick{grid-template-columns:1fr}}
 .bar{justify-content:space-between;margin-top:10px}.knob{display:grid;grid-template-columns:auto minmax(110px,240px);gap:12px;align-items:center;font-weight:600}
 .exp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:640px){.exp{grid-template-columns:minmax(0,1fr)}}
 .fp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5px;background:var(--line);border:1.5px solid var(--line);margin:0 0 18px}.fp div{background:var(--bg);padding:9px 12px}.fp dt{font-size:14px;color:var(--soft)}.fp dd{margin:0;font-weight:700;line-height:1.3}.fp .x dd{color:var(--el)}@media(max-width:900px){.fp{grid-template-columns:1fr 1fr}.fp div:last-child{grid-column:1/-1}}.exp h3{color:var(--wine);margin:14px 0 4px}</style>
-<div class="top"><div class="w"><div class="pick" id="pick"></div>
-<h2 id="rname" style="margin:20px 0 10px"></h2>
+<div class="top"><div class="w"><p class="lg"><i class="bd">שני מועדים</i> נשאלה עליה שאלה <i class="bd o">4 מועדים</i> הופיעה רק כאפשרות בתשובות. בלי סימון: לא הופיעה בשחזורים.</p><div class="pick" id="pick"></div>
+<h2 id="rname" style="margin:20px 0 4px"></h2><p id="rask"></p>
 <div class="paper" dir="ltr"><canvas id="rcv" style="touch-action:pan-y;cursor:grab" role="img" aria-label="רצועת אק״ג נעה של הקצב שנבחר"></canvas></div>
 <div id="cmpw" hidden><div style="font-weight:600;margin:8px 0 4px">להשוואה: קצב סינוס תקין</div><div class="paper" dir="ltr"><canvas id="ccv" role="img" aria-label="רצועת קצב סינוס תקין להשוואה"></canvas></div></div>
 <div class="row bar"><div class="row"><button id="rplay" style="width:92px"></button><span class="row" id="spd" role="group" aria-label="מהירות"></span><button id="lab" aria-pressed="true">סימון גלים</button><button id="cmp" aria-pressed="false">השוואה לתקין</button></div><label class="knob" id="knob"><span id="klab"></span><span dir="ltr"><input type="range" id="k"></span></label></div></div></div>
@@ -72,12 +72,12 @@ nav{display:flex;gap:2px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:n
 
 <section id="v-quiz" hidden>
 <div class="top"><div class="w"><div class="row" id="qmode" style="margin-bottom:16px"><button data-m="rec">שאלות מהשחזורים</button><button data-m="ecg">זיהוי קצב וגלים</button></div><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:start"><h2 id="qh"></h2><b id="qs" aria-live="polite"></b></div>
-<div id="qpic" class="paper" dir="ltr" style="margin-top:14px"><canvas id="qcv" role="img" aria-label="רצועת אק״ג לזיהוי"></canvas><svg id="qbeat" viewBox="0 -1.4 30 18.6" style="max-width:640px;margin:auto" role="img" aria-label="פעימה עם חלק מסומן"></svg></div></div></div>
+<img id="qph" class="ph" style="margin-top:14px" alt="רצועת האק״ג מהשאלה המקורית" hidden><div id="qpic" class="paper" dir="ltr" style="margin-top:14px"><canvas id="qcv" role="img" aria-label="רצועת אק״ג לזיהוי"></canvas><svg id="qbeat" viewBox="0 -1.4 30 18.6" style="max-width:640px;margin:auto" role="img" aria-label="פעימה עם חלק מסומן"></svg></div></div></div>
 <style>.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}.opts button{white-space:normal;line-height:1.4;text-align:start;min-height:54px;font-size:17px}.opts .ok{background:var(--el);border-color:var(--el);color:var(--onel)}.opts .no{text-decoration:line-through;border-color:var(--wine);color:var(--wine)}@media(max-width:560px){.opts{grid-template-columns:1fr}}</style>
 <div class="w body"><div class="opts" id="opts"></div><dl class="fp" id="qfp" hidden></dl><div id="qfb" aria-live="polite"></div><div class="row"><button id="qhint">רמז</button><button id="qopen" hidden>פתיחה בפרק ההפרעות</button><button id="qnext" class="go" hidden>הבא</button></div></div>
 </section>
 </main>
-<footer class="w" style="padding-block:14px 30px;color:var(--soft);font-size:15px">כל הרישומים הם הדמיות של ליד II ללימוד בסיסי, ולא כלי לפענוח אק״ג של מטופל.</footer>
+<footer class="w" style="padding-block:14px 30px;color:var(--soft);font-size:15px">הרישומים הנעים הם הדמיות של ליד II ללימוד בסיסי, ולא כלי לפענוח אק״ג של מטופל.</footer>
 
 <script>
 {
@@ -118,10 +118,19 @@ const REC=[
 {"q": "באק\"ג שלפניך, הפרעת הקצב יכולה להיות מסווגת כ:", "o": ["הפרעת קצב על-חדרית (supraventricular arrhythmia).", "הפרעת קצב חדרית (ventricular arrhythmia).", "הפרעה בהתפשטות, חסימה (block).", "הפרעה בהתפשטות, re-entry.", "הפרעה באוטומטיות עקב Early after-depolarization (EAD)."], "a": [0, 3], "x": "ברצועה הקצב מהיר ולא סדיר לחלוטין, אין גלי P מאורגנים וכל הקומפלקסים צרים - התמונה של פרפור עליות. קומפלקס צר פירושו שהדחף ירד לחדרים דרך מערכת ההולכה התקינה, היס ופורקינייה, ולכן מקורו מעל החדרים: הפרעת קצב על-חדרית. אי-הסדירות נובעת מכך שהעליות יורות מהר מאוד ורק חלק קטן מהדחפים עובר את ה-AV node, באופן אקראי.", "y": "המסיח השני שגוי כי מוקד חדרי מתפשט משריר לשריר ומייצר קומפלקסים רחבים, והקומפלקסים כאן צרים. המסיח השלישי שגוי כי אין כאן חסם AV: רוב הדחפים העלייתיים אכן אינם עוברים, אבל זו ההגבלה הפיזיולוגית של ה-AV node מול קצב עלייתי מהיר מאוד ולא הפרעת הולכה שהיא מקור ההפרעה. גם התשובה הרביעית מתקבלת: לפי הסיכום פרפור עליות נשען על מעגלי re-entry מרובים בעליות, כלומר מבחינת המנגנון זו הפרעה בהתפשטות; המפתח הרשמי בחר בסיווג לפי מקום המקור, שהרצועה מראה ישירות. המסיח החמישי שגוי כי EAD נקשר להארכת QT ולהפרעות חדריות כמו טורסד דה פואנט, ולא לפעילות עלייתית כאוטית עם קומפלקסים צרים.", "t": "af", "e": ["תשפ״ג א׳", "תשפ״ד ב׳"], "s": "af", "n": "גם re-entry מתקבלת: פרפור עליות נשען על מעגלי re-entry מרובים."},
 {"q": "איך ניתן לסווג את הפרעת הקצב ב-א.ק.ג. שלפניכם?", "o": ["הפרעה בהתפשטות, re-entry.", "הפרעה בהתפשטות, block.", "הפרעה באוטומטיות עקב Early after-depolarization (EAD).", "הפרעה באוטומטיות עקב Delayed after-depolarization (DAD)."], "a": [1], "x": "הפרעות קצב מסווגות לשתי משפחות מנגנון: הפרעות ביצירת הדחף (אוטומטיות, EAD ו-DAD) והפרעות בהולכתו (חסם ו-re-entry). ברצועה כאן גלי P מופיעים בקצב קבוע אבל לא כל אחד מהם מוליך לקומפלקס QRS — יש יותר גלי P מקומפלקסים. היחס הזה, כשהוא נשבר לטובת ה-P, הוא ההגדרה של חסם הולכה ב-AV, והוא בדיוק ההפך מהפרעת אוטומטיות שבה נוצרות פעימות נוספות. הכלל: ספרו P מול QRS לפני שאתם מנחשים מנגנון.", "y": "המסיח הראשון שגוי כי re-entry מייצר פעימות נוספות ולא פעימות חסרות. המסיח השלישי שגוי כי EAD מופיע על רקע QT מוארך ומוליד פעימות מוקדמות, לא חסימה. המסיח הרביעי שגוי כי DAD מופיע בעומס סידן ומוליד פעימות נוספות אחרי הרפולריזציה.", "t": "b3", "e": ["תשפ״ג ב׳"], "s": "b3"},
 {"q": "בן 55 לאחר ניתוח להחלפת מסתם מיטראלי, מתלונן על דפיקות לב. מה המקצב שמוצג באק\"ג הבא?", "o": ["פרפור עליות (Atrial fibrillation).", "סינוס טכיקרדיה.", "AVNRT (AV node reentrant tachycardia).", "רפרוף עליות עם העברה חדרית 2:1 (atrial flutter)."], "a": [3], "x": "באק\"ג קצב חדרי סדיר וצר בסביבות 150 לדקה, ובחיבורים התחתונים (II, III, aVF) נראים גלי רפרוף בצורת שיני מסור במקום גלי P רגילים. רפרוף עליות נוצר ממעגל re-entry גדול בעלייה הימנית בקצב של כ-300 לדקה, וה-AV node מעביר רק כל גל שני, ולכן קצב החדרים כ-150. קצב סדיר של 150 בדיוק אצל מטופל עם מחלת מסתם מיטראלי וניתוח בעליות צריך תמיד לעורר חשד לרפרוף 2:1.", "y": "המסיח הראשון שגוי כי בפרפור עליות הקצב החדרי אי-סדיר לחלוטין ואין גלי רפרוף מאורגנים. המסיח השני שגוי כי בסינוס טכיקרדיה יש לפני כל QRS גל P רגיל וחיובי ב-II, ולא גלי שיני מסור. המסיח השלישי שגוי כי ב-AVNRT גלי P מוסתרים בתוך ה-QRS או מיד אחריו ואין פעילות עלייתית רציפה בין הקומפלקסים.", "t": "flutter", "e": [], "s": "flutter"}];
+// PIC: הצילום המקורי מהשאלה. OPT: הפרעות שמופיעות כאפשרויות בשאלת "מספר P = מספר QRS"
+const PIC={pvc:'pvc',af:'q_af',b3:'av3'},OPT=['vt','vf','af','b2a','b2b'];
+REC[17].r=OPT;REC[18].r=['brady',...OPT];REC.find(q=>q.s=='flutter').r=['svt'];
+const photo=q=>PIC[q.s]?`<img class="ph" src="../courses/phys/img/${PIC[q.s]}.jpg" alt="רצועת האק״ג מהשאלה המקורית">`:q.s?'<p class="noph">הצילום המקורי של השאלה הזו לא נשמר במאגר השחזורים. הרצועה שלמעלה היא הדמיה של אותו קצב.</p>':'';
+// באילו מועדים כל הפרעה הופיעה. main: השאלה עליה. אחרת: רק אפשרות בתשובות
+const asked=k=>{const m=REC.filter(q=>q.t==k),o=REC.filter(q=>q.r?.includes(k)),D=l=>[...new Set(l.flatMap(q=>q.e))];const Y=e=>e.replace('נ״א','תשפ״ו');for(const q of [m,o])q.D=D(q).sort((a,b)=>Y(a).localeCompare(Y(b),'he'));return m.length||o.length?{main:m.length>0,m:m.D,o:o.D,x:o.length>0,all:D([...m,...o]),un:m.some(q=>!q.e.length)}:null};
+const times=n=>n==1?'מועד אחד':n==2?'שני מועדים':n+' מועדים';
+const badge=k=>{const a=asked(k);return a?`<i class="bd ${a.main?'':'o'}">${a.all.length?times(a.all.length):'בלי תאריך'}</i>`:''};
+const askedLine=k=>{const a=asked(k);if(!a)return'<b>בשחזורים:</b> לא הופיעה בשאלות שאספנו.';const p=[];if(a.main)p.push(a.m.length?`נשאלה עליה שאלה: ${a.m.join(', ')}`:'נשאלה עליה שאלה באוסף בלי תאריך');if(a.main&&a.m.length&&a.un)p.push('ושאלה נוספת בלי תאריך');if(a.x)p.push(`${k=='brady'?'התשובה הנכונה בשאלה על מספר גלי P':'אפשרות בתשובות'}: ${a.o.join(', ')||'שאלה בלי תאריך'}`);return'<b>בשחזורים:</b> '+p.join('. ')+'.'};
 const when=q=>q.e.length?`הופיעה ב${q.e.length>1?'־'+q.e.length+' מועדים':'מועד אחד'}: ${q.e.join(', ')}`:'מהאוסף המשלים, בלי תאריך';
 const expl=q=>`<p>${h(q.x)}</p>`+(q.n?`<p><b>הערה:</b> ${h(q.n)}</p>`:'')+(q.y?`<details><summary>למה שאר התשובות שגויות</summary><p>${h(q.y)}</p></details>`:'');
 function mark(box,q,b){const c=q.a.includes(+b.dataset.i);[...box.children].forEach((x,i)=>{if(q.a.includes(i))x.className='ok';else if(x==b)x.className='no'});return c}
-function related(box,k){const l=REC.filter(q=>k=='all'?0:q.t==k);box.innerHTML=l.length?`<h3 style="color:var(--wine);margin-bottom:12px">ככה זה נשאל בשחזורים</h3>`+l.map(q=>`<div class="rq" data-q="${REC.indexOf(q)}"><h4>${h(q.q)}</h4><div class="ex">${h(when(q))}</div><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${h(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join(''):'';
+function related(box,k){const l=REC.filter(q=>k=='all'?0:q.t==k||q.r?.includes(k)).sort((a,b)=>(b.t==k)-(a.t==k));box.innerHTML=l.length?`<h3 style="color:var(--wine);margin-bottom:12px">ככה זה נשאל בשחזורים</h3>`+l.map(q=>`<div class="rq" data-q="${REC.indexOf(q)}"><h4>${h(q.q)}</h4><div class="ex">${h(when(q))}</div>${photo(q)}<div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${h(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join(''):'';
   box.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const r=b.closest('.rq'),f=r.querySelector('.fb'),q=REC[r.dataset.q];if(f.innerHTML)return;const c=mark(b.parentNode,q,b);sent(q,b.dataset.i);f.innerHTML=`<p><b>${c?'נכון.':'לא נכון.'}</b></p>`+expl(q)}}
 
 /* ---------- signal engine: events -> samples + heart state ---------- */
@@ -355,14 +364,14 @@ $('rr').oninput=paper;
 /* ---------- rhythms ---------- */
 let rid='sinus',RR,rt=8,ron=!still,sp=.5,labels=true,cmp=false,REF=build('sinus',72);
 const H2=Heart($('h2')),fpr=(id,p)=>{const r=RH[id],q=['דופק','סדיר?','גל P','QRS','מספר P = מספר QRS?'],hr=Math.round(r.hr(p)),rows=[[r.hrt?r.hrt(p):String(hr),hr<60||hr>100],...r.f,[CL[id][0],CL[id][0]!='כן']];return rows.map(([a,x],i)=>`<div class="${x?'x':''}"><dt>${q[i]}</dt><dd>${h(a)}</dd></div>`).join('')};
-$('pick').innerHTML=GR.map((g,i)=>`<div><h3>${g}</h3><div class="row">${Object.entries(RH).filter(e=>e[1].g==i).map(([k,r])=>`<button data-r="${k}">${r.n}</button>`).join('')}</div></div>`).join('');
+$('pick').innerHTML=GR.map((g,i)=>`<div><h3>${g}</h3><div class="row">${Object.entries(RH).filter(e=>e[1].g==i).map(([k,r])=>`<button data-r="${k}">${r.n}${badge(k)}</button>`).join('')}</div></div>`).join('');
 $('spd').innerHTML=[[.25,'רבע מהירות'],[.5,'חצי'],[1,'זמן אמת']].map(([v,n])=>`<button data-s="${v}" aria-pressed="${v==sp}">${n}</button>`).join('');
 function klab(){const k=RH[rid].k;if(k){const v=$('k').value;$('klab').innerHTML=k[7]==':1'?`${k[0]}: <bdi dir="ltr">${v}:1</bdi>`:h(`${k[0]}: ${v} ${k[7]||''}`)}}
 function regen(){const v=+$('k').value;RR=build(rid,v);$('fp').innerHTML=fpr(rid,v);klab();dirty=true}
 function rhythm(id){rid=id;const r=RH[id],k=r.k;$('knob').style.display=k?'':'none';if(k){Object.assign($('k'),{min:k[1],max:k[2],step:k[3]});$('k').value=k[4]}
-  for(const b of $('pick').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.r==id);$('rname').textContent=r.n;
+  for(const b of $('pick').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.r==id);$('rname').textContent=r.n;$('rask').innerHTML=h(askedLine(id));
   $('rtext').innerHTML=[['מה קורה בלב',r.why],['למה זה נראה ככה',r.look],['איך מסווגים במבחן',CL[id][1]],['משמעות',r.mean]].map(([a,b])=>`<h3>${a}</h3><p>${h(b)}</p>`).join('');rt=8;related($('rrec'),id);regen()}
-$('pick').onclick=e=>{const k=e.target.dataset.r;if(k){rhythm(k);up({at:'rhythms-'+k})}};$('k').oninput=regen;
+$('pick').onclick=e=>{const k=e.target.closest('[data-r]')?.dataset.r;if(k){rhythm(k);up({at:'rhythms-'+k})}};$('k').oninput=regen;
 $('spd').onclick=e=>{const v=e.target.dataset.s;if(v){sp=+v;for(const b of $('spd').children)b.setAttribute('aria-pressed',b.dataset.s==v)}};
 $('rplay').onclick=()=>{ron=!ron;play($('rplay'),ron)};play($('rplay'),ron);
 $('lab').onclick=()=>{labels=!labels;$('lab').setAttribute('aria-pressed',labels);dirty=true};
@@ -385,18 +394,18 @@ let qm='rec',Q=[],qi=0,ok=0,miss=[],QR=null,qt=8,done=false;
 function round(list){qi=ok=0;miss=[];for(const b of $('qmode').children)b.setAttribute('aria-pressed',b.dataset.m==qm);Q=list||(qm=='rec'?shuf(REC).map(z=>({z})):shuf([...shuf(Object.keys(RH)).slice(0,5).map(r=>({r})),...shuf(Object.keys(PQ)).slice(0,3).map(p=>({p})),...shuf(CQ).slice(0,2).map(c=>({c}))]));ask()}
 $('qmode').onclick=e=>{const m=e.target.dataset.m;if(m){qm=m;round()}};
 function ask(){
-  done=false;QR=null;const q=Q[qi];for(const i of['qnext','qopen','qfp'])$(i).hidden=true;$('qfb').innerHTML='';
+  done=false;QR=null;const q=Q[qi],ph=PIC[q?.z?.s];$('qph').hidden=!ph;if(ph)$('qph').src=`../courses/phys/img/${ph}.jpg`;for(const i of['qnext','qopen','qfp'])$(i).hidden=true;$('qfb').innerHTML='';
   if(!q){$('qh').textContent=`${ok} מתוך ${Q.length} נכונות`;$('qs').textContent='';$('qpic').hidden=true;$('qhint').hidden=true;
     $('opts').innerHTML=(miss.length?'<button data-again="1">לתרגל שוב את מה שטעיתי בו</button>':'')+'<button data-again="0">סבב חדש</button>';return}
-  $('qs').innerHTML=h(`שאלה ${qi+1} מתוך ${Q.length}`);$('qhint').hidden=!q.r;$('qpic').hidden=!!q.c||(q.z&&!q.z.s);$('qh').style.fontSize=q.z?'clamp(21px,3vw,28px)':'';$('qs').style.flex='none';$('qcv').style.display=q.r||q.z?'block':'none';$('qbeat').style.display=q.p?'block':'none';
-  if(q.z){const z=q.z;if(z.s){QR=build(z.s,{pvc:4,af:110,b3:34,flutter:2}[z.s]);qt=8}$('qh').innerHTML=h(z.q);$('opts').innerHTML=z.o.map((s,i)=>`<button data-i="${i}">${h(s)}</button>`).join('');dirty=true;return}
+  $('qs').innerHTML=h(`שאלה ${qi+1} מתוך ${Q.length}`);$('qhint').hidden=!q.r;$('qpic').hidden=!!q.c||!!ph||(q.z&&!q.z.s);$('qh').style.fontSize=q.z?'clamp(21px,3vw,28px)':'';$('qs').style.flex='none';$('qcv').style.display=q.r||q.z?'block':'none';$('qbeat').style.display=q.p?'block':'none';
+  if(q.z){const z=q.z;if(z.s&&!ph){QR=build(z.s,{pvc:4,af:110,b3:34,flutter:2}[z.s]);qt=8}$('qh').innerHTML=h(z.q);$('opts').innerHTML=z.o.map((s,i)=>`<button data-i="${i}">${h(s)}</button>`).join('');dirty=true;return}
   let o;
   if(q.r){const k=RH[q.r].k;q.v=k?+(k[5]+Math.round(rnd()*(k[6]-k[5])/k[3])*k[3]).toFixed(2):0;QR=build(q.r,q.v);qt=8;$('qh').textContent='איזה קצב זה?';o=[q.r,...shuf(NEAR[q.r]).slice(0,3)].map(k=>[RH[k].n,k==q.r])}
   else if(q.p){$('qh').textContent='מה קורה בלב בקטע המסומן?';drawBeat($('qbeat'),q.p,false);o=[q.p,...shuf(Object.keys(PQ).filter(k=>k!=q.p)).slice(0,3)].map(k=>[PQ[k],k==q.p])}
   else{$('qh').innerHTML=h(q.c[0]);o=[[q.c[1],true],...q.c[2].map(s=>[s,false])]}
   $('opts').innerHTML=shuf(o).map(([s,c])=>`<button data-c="${+c}">${h(s)}</button>`).join('');dirty=true}
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.again){round(+b.dataset.again?shuf(miss):null);return}
-  if(done)return;done=true;const q=Q[qi];if(q.z){const c=mark($('opts'),q.z,b);sent(q.z,b.dataset.i);c?ok++:miss.push(q);$('qfb').innerHTML=`<p><b>${c?'נכון.':'לא נכון.'}</b> <span style="color:var(--soft)">${h(when(q.z))}</span></p>`+expl(q.z)+(q.z.s?'<p style="color:var(--soft)">הרצועה כאן היא הדמיה, לא התצלום מהמבחן.</p>':'');$('qnext').hidden=false;$('qnext').textContent=qi+1<Q.length?'הבא':'לתוצאה';dirty=true;return}
+  if(done)return;done=true;const q=Q[qi];if(q.z){const c=mark($('opts'),q.z,b);sent(q.z,b.dataset.i);c?ok++:miss.push(q);$('qfb').innerHTML=`<p><b>${c?'נכון.':'לא נכון.'}</b> <span style="color:var(--soft)">${h(when(q.z))}</span></p>`+expl(q.z)+(q.z.s&&!PIC[q.z.s]?'<p class="noph">הצילום המקורי של השאלה הזו לא נשמר במאגר השחזורים. הרצועה כאן היא הדמיה.</p>':'');$('qnext').hidden=false;$('qnext').textContent=qi+1<Q.length?'הבא':'לתוצאה';dirty=true;return}
   const c=b.dataset.c=='1';for(const x of $('opts').children){if(x.dataset.c=='1')x.className='ok';else if(x==b)x.className='no'}
   c?ok++:miss.push(q);const t=q.r?RH[q.r].look:q.p?PT[q.p].x[1]:q.c[3];$('qfb').innerHTML=`<p><b>${c?'נכון.':'לא נכון.'}</b> ${h(t)}</p>`;
   if(q.r){$('qfp').innerHTML=fpr(q.r,q.v);$('qfp').hidden=false;$('qopen').hidden=false}$('qhint').hidden=true;$('qnext').hidden=false;$('qnext').textContent=qi+1<Q.length?'הבא':'לתוצאה';dirty=true};
