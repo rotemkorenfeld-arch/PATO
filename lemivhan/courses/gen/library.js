@@ -1,31 +1,15 @@
-// הספרייה הגנטית: לומדה תלת-ממדית שיושבת בתיקייה library/ ונפתחת כאן במסגרת. שלוש כניסות:
-// עמוד מלא (#gen/library), חלון מעל שיעור או שאלה (data-lib), וקישור בפתרון של שאלות שקשורות לבחירת בדיקה.
+// הספרייה הגנטית: לומדה תלת-ממדית בתיקייה library/. המנגנון של העמוד והחלון נמצא ב-core/embed.js.
 import {esc} from '../../core/ui.js';
-import * as store from '../../core/store.js';
+import {embed,twin} from '../../core/embed.js';
+const E=embed({course:'gen',route:'library',src:'library/index.html',title:'הספרייה הגנטית',start:'home',back:'חזרה ללומדת גנטיקה',attr:'lib'});
+export const {page,open,init}=E;
 export const NAMES={karyo:'קריוטיפ',fish:'FISH',sky:'SKY',qf:'QF-PCR',mlpa:'MLPA',cgh:'CMA (CGH)',snp:'SNP array',pcr:'PCR',sanger:'סנגר',panel:'פאנל',wes:'אקסום',wgs:'גנום מלא',meth:'מתילציה',south:'Southern blot',nips:'NIPS'};
 // שאלה: [התקלה, הבדיקה שרואה אותה, הבדיקה שמפספסת]. בלי תקלה: רק הכלי
 export const LIB={"038c34fd":["del","cgh","karyo"],"ec9a5f44":["del","cgh","karyo"],"121d006d":["del","cgh","fish"],"d3500718":["del","cgh","karyo"],"bd15dc27":["del","cgh","karyo"],"79499676":["exo","mlpa","cgh"],"6c434b5e":["exo","mlpa","sanger"],"5d6059b5":["upd","snp","cgh"],"754379e5":["bal","karyo","cgh"],"6664e4f2":["bal","karyo","cgh"],"6ef101ba":["rob","karyo","qf"],"7913feb7":["rob","karyo","cgh"],"a052755b":["rob","karyo","cgh"],"18412c5a":["bal","karyo","cgh"],"hw5":["bal","karyo","cgh"],"13c38d8d":["bal","karyo","cgh"],"744c3ee6":["bal","karyo","cgh"],"ad68b4d3":["imp","meth","snp"],"dead6489":["imp","meth","fish"],"2c338f05":["imp","meth","snp"],"3f03f3d9":["upd","meth","cgh"],"9c1b75db":["upd","qf","fish"],"7178bb97":["upd","qf","cgh"],"97f04881":["upd","snp","cgh"],"f6e88c35":["upd","snp","cgh"],"5302e634":["pt","sanger","mlpa"],"7a3a2d00":["pt","sanger","cgh"],"9f787c36":["pt","pcr","cgh"],"f26a1823":["pt","pcr","cgh"],"2ae1c894":["pt","panel","cgh"],"8e78e98d":["pt","wes","cgh"],"103e0995":["pt","sanger","karyo"],"4e70d462":["pt","panel","karyo"],"fc26e908":["pt","sanger","cgh"],"98b5c6b4":["pt","sanger","cgh"],"71c4587f":["pt","wes","panel"],"84e61f60":["del","cgh","wes"],"4683acff":["imp","meth","wes"],"2a3612b9":["tri","nips","qf"],"29817092":["","cgh"],"71759f64":["","cgh"],"39df8374":["","cgh"],"42f43bca":["","cgh"],"fffb9900":["","snp"],"7ac9a506":["","snp"],"09dafa13":["","snp"],"7979a92e":["","qf"],"771b715c":["","karyo"],"c4809843":["","karyo"],"467c6cd1":["","karyo"],"e9e3b095":["","karyo"],"f570be62":["","fish"],"614d94e1":["","wes"],"5bd6eab0":["","wes"],"b06f63c1":["","wes"],"ed3bd35d":["","panel"],"17847a53":["","wgs"],"f90395b5":["","nips"],"764c285e":["","nips"],"21072576":["","nips"]};
-const btn=(h,t)=>`<button class="lk2" data-lib="${h}">${t}</button>`,nm=t=>`<bdi>${esc(NAMES[t])}</bdi>`;
+const btn=E.btn,nm=t=>`<bdi>${esc(NAMES[t])}</bdi>`;
 export const show=([f,g,b])=>`<div class="libq"><b>בספרייה הגנטית:</b> ${f?btn(`test-${g}-${f}`,`מה ${nm(g)} רואה`)+(b?btn(`test-${b}-${f}`,`מה ${nm(b)} רואה`):''):btn('test-'+g,`איך עובד הכלי: ${nm(g)}`)}</div>`;
-// שאלות של מבחני אפל מנוסחות כמעט כמו השחזורים, עם מזהה אחר. מזהים לפי תחילת הטקסט
+// שאלות אפל שלא נמצא להן תאום במאגר
 const OWN=[['נמצאה אכן טריזומיה 21. במסגרת המשך',['bal','karyo','cgh']],['מאפיינים של תסמונת דאון. בבדיקת CMA',['rob','karyo','cgh']],['מוטציה נקודתית בגן ידוע',['pt','sanger','mlpa']],['מסיסי שליה התקבלה תשובה של מוזאיקה',['','karyo']],['(לטאלית) בזכרים?',['','karyo']],['חולה בסרטן השד. אמה, דודתה וסבתה',['pt','sanger','karyo']],['ריצוף מלא של הגנים BRCA1 ו-BRCA2 לא נמצאו',['pt','panel','karyo']]];
-const norm=s=>s.replace(/[^א-תA-Za-z0-9]/g,''),near={};
-export function forQ(C,q){if(LIB[q.i])return show(LIB[q.i]);if(!q.own)return'';if(!near.on){near.on=1;for(const x of C.Q0||[])if(LIB[x.i])near[norm(x.q).slice(0,38)]=LIB[x.i]}const v=near[norm(q.q).slice(0,38)]||OWN.find(x=>q.q.includes(x[0]))?.[1];return v?show(v):''}
-export const banner=(t,s,big)=>`<section class="libb ${big?'big':''}"><img src="library/poster.webp" width="1200" height="675" alt="ספרייה תלת־ממדית שבה כל ספר הוא כרומוזום" loading="lazy"><div><h2>${t}</h2><p>${s}</p>${big?'<a class="btn" href="#gen/library">להיכנס לספרייה</a>':'<button class="btn" data-lib="tests">לפתוח את הספרייה</button>'}</div></section>`;
-// מה שהספרייה שולחת: איפה נמצאים, תשובה לשאלה, ובקשת סגירה
-let frame=null,onAt=null,shut=null;
-addEventListener('message',e=>{const m=e.data;if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin||!m?.genlib)return;
- if(m.at)onAt?.(m.at);if(m.close)shut?.();if(m.q&&BYID?.[m.q]&&Number.isInteger(m.p))store.set('gen','a',m.q,m.p)});
-let BYID=null;export const init=C=>{BYID=C.BY};
-const make=h=>{const f=document.createElement('iframe');f.src='library/index.html#'+h;f.title='הספרייה הגנטית';return frame=f};
-// לאן חוזרים מהעמוד המלא: למקום האחרון בגנטיקה שממנו נכנסו
-let last='#gen';const seen=()=>{const h=location.hash;if(/^#gen(\/|$)/.test(h)&&!h.startsWith('#gen/library'))last=h};seen();addEventListener('hashchange',seen);
-const BACK='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
-export function page(app){const h=location.hash.split('/')[2]||'home';app.innerHTML=`<section class="libp"><div class="libh"><a class="btn" href="${last}">${BACK}<span>${/\/l\//.test(last)?'חזרה לשיעור':'חזרה ללומדת גנטיקה'}</span></a><b>הספרייה הגנטית</b></div></section>`;const s=app.firstChild;s.style.top='0';s.append(make(/^[a-z0-9-]+$/.test(h)?h:'home'));
- const fit=()=>{if(!s.isConnected)return removeEventListener('resize',fit);s.style.height=`calc(100dvh - ${Math.round(s.getBoundingClientRect().top+scrollY)}px)`};fit();addEventListener('resize',fit);shut=null;
- onAt=a=>{if(location.hash.startsWith('#gen/library'))history.replaceState(history.state,'','#gen/library'+(a=='home'?'':'/'+a))}}
-// חלון: נשארים בדיוק במקום שבו היינו. כפתור "אחורה" של הטלפון סוגר אותו
-export function open(h){const d=document.createElement('dialog'),back=document.activeElement;d.className='libd';d.innerHTML='<div class="libh"><button class="btn">'+BACK+'<span>חזרה ללומדה</span></button><b>הספרייה הגנטית</b></div>';d.append(make(h));document.body.append(d);onAt=null;
- const bye=()=>{removeEventListener('popstate',bye);d.close();d.remove();frame=null;shut=null;document.documentElement.style.overflow='';back?.isConnected&&back.focus({preventScroll:true})};
- shut=()=>history.back();history.pushState({lib:1},'');addEventListener('popstate',bye);d.addEventListener('cancel',e=>{e.preventDefault();shut()});d.querySelector('button').onclick=()=>shut();document.documentElement.style.overflow='hidden';d.showModal()}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-lib]');if(t)open(t.dataset.lib)});
+const find=twin();
+export function forQ(C,q){if(LIB[q.i])return show(LIB[q.i]);if(!q.own)return'';const v=LIB[find(C.Q0,q)?.i]||OWN.find(x=>q.q.includes(x[0]))?.[1];return v?show(v):''}
+export const banner=(t,s,big)=>E.banner({t,s,big,img:'library/poster.webp',alt:'ספרייה תלת־ממדית שבה כל ספר הוא כרומוזום',go:big?'להיכנס לספרייה':'לפתוח את הספרייה',at:'tests'});
