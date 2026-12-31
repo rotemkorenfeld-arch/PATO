@@ -107,7 +107,7 @@ function runExam(L){const A={};let k=0;const draw=()=>{const q=L[k];app.innerHTM
   $$("[data-q]").forEach(o=>reveal(o,L[o.dataset.q],A[o.dataset.q]));$("#re").onclick=exam;scrollTo(0,0)};draw();scrollTo(0,0)}
 // ---- ניווט
 function route(){const h=location.hash.slice(1)||"home",[a,b,c]=h.split("-");cap.textContent=libFail?cap.textContent:"";
- ({home,learn:()=>learn(Math.max(0,Math.min(FILM.length,+b||1)-1)),tests,test:()=>{const f=jump||(FAULTS[c]?c:null);jump=null;T[b]?test(b,f||undefined):tests()},think,map,train:()=>train(),exam}[a]||home)();
+ ({home,learn:()=>learn(Math.max(0,Math.min(FILM.length,+b||1)-1)),tests,test:()=>{const f=jump||(FAULTS[c]?c:null);jump=null;T[b]?test(b,f||undefined):tests()},think,map,train:()=>train(b==="wrong"?b:undefined),exam}[a]||home)();
  document.querySelectorAll("nav a").forEach(x=>{const k=x.hash.slice(1);k===a||(k==="tests"&&a==="test")?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current")});{const n=document.querySelector('nav'),c=n.querySelector('[aria-current]');if(c){const r=c.getBoundingClientRect(),q=n.getBoundingClientRect();n.scrollLeft+=r.left+r.width/2-q.left-q.width/2}}scrollTo(0,0);sync();up({at:h})}
 addEventListener("hashchange",route);route();
 }

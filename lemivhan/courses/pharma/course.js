@@ -5,7 +5,7 @@ import {SIM as SIMS,figure,figTwo,BEADS} from './sims.js';
 import {LAB} from './lab.js';
 import {DRUGS} from './drugs.js';
 import {PART3,PART4,PART5,PART6} from './systems.js';
-import {drills,sheetPage,locate,K,ready} from './tools.js';
+import {drills,badDrills,sheetPage,locate,K,ready} from './tools.js';
 import {FAM} from './ideas.js';
 import {NEED,FOLD} from './need.js';
 import {LEC} from './lec.js';
@@ -108,7 +108,8 @@ export default{CH,SIM,GL,noGloss:1,md,stack:1,qt:bidi,need:()=>{sync();return re
   d3:b=>{const d=DRUGS.find(x=>x.id==b[1]);return`<button class="d3" data-x3="${d.id}"><img src="${C.base}img/${d.id}.jpg" alt="" loading="lazy"><span><b>${esc(d.he)}, מבפנים</b><small><bdi dir="ltr">${esc(d.en)}</bdi><br>מודל תלת־ממדי: מהגוף, דרך האיבר, ועד המקום שבו היא נקשרת.</small><i>לפתוח את המודל</i></span></button>`},
   qs:()=>{const l=location.hash.split('/l/')[1],A=RK.filter(f=>FAM[f].l==l),fs=SG?A.filter(nf):A,un=A.length-fs.length;return A.length?`<h2 class="qs" id="qs">מה נשאל על זה</h2><p class="mu">${SG?'לפי המחזורים של סיגל. ':''}מהרעיון שחזר הכי הרבה ועד מה שנשאל פעם אחת.${un?` עוד ${un==1?'רעיון אחד נשאל':un+' רעיונות נשאלו'} רק במחזורים אחרים.`:''} <a href="#pharma/ideas">לשינוי המחזורים</a></p>${fs.map(f=>famHTML(f)).join('')}`:''}}),
  find:v=>MEDS.filter(m=>(m.he+' '+m.en).toLowerCase().includes(v)).map(m=>['drugs/'+m.i,esc(m.he),'תרופה']),
- pages:{drugs:[0,app=>{const m=MEDS.find(m=>m.i==decodeURIComponent(location.hash).split('/')[2]);if(m)return med(app,m);app.innerHTML=`<section class="wide"><h1>לפי תרופות</h1><p class="lead">בחרו תרופה. בפנים: מה היא עושה, למה נותנים, ממה נזהרים, והשאלות שנשאלו עליה.</p>${meds()}</section>`;medsOn(app)}],ideas:[0,app=>{const f=decodeURIComponent(location.hash).split('/')[2];f?idea(app,f):ideas(app);C.live(app)}],drills:[0,drills]},
+ pages:{drugs:[0,app=>{const m=MEDS.find(m=>m.i==decodeURIComponent(location.hash).split('/')[2]);if(m)return med(app,m);app.innerHTML=`<section class="wide"><h1>לפי תרופות</h1><p class="lead">בחרו תרופה. בפנים: מה היא עושה, למה נותנים, ממה נזהרים, והשאלות שנשאלו עליה.</p>${meds()}</section>`;medsOn(app)}],ideas:[0,app=>{const f=decodeURIComponent(location.hash).split('/')[2];f?idea(app,f):ideas(app);C.live(app)}],drills:[0,app=>drills(app,location.hash.split('/')[2])]},
+ badMore:badDrills,
  top:l=>{const h=HOOK[l.id],k=C.Q.filter(q=>q.l==l.id).length;return`<section class="opn"><div class="opi"><div class="opt"><p class="opm">${C.part} ${l.c.id}, ${md(l.c.t)}. שיעור ${+l.id.split('-')[1]} מתוך ${l.c.L.length}</p><h1>${md(l.t)}</h1>${l.in?`<p class="opl">${md(l.in)}</p>`:''}</div><svg class="art" viewBox="0 0 240 200" aria-hidden="true">${ART[l.id]}</svg><div class="gs"><p class="gq"><small>לפני שמתחילים, מה הניחוש שלכם?</small>${md(h[0])}</p><div class="go">${h[1].map((o,i)=>`<button data-gs="${i}">${md(o)}</button>`).join('')}</div><div class="gr2" role="status"></div></div><div class="opb"><button class="btn" data-begin>להתחיל את השיעור</button><button class="lk" data-jump>ישר ל${k==1?'שאלה':k?`-${k} השאלות`:'שאלות'}</button></div></div></section>`},
  views:C=>({les:['לפי שיעורים',`${C.LS.length} שיעורים, מההתחלה`,()=>`${searchBox('למשל: נפח התפזרות, אטרופין, Emax')}${lessonList(C)}<div class="go"><a class="btn s" href="#pharma/drills">תרגול חישובים</a><button class="btn s" data-x3="epi">הגוף בתלת־ממד</button></div>`],
   med:['לפי תרופות',`${MEDS.length} תרופות, לפי קבוצה`,meds],

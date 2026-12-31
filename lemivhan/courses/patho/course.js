@@ -101,6 +101,7 @@ export default{CH,SIM,md,qt:bi,home,views:studyViews,isNew:q=>co(q)==NOW,
  live(root){root.querySelectorAll('.d3:not([data-k])').forEach(e=>d3step(e,0));root.querySelectorAll('details[data-more]:not([data-w])').forEach(d=>{d.dataset.w=1;d.addEventListener('toggle',()=>{if(d.open&&d.dataset.more){d.lastElementChild.innerHTML=st[d.dataset.more].q.slice(+d.dataset.from).map(q=>qHTML(C,q)).join('');delete d.dataset.more}})})},
  rows:rowsB,find:v=>[...PICS.find(v).map(([i,t])=>[`pics/c-${i}`,bi(t),'תמונה']),...NAMES.find(v).slice(0,4).map(t=>['names/names',t,'שם של גידול'])],
  pages:{pics:[0,app=>PICS.show({app,md,bi})],names:[0,app=>{NAMES.show({app,qs:ids=>ids.map((i,k)=>BY[i]?qHTML(C,BY[i],{n:`${k+1} מתוך ${ids.length}`,link:1}):'').join('')});C.live(app)}],ideas:[0,app=>{const f=decodeURIComponent(location.hash).split('/')[2];f?idea(app,f):ideas(app);C.live(app)}],research:[0,app=>research(app)]},
+ badMore:()=>[...PICS.bad(),NAMES.bad()],
  filters:()=>[['path','מסלול '+PATH.length,q=>PATH.includes(q.i)],['hot','5 מחזורים ומעלה',q=>nf(q.f)>=5],['na','רק נ״א',q=>co(q)==NOW],['img','עם תמונה',q=>q.g]],
  // קודם שאלה אחת מכל רעיון, מהחוזר ביותר, ורק אחר כך גרסאות נוספות
  order:L=>{const r=rank(),by={},out=[];L.sort((a,b)=>r.indexOf(a.f)-r.indexOf(b.f)||b.e-a.e).forEach(q=>(by[q.f]??=[]).push(q));for(let k=0;out.length<L.length;k++)for(const f in by)if(by[f][k])out.push(by[f][k]);return out},

@@ -12,7 +12,7 @@ header{position:sticky;top:0;z-index:5;background:#fff}.bar1{display:flex;align-
 .logo{font-weight:800;font-size:23px;color:var(--ink);text-decoration:none}nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;display:flex;align-items:center;padding:0 13px;min-height:44px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .logo{display:flex;align-items:center;gap:8px;min-height:44px}#where{font-weight:800;font-size:19px;color:var(--g);text-decoration:none;border-inline-start:2px solid var(--gl);padding-inline-start:16px;margin-inline-start:-4px}
-#sub{background:var(--gp);padding:2px calc(var(--pad) - 13px)}#sub a[aria-current]{color:var(--g);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}#sub a:hover{color:var(--g)}
+#sub{background:var(--gp);padding:2px calc(var(--pad) - 13px)}#sub a[aria-current]{color:var(--g);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}#sub a:hover{color:var(--g)}.cnt{display:inline-block;margin-inline-start:6px;min-width:22px;padding:1px 6px;border-radius:11px;background:var(--r);color:#fff;font-size:13.5px;line-height:20px;text-align:center;font-weight:700}
 .acc{margin-inline-start:auto;flex:none;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:44px;padding:6px 16px;border-radius:10px;border:1.5px solid var(--gl);background:#fff;font-weight:600}.acc:hover{border-color:var(--g)}.acc.in::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-inline-end:8px}.acc.in.off::before{background:#c27a00}
 @media(max-width:640px){:root{--top:48px}header:has(#sub:not([hidden])){top:-59px}.bar1{gap:4px 8px;padding:0 12px}.logo{font-size:20px}.acc span{display:none}.acc{padding:6px 11px;font-size:15px;max-width:28vw}#sub{padding:2px 8px}}
 /* מסך הבית: הגוף מצויר על רקע בהיר, והשורה שמסומנת צובעת את מה שהקורס מלמד */
@@ -94,3 +94,9 @@ details{margin:14px 0}summary{cursor:pointer;min-height:44px;display:flex;align-
 .libp{background:var(--ld)}.libp iframe,.libd iframe{display:block;width:100%;height:100%;border:0}
 .libd{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ld)}.libd[open]{display:flex;flex-direction:column}.libd iframe{flex:1;min-height:0}.libh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:#fff;color:#221a2e;font-size:19px}.libh .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px;background:var(--lc);color:#fff;font-size:18px}.libh .btn:hover{background:var(--lh)}@media(max-width:480px){.libh{padding:6px 12px;font-size:16px}}
 .libp{display:flex;flex-direction:column}.libp iframe{flex:1;min-height:0;height:auto}
+
+/* טעויות */
+.bn{font-weight:700;font-size:18.5px}.bg{margin-top:38px}.bg h2{margin-bottom:0}.bl{margin:2px 0 8px}
+.bq{margin:0;border-top:1px solid var(--ln)}.bq:last-child{border-bottom:1px solid var(--ln)}.bq>summary{padding:11px 0;font-weight:600;color:var(--ink);line-height:1.45}.bq>summary::before{flex:none}.bq>summary small{display:block;color:var(--r);font-size:14.5px;font-weight:600}.bq .q{margin:4px 0 18px}
+.bq.fixd>summary{color:var(--mu)}.bq.fixd>summary::before{content:"✓";background:var(--ok)}.bq.fixd>summary small{display:none}
+.brs{display:grid;gap:8px;margin:16px 0}.br{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;padding:8px 18px;border:1.5px solid var(--gl);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none}.br:hover{border-color:var(--g)}.br span{font-weight:800;color:var(--g);font-size:19px}

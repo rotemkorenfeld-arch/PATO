@@ -10,6 +10,12 @@ export const onChange=f=>subs.push(f),owner=()=>who,courses=()=>Object.keys(D),g
 // תמונה פשוטה לקריאה: a תשובות, d שיעורים שהסתיימו, last השיעור האחרון, ex מבחן פתוח
 export function view(c){if(cache[c])return cache[c];const o=raw(c),f=x=>Object.fromEntries(Object.entries(x).filter(([,e])=>e[0]!=null).map(([k,e])=>[k,e[0]])),m=f(o.m);return cache[c]={a:f(o.a),d:f(o.d),last:m.last||'',ex:m.ex||null,m}}
 export function set(c,part,key,val){const p=raw(c)[part],t=Math.max(Date.now(),(p[key]?.[1]||0)+1,raw(c).r+1);p[key]=[val??null,t];delete cache[c];put();tell(c)}
+// תשובה לשאלה. טעות נרשמת בנפרד (m, מפתח w:<שאלה> = [מה נבחר, כמה פעמים]) ונמחקת רק בתשובה נכונה, ולכן "לענות שוב" לא מעלים אותה
+export function answer(c,q,p){const S=view(c),k='w:'+q.i,old=S.a[q.i],w=S.m[k];
+ if(p==null){if(!w&&old!=null&&!q.a.includes(old))set(c,'m',k,[old,1])}
+ else if(q.a.includes(p)){if(w)set(c,'m',k,null)}
+ else set(c,'m',k,[p,(w?.[1]||0)+1]);
+ set(c,'a',q.i,p??null)}
 export function reset(c){const o=raw(c);let r=Date.now();for(const p of [o.a,o.d,o.m])for(const k in p)r=Math.max(r,p[k][1]);D[c]={...fresh(),r};delete cache[c];put();tell(c)}
 export const canon=x=>Array.isArray(x)?`[${x.map(canon)}]`:x&&typeof x=='object'?`{${Object.keys(x).sort().map(k=>k+':'+canon(x[k]))}}`:JSON.stringify(x);
 export function merge(x,y){x={...fresh(),...x};y={...fresh(),...y};const o={r:Math.max(x.r,y.r)};

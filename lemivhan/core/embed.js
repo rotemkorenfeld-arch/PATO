@@ -6,7 +6,7 @@ const BACK='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="
 export function embed({course,route,src,title,start,back,attr}){
  const full=`#${course}/${route}`;let frame=null,onAt=null,shut=null,BY=null,last='#'+course;
  addEventListener('message',e=>{const m=e.data;if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin||!(m?.genlib||m?.tool))return;
-  if(m.at)onAt?.(m.at);if(m.close)shut?.();if(m.q&&BY?.[m.q]&&Number.isInteger(m.p))store.set(course,'a',m.q,m.p)});
+  if(m.at)onAt?.(m.at);if(m.close)shut?.();if(m.q&&BY?.[m.q]&&Number.isInteger(m.p))store.answer(course,BY[m.q],m.p)});
  const make=h=>{const f=document.createElement('iframe');f.src=src+'#'+h;f.title=title;return frame=f};
  // לאן חוזרים מהעמוד המלא: למקום האחרון בקורס שממנו נכנסו
  const seen=()=>{const h=location.hash;if((h=='#'+course||h.startsWith(`#${course}/`))&&!h.startsWith(full))last=h};seen();addEventListener('hashchange',seen);
